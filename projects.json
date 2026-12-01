@@ -756,7 +756,6 @@
         "bg": "#000",
         "fixedWidth": 1440,
         "locked": true,
-        "noHint": true,
         "noPreview": true,
         "src": "clearco-logistics-guide-sketch.html",
         "title": "Clearco inventory logistics guide landing page",
@@ -798,7 +797,7 @@
     "year": 2021,
     "squareThumbnail": "clearco-square.webp",
     "clientName": "Clearco",
-    "listTitle": "Marketing Guides"
+    "listTitle": "Founder Guides"
   },
   {
     "caseStudyContent": [
