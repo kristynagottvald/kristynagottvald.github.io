@@ -755,6 +755,7 @@
         "aspect": "16 / 9",
         "bg": "#000",
         "fixedWidth": 1440,
+        "hintLabel": "Landing page",
         "locked": true,
         "noPreview": true,
         "src": "clearco-logistics-guide-sketch.html",
