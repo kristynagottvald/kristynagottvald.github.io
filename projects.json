@@ -765,6 +765,11 @@
         ],
         "heading": "Guides to help entrepreneurs build unstoppable brands, delivering practical tools for marketing, operations, and industry domination.",
         "type": "text"
+      },
+      {
+        "src": "clearco-logistics-hero.mp4",
+        "loop": true,
+        "type": "video"
       }
     ],
     "category": "Art direction",
