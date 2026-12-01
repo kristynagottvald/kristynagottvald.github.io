@@ -331,7 +331,7 @@
           ? `<figure class="block-media"><div class="embed sketch" style="aspect-ratio: ${esc(m.aspect || '16 / 9')}${m.bg ? `; background: ${esc(m.bg)}` : ''}"><iframe src="${esc(m.sketch)}" title="${esc(m.title || 'Interactive sketch')}" loading="lazy" allow="autoplay"></iframe></div></figure>`
           : `<figure class="block-media"><img src="${esc(m.src)}" alt="${esc(m.alt || '')}" loading="lazy"></figure>`).join('')}</div>`;
       case 'sketch':
-        return `<figure class="block-media${b.half ? (b.half === 'left' ? ' half-left' : ' half-right') : ''}"><div class="embed sketch"${b.aspect || b.bg ? ` style="${b.aspect ? `aspect-ratio: ${esc(b.aspect)};` : ''}${b.bg ? ` background: ${esc(b.bg)};` : ''}"` : ''}><iframe src="${esc(b.src)}" title="${esc(b.title || 'Interactive sketch')}" loading="lazy" allow="autoplay; camera"></iframe>${b.noHint ? '' : `<span class="reel-hint"><span class="hint-cta">Interactive <svg class="ptr-svg" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle class="ripple" cx="7.2" cy="6.4" r="2.5" fill="none" stroke="currentColor" stroke-width="1"/><path class="ptr" d="M7.2 6.4l8.4 3.3-3.6 1.4-1.4 3.6z" fill="currentColor"/></svg></span></span>`}</div></figure>`;
+        return `<figure class="block-media${b.half ? (b.half === 'left' ? ' half-left' : ' half-right') : ''}"><div class="embed sketch${b.locked ? ' locked' : ''}"${b.locked ? ` data-fw="${+b.fixedWidth || 1440}"` : ''}${b.aspect || b.bg ? ` style="${b.aspect ? `aspect-ratio: ${esc(b.aspect)};` : ''}${b.bg ? ` background: ${esc(b.bg)};` : ''}"` : ''}><iframe src="${esc(b.src)}" title="${esc(b.title || 'Interactive sketch')}" loading="lazy" allow="autoplay; camera"${b.locked ? ' tabindex="-1" inert aria-hidden="true"' : ''}></iframe>${b.noHint ? '' : `<span class="reel-hint"><span class="hint-cta">Interactive <svg class="ptr-svg" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle class="ripple" cx="7.2" cy="6.4" r="2.5" fill="none" stroke="currentColor" stroke-width="1"/><path class="ptr" d="M7.2 6.4l8.4 3.3-3.6 1.4-1.4 3.6z" fill="currentColor"/></svg></span></span>`}</div></figure>`;
       case 'video':
         return `<figure class="block-media"><video src="${esc(b.src)}"${b.poster ? ` poster="${esc(b.poster)}"` : ''} controls playsinline preload="metadata"></video>${b.caption ? `<figcaption class="figcap">${esc(b.caption)}</figcaption>` : ''}</figure>`;
       default:
@@ -497,6 +497,19 @@
     if (!p) { location.hash = ''; return false; }
     stackEl.innerHTML = caseHTML(p);
     stackEl.querySelectorAll('.embed[data-vimeo]').forEach((box) => (embedObserver ? embedObserver.observe(box) : loadEmbed(box)));
+    // A locked sketch (a demo that plays by itself) is laid out at a fixed desktop width and scaled to fit, so it looks the same at every screen size.
+    stackEl.querySelectorAll('.embed.locked[data-fw]').forEach((box) => {
+      const fit = () => box.style.setProperty('--sc', box.clientWidth / +box.dataset.fw);
+      fit();
+      if ('ResizeObserver' in window) new ResizeObserver(fit).observe(box); else addEventListener('resize', fit);
+      // play only while it is on screen
+      const frame = box.querySelector('iframe');
+      let vis = false;
+      const tell = () => { try { frame.contentWindow.postMessage({ type: 'demo-visible', visible: vis }, '*'); } catch (e) {} };
+      frame.addEventListener('load', tell);
+      if ('IntersectionObserver' in window) new IntersectionObserver((es) => { vis = es[0].isIntersecting; tell(); }, { threshold: 0.15 }).observe(box);
+      else { vis = true; tell(); }
+    });
     document.title = `${pageTitle(p)} • ${SITE}`;
     startNextMedia();
     bindDance();

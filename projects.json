@@ -752,6 +752,17 @@
         "type": "image"
       },
       {
+        "aspect": "16 / 9",
+        "bg": "#000",
+        "fixedWidth": 1440,
+        "locked": true,
+        "noHint": true,
+        "noPreview": true,
+        "src": "clearco-logistics-guide-sketch.html",
+        "title": "Clearco inventory logistics guide landing page",
+        "type": "sketch"
+      },
+      {
         "alt": "Modern marketing guides for the digital entrepreneur",
         "src": "modern-marketing-guides-for-the-digital-entrepreneur-07.webp",
         "type": "image"
@@ -782,7 +793,7 @@
     "noLine": true,
     "pageTitle": "",
     "summary": "",
-    "thumbnail": "modern-marketing-guides-for-the-digital-entrepreneur-thumb.png",
+    "thumbnail": "clearco-guides-cover.webp",
     "title": "Modern marketing guides for the digital entrepreneur",
     "year": 2021,
     "squareThumbnail": "clearco-square.webp",

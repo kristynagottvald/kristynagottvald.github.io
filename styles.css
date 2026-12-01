@@ -403,6 +403,9 @@ a.next:hover .hint-arrow { transform: translate(2px, -2px); }
 .block-media .figcap { position: relative; }
 /* Sketch frames: grow the viewport by a pixel on each side (no scaling, so nothing blurs) so the clipped container hides any edge line */
 .embed.sketch iframe { inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); max-width: none; }
+/* Locked sketches play by themselves: the pointer can't reach them. The frame is a fixed 16:9 desktop viewport, scaled down to the column width. */
+.embed.sketch.locked { --sc: 1; }
+.embed.sketch.locked iframe { inset: 0; width: calc(var(--fw, 1440) * 1px); height: calc(var(--fw, 1440) * 9px / 16); pointer-events: none; transform-origin: 0 0; transform: scale(var(--sc)); }
 
 /* Divider above "Next up" */
 .case-end a.next { border-top: 1px solid var(--line); padding-top: 28px; }
