@@ -145,8 +145,9 @@ function frame(now){
   // the logo simply fades in, holds, fades out
   drawLogo(easeIO(prog(T,TL.logoIn))*(1-easeIO(prog(T,TL.logoOut))));
 }
+const FIRST_T=1.2;   // the first time through starts on scene 1 with the visual and headline already in place (no fade up from black); later loops still ease in from black
 let booted=false;
-const boot=()=>{ if(booted) return; booted=true; layout(); t0=performance.now()-250; ready=true; };   // the first loop skips its first quarter-second so the screen is never empty
+const boot=()=>{ if(booted) return; booted=true; layout(); t0=performance.now()-FIRST_T*1000; ready=true; };
 if(document.fonts&&document.fonts.load){ document.fonts.load('400 40px "Instrument Sans"').then(boot,boot); setTimeout(boot,450); } else boot();
 addEventListener('resize',()=>{if(ready)layout();});
 requestAnimationFrame(frame);
