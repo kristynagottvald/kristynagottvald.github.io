@@ -757,6 +757,13 @@
         "type": "image"
       },
       {
+        "bg": "#000",
+        "src": "clearco-logistics-hero-sketch.html",
+        "title": "Clearco logistics hero",
+        "type": "sketch",
+        "noHint": true
+      },
+      {
         "body": [
           "Each guide is tailored to a specific need exploring topics in-depth, from marketing strategies to inventory management, equipping entrepreneurs with the know-how and the confidence to conquer their digital domains.",
           "The visual identity of each guide uses familiar how-to and technical references, feeling instructional. Bold web colours and gradients evoke the feeling of energy and progression. The black canvas base alludes to the ever-expanding mystical space of the internet that digital entrepreneurs thrive in. This aesthetic not only resonates with entrepreneurs seeking guidance, but also stays consistent with the overarching Clearco brand.",
@@ -765,13 +772,6 @@
         ],
         "heading": "Guides to help entrepreneurs build unstoppable brands, delivering practical tools for marketing, operations, and industry domination.",
         "type": "text"
-      },
-      {
-        "bg": "#000",
-        "src": "clearco-logistics-hero-sketch.html",
-        "title": "Clearco logistics hero",
-        "type": "sketch",
-        "noHint": true
       }
     ],
     "category": "Art direction",
