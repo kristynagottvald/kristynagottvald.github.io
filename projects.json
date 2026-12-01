@@ -765,6 +765,13 @@
         ],
         "heading": "Guides to help entrepreneurs build unstoppable brands, delivering practical tools for marketing, operations, and industry domination.",
         "type": "text"
+      },
+      {
+        "bg": "#000",
+        "src": "clearco-logistics-hero-sketch.html",
+        "title": "Clearco logistics hero",
+        "type": "sketch",
+        "noHint": true
       }
     ],
     "category": "Art direction",
