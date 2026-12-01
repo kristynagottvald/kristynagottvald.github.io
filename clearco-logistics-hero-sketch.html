@@ -129,8 +129,8 @@ function frame(now){
   const T=reduce?8:raw%TL.loop;
   ctx.setTransform(DPR,0,0,DPR,0,0); ctx.globalAlpha=1; ctx.shadowColor='transparent';
   ctx.fillStyle='#000'; ctx.fillRect(0,0,W,H);
-  // the hero visual holds one steady opacity from its fade-in until it fades out behind the logo
-  const a=bgAlpha(T)*(reduce?.7:1);
+  // the hero visual holds one steady 70% opacity from its fade-in until it fades out (from 70%) behind the logo
+  const a=bgAlpha(T)*VISUAL_OPACITY;
   BG.draw(ctx,W,H,T,now/1000,a);
   if(T<TL.s1Fade[1]){
     const pin=easeOut(prog(T,TL.s1In)), pout=easeIO(prog(T,TL.s1Fade));
@@ -145,8 +145,10 @@ function frame(now){
   // the logo simply fades in, holds, fades out
   drawLogo(easeIO(prog(T,TL.logoIn))*(1-easeIO(prog(T,TL.logoOut))));
 }
+const VISUAL_OPACITY=.7;
+const FIRST_T=1.2;   // the first time through starts on scene 1 with the visual and headline already in place (no fade up from black); later loops still ease in from black
 let booted=false;
-const boot=()=>{ if(booted) return; booted=true; layout(); t0=performance.now()-250; ready=true; };   // the first loop skips its first quarter-second so the screen is never empty
+const boot=()=>{ if(booted) return; booted=true; layout(); t0=performance.now()-FIRST_T*1000; ready=true; };
 if(document.fonts&&document.fonts.load){ document.fonts.load('400 40px "Instrument Sans"').then(boot,boot); setTimeout(boot,450); } else boot();
 addEventListener('resize',()=>{if(ready)layout();});
 requestAnimationFrame(frame);
