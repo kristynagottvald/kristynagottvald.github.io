@@ -767,9 +767,11 @@
         "type": "text"
       },
       {
-        "src": "clearco-logistics-hero.mp4",
-        "loop": true,
-        "type": "video"
+        "bg": "#000",
+        "src": "clearco-logistics-hero-sketch.html",
+        "title": "Clearco logistics hero",
+        "type": "sketch",
+        "noHint": true
       }
     ],
     "category": "Art direction",
