@@ -123,8 +123,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @keyframes ptr-click { 0%, 50%, 100% { transform: translate(0,0) scale(1); } 58% { transform: translate(1.8px,1.8px) scale(.5); } 68% { transform: translate(-.8px,-.8px) scale(1.2); } 80% { transform: translate(0,0) scale(1); } }
 @keyframes ripple { 0%, 56% { opacity: 0; transform: scale(.3); } 60% { opacity: 1; transform: scale(.6); } 86%, 100% { opacity: 0; transform: scale(3.4); } }
 /* the intro is a dark tab inset into the bottom-left of the hero; its corners are rounded and the video wraps round it */
-.reel-intro { --tab-r: 16px; position: absolute; left: 0; bottom: 0; z-index: 2; max-width: min(calc(100% - 140px), 880px); box-sizing: border-box; padding: 28px 40px 28px var(--left); background: var(--bg); border-top-right-radius: var(--tab-r); border-bottom-left-radius: 4px; }
+.reel-intro { --tab-r: 16px; position: absolute; left: 0; bottom: 0; z-index: 2; max-width: min(calc(100% - 140px), 880px); box-sizing: border-box; padding: 28px 60px 28px; background: var(--bg); border-top-right-radius: var(--tab-r); border-bottom-left-radius: 4px; }
 .reel-intro::before, .reel-intro::after { content: ""; position: absolute; width: var(--tab-r); height: var(--tab-r); background: radial-gradient(circle at 100% 0, transparent calc(var(--tab-r) - .5px), var(--bg) var(--tab-r)); pointer-events: none; }
+/* once the hero is too narrow for the tab and the project label to sit side by side, the label moves to the top-right corner */
+@container (max-width: 1240px) { .reel-hint { top: 12px; bottom: auto; } }
 .reel-intro::before { left: 0; top: calc(var(--tab-r) * -1); }
 .reel-intro::after { right: calc(var(--tab-r) * -1); bottom: 0; }
 .reel-intro p { max-width: 19em; font: 300 var(--fs-h2)/var(--lh-head) var(--cond); letter-spacing: var(--ls-head); text-wrap: pretty; }
@@ -187,7 +189,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .embed { position: relative; aspect-ratio: 16 / 9; background: var(--off-black); border-radius: var(--r-md); overflow: hidden; }
 .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .embed.sketch { background: #1e1e1e; }
-.block-text { padding: 24px 0 56px; }   /* more room under a text blurb before the next image */
+.block-text { padding: 24px 0 100px; }   /* 100px of room under a text blurb before the next image */
 .block-text:has(.text-row:not(.no-line)) { padding-top: 0; }   /* a text block that starts with a divider line sits close under the image above it (8px, the block gap) */
 .text-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; border-top: 1px solid var(--line); padding-top: 20px; }
 .text-row.no-line { border-top: 0; padding-top: 0; }
