@@ -604,7 +604,9 @@
   let restQueued = false;
   // They start only after the first sketch's opening pop-in has finished (about 3s), then one at a time, so loading
   // never competes with the animation that is playing; slide 2 is still ready well before its turn at 10s.
-  const loadRest = () => { if (restQueued) return; restQueued = true; frames.forEach((f, k) => { if (k) setTimeout(() => loadFrame(f), f.tagName === 'IMG' ? 1800 + k * 120 : 3000 + (k - 1) * 1500); }); };   // the portfolio stills are light, so they all load early
+  // Each slide starts loading about 7 seconds (videos: 10) before its first turn (never before the first sketch has finished its pop-in), so a video far down the order
+  // (Vimeo's player is slow to start) is ready when its slot arrives instead of queueing behind everything else.
+  const loadRest = () => { if (restQueued) return; restQueued = true; let at = 0; frames.forEach((f, k) => { const when = f.tagName === 'IMG' ? 1800 + k * 120 : Math.max(3000 + k * 250, at - (/vimeo/.test(f.dataset.src || '') ? 10000 : 7000)); at += +f.dataset.duration || 4000; if (k) setTimeout(() => loadFrame(f), when); }); };
   window.addEventListener('message', (e) => { if (e.data === 'lob-ready') loadRest(); });
   setTimeout(loadRest, 5000);   // fallback in case the ready message never arrives
   function showSlide(i) {
