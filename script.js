@@ -646,7 +646,6 @@
     // Non-interactive slides show only the title: no dash, no "Interactive" text, no pointer.
     const hint = $('#hint-title').closest('.reel-hint');
     hint.classList.toggle('is-plain', frames[slide].dataset.plain === '1');
-    hint.classList.toggle('is-off', !frames[slide].dataset.label);   // stills and unlabelled clips show no project label
     // Slides tied to a project turn the whole label into a link to that project, with an arrow.
     const href = frames[slide].dataset.href;
     hint.classList.toggle('is-link', !!href);

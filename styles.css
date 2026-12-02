@@ -426,4 +426,3 @@ a.next:hover .hint-arrow { transform: translate(2px, -2px); }
 .reel-frame { transition: opacity .2s linear, visibility 0s .2s; }
 .reel-frame.is-on { transition: opacity .2s linear; }
 img.reel-shot { object-fit: cover; }
-.reel-hint.is-off { display: none; }
