@@ -421,3 +421,8 @@ a.next:hover .hint-arrow { transform: translate(2px, -2px); }
 .card.is-current .card-media img { filter: blur(14px) brightness(.45); transform: scale(1.12); }
 .card-viewing { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 12px; color: #fff; background: rgba(0,0,0,.25); font: 400 var(--fs-label)/1 var(--sans); letter-spacing: var(--ls-label); text-transform: uppercase; }
 .work-list:hover .card.is-current a { opacity: 1; }
+
+/* the hero slideshow cuts hard between slides; the portfolio stills fill the frame like a cover image */
+.reel-frame, .reel-frame.is-on { transition: none; }
+img.reel-shot { object-fit: cover; }
+.reel-hint.is-off { display: none; }

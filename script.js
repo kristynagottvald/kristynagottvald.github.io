@@ -597,18 +597,21 @@
     if (mv) mv.remove();
   }
   const frames = [...document.querySelectorAll('.reel-frame')];
-  let slide = 0, slideTimer = null;
+  let slide = 0, slideTimer = null, skips = 0;
   // Only the first sketch loads at page load; the others (data-src) wait until it is running, so six iframes
   // don't fight over bandwidth while the first one is trying to start.
   const loadFrame = (f) => { if (f.dataset.src) { f.src = f.dataset.src; f.removeAttribute('data-src'); } };
   let restQueued = false;
   // They start only after the first sketch's opening pop-in has finished (about 3s), then one at a time, so loading
   // never competes with the animation that is playing; slide 2 is still ready well before its turn at 10s.
-  const loadRest = () => { if (restQueued) return; restQueued = true; frames.forEach((f, k) => { if (k) setTimeout(() => loadFrame(f), 3000 + (k - 1) * 1500); }); };
+  const loadRest = () => { if (restQueued) return; restQueued = true; frames.forEach((f, k) => { if (k) setTimeout(() => loadFrame(f), f.tagName === 'IMG' ? 1800 + k * 120 : 3000 + (k - 1) * 1500); }); };   // the portfolio stills are light, so they all load early
   window.addEventListener('message', (e) => { if (e.data === 'lob-ready') loadRest(); });
   setTimeout(loadRest, 5000);   // fallback in case the ready message never arrives
   function showSlide(i) {
     slide = (i + frames.length) % frames.length;
+    // A portfolio still that hasn't finished loading is skipped, so the cut never lands on an empty frame.
+    if (frames[slide].tagName === 'IMG' && !(frames[slide].complete && frames[slide].naturalWidth) && skips < frames.length) { skips++; return showSlide(slide + 1); }
+    skips = 0;
     loadFrame(frames[slide]);
     frames.forEach((f, k) => f.classList.toggle('is-on', k === slide));
     // A video slide has been playing (muted, looping) in the background since it loaded: start it over from the beginning as it comes in.
@@ -625,6 +628,7 @@
     // Non-interactive slides show only the title: no dash, no "Interactive" text, no pointer.
     const hint = $('#hint-title').closest('.reel-hint');
     hint.classList.toggle('is-plain', frames[slide].dataset.plain === '1');
+    hint.classList.toggle('is-off', !frames[slide].dataset.label);   // stills and unlabelled clips show no project label
     // Slides tied to a project turn the whole label into a link to that project, with an arrow.
     const href = frames[slide].dataset.href;
     hint.classList.toggle('is-link', !!href);
