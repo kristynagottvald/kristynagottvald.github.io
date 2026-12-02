@@ -128,7 +128,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .reel-intro::before { left: 0; top: calc(var(--tab-r) * -1); }
 .reel-intro::after { right: calc(var(--tab-r) * -1); bottom: 0; }
 .reel-intro p { max-width: 19em; font: 300 var(--fs-h2)/var(--lh-head) var(--cond); letter-spacing: var(--ls-head); text-wrap: pretty; }
-@media (max-width: 639px) { .reel-intro { --tab-r: 12px; max-width: calc(100% - 24px); padding: 18px 24px 18px var(--left); } .reel-video .reel-hint { top: 7px; bottom: auto; } }   /* phones: the tab takes the bottom, so the project label moves to the top */
+@media (max-width: 639px) { .reel-intro { --tab-r: 12px; right: 0; max-width: none; padding: 18px 24px 18px var(--left); border-top-right-radius: var(--tab-r); border-top-left-radius: var(--tab-r); border-bottom-right-radius: 4px; } .reel-intro::before, .reel-intro::after { display: none; } .reel-video .reel-hint { top: 7px; bottom: auto; } }   /* phones: the tab takes the bottom, so the project label moves to the top */
 .reel-intro .grey { color: var(--grey); }
 
 /* ---------- Work: heading left, 2-column grid right ---------- */
