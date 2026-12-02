@@ -597,16 +597,30 @@
     if (mv) mv.remove();
   }
   const frames = [...document.querySelectorAll('.reel-frame')];
-  let slide = 0, slideTimer = null, skips = 0;
+  let slide = 0, slideTimer = null, skips = 0, gate = 0;
   // Only the first sketch loads at page load; the others (data-src) wait until it is running, so six iframes
   // don't fight over bandwidth while the first one is trying to start.
-  const loadFrame = (f) => { if (f.dataset.src) { f.src = f.dataset.src; f.removeAttribute('data-src'); } };
+  // A Vimeo slide counts as ready once its player reports that it is playing; until then the previous slide is held rather than cutting to a black frame.
+  const isVimeo = (f) => f.tagName === 'IFRAME' && /vimeo\.com/.test(f.src || f.dataset.src || '');
+  const vimeoCmd = (f, m) => { try { f.contentWindow.postMessage(JSON.stringify(m), '*'); } catch (e) {} };
+  window.addEventListener('message', (e) => {
+    const f = frames.find((x) => x.contentWindow === e.source);
+    if (!f || !isVimeo(f)) return;
+    let d = e.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (err) { return; } }
+    if (d && (d.event === 'playProgress' || d.event === 'play' || d.event === 'timeupdate')) f.dataset.ready = '1';
+  });
+  const loadFrame = (f) => {
+    if (!f.dataset.src) return;
+    const vimeo = isVimeo(f);
+    f.src = f.dataset.src; f.removeAttribute('data-src');
+    if (vimeo) f.addEventListener('load', () => { vimeoCmd(f, { method: 'addEventListener', value: 'play' }); vimeoCmd(f, { method: 'addEventListener', value: 'playProgress' }); }, { once: true });
+  };
   let restQueued = false;
   // They start only after the first sketch's opening pop-in has finished (about 3s), then one at a time, so loading
   // never competes with the animation that is playing; slide 2 is still ready well before its turn at 10s.
   // Each slide starts loading about 7 seconds (videos: 10) before its first turn (never before the first sketch has finished its pop-in), so a video far down the order
   // (Vimeo's player is slow to start) is ready when its slot arrives instead of queueing behind everything else.
-  const loadRest = () => { if (restQueued) return; restQueued = true; let at = 0; frames.forEach((f, k) => { const when = f.tagName === 'IMG' ? 1800 + k * 120 : Math.max(3000 + k * 250, at - (/vimeo/.test(f.dataset.src || '') ? 10000 : 7000)); at += +f.dataset.duration || 4000; if (k) setTimeout(() => loadFrame(f), when); }); };
+  const loadRest = () => { if (restQueued) return; restQueued = true; let at = 0; frames.forEach((f, k) => { const when = f.tagName === 'IMG' ? 1800 + k * 120 : Math.max((/vimeo/.test(f.dataset.src || '') ? 800 : 3000) + k * 250, at - (/vimeo/.test(f.dataset.src || '') ? 10000 : 7000)); at += +f.dataset.duration || 4000; if (k) setTimeout(() => loadFrame(f), when); }); };
   window.addEventListener('message', (e) => { if (e.data === 'lob-ready') loadRest(); });
   setTimeout(loadRest, 5000);   // fallback in case the ready message never arrives
   function showSlide(i) {
@@ -615,6 +629,8 @@
     if (frames[slide].tagName === 'IMG' && !(frames[slide].complete && frames[slide].naturalWidth) && skips < frames.length) { skips++; return showSlide(slide + 1); }
     skips = 0;
     loadFrame(frames[slide]);
+    if (isVimeo(frames[slide]) && frames[slide].dataset.ready !== '1' && gate < 10) { gate++; clearTimeout(slideTimer); slideTimer = setTimeout(() => showSlide(slide), 100); return; }
+    gate = 0; frames[slide].dataset.ready = '1';   // once shown, never hold it again
     frames.forEach((f, k) => f.classList.toggle('is-on', k === slide));
     // A video slide has been playing (muted, looping) in the background since it loaded: start it over from the beginning as it comes in.
     const vf = frames[slide];
