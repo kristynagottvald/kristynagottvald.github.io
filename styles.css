@@ -128,7 +128,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .reel-intro::before { left: 0; top: calc(var(--tab-r) * -1); }
 .reel-intro::after { right: calc(var(--tab-r) * -1); bottom: 0; }
 .reel-intro p { max-width: 19em; font: 300 var(--fs-h2)/var(--lh-head) var(--cond); letter-spacing: var(--ls-head); text-wrap: pretty; }
-@media (max-width: 639px) { .reel-intro { --tab-r: 12px; right: 0; max-width: none; padding: 18px 24px 18px var(--left); border-top-right-radius: var(--tab-r); border-top-left-radius: var(--tab-r); border-bottom-right-radius: 4px; } .reel-intro::before, .reel-intro::after { display: none; } .reel-video .reel-hint { top: 7px; bottom: auto; } }   /* phones: the tab takes the bottom, so the project label moves to the top */
+@media (max-width: 639px) { .reel-intro { --tab-r: 12px; right: 0; max-width: none; padding: 18px 24px 18px var(--left); border-top-right-radius: var(--tab-r); border-top-left-radius: var(--tab-r); border-bottom-right-radius: 4px; } .reel-intro::before, .reel-intro::after { display: none; } .reel-video .reel-hint { top: 7px; bottom: auto; } .reel-intro .br-d { display: none; } }   /* phones: the tab takes the bottom, so the project label moves to the top */
 .reel-intro .grey { color: var(--grey); }
 
 /* ---------- Work: heading left, 2-column grid right ---------- */
@@ -216,7 +216,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .next-media { position: relative; width: 100%; margin: 32px 0 0 auto; aspect-ratio: 16 / 9; border-radius: var(--r-md); overflow: hidden; background: var(--off-black); }
 .next-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s linear; }
 .next-media img.is-active { opacity: 1; }
-.case-end .next-title { font: 300 var(--fs-title)/var(--lh-title) var(--cond); letter-spacing: var(--ls-head); max-width: 20ch; margin-top: 12px; }
+.case-end .next-title { font: 300 var(--fs-h2)/var(--lh-head) var(--cond); letter-spacing: var(--ls-head); max-width: 20ch; margin-top: 12px; }
 .next-title .w { display: inline-block; white-space: nowrap; }
 .next-title .ch { display: inline-block; }
 @keyframes lift { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-.14em); } }
