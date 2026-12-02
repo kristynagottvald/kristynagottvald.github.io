@@ -86,9 +86,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 /* ---------- Showreel: static hero, 70% interactive / 30% text ---------- */
-.reel { height: calc(100svh - var(--nav-h)); min-height: 520px; display: grid; grid-template-rows: 70fr 30fr; padding: 8px 8px 0; }
-.reel-stick { display: contents; }
-.reel-video { position: relative; background: #1e1e1e; overflow: hidden; border-radius: 4px; }
+.reel { height: calc(100svh - var(--nav-h)); min-height: 520px; padding: 8px; box-sizing: border-box; }   /* the hero runs to the bottom of the screen, keeping the same 8px margin as the sides */
+.reel-stick { position: relative; height: 100%; }
+.reel-video { position: absolute; inset: 0; background: #1e1e1e; overflow: hidden; border-radius: 4px; }
 .reel-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; visibility: hidden; transition: opacity .5s linear, visibility 0s .5s; }
 .reel-video { container-type: size; }
 /* the video fills the band like object-fit: cover (16:9 scaled up and centred, edges cropped); on a tall phone band it scales to the band's height and crops the sides */
@@ -122,9 +122,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .ptr-svg .ripple { transform-box: view-box; transform-origin: 7.2px 6.4px; opacity: 0; animation: ripple 2.6s ease-out infinite; }
 @keyframes ptr-click { 0%, 50%, 100% { transform: translate(0,0) scale(1); } 58% { transform: translate(1.8px,1.8px) scale(.5); } 68% { transform: translate(-.8px,-.8px) scale(1.2); } 80% { transform: translate(0,0) scale(1); } }
 @keyframes ripple { 0%, 56% { opacity: 0; transform: scale(.3); } 60% { opacity: 1; transform: scale(.6); } 86%, 100% { opacity: 0; transform: scale(3.4); } }
-.reel-intro { display: flex; align-items: center; padding: 0 var(--pad) 0 var(--left); }
-.reel-intro p { max-width: 22em; font: 300 var(--fs-h2)/var(--lh-head) var(--cond); letter-spacing: var(--ls-head); text-wrap: pretty; }
-@media (max-width: 639px) { .reel-intro { padding-top: 10px; padding-bottom: 26px; } }   /* phones: breathing room under the hero, and the copy no longer fills the whole text band */
+/* the intro is a dark tab inset into the bottom-left of the hero; its corners are rounded and the video wraps round it */
+.reel-intro { --tab-r: 16px; position: absolute; left: 0; bottom: 0; z-index: 2; max-width: min(calc(100% - 140px), 880px); box-sizing: border-box; padding: 28px 40px 28px var(--left); background: var(--bg); border-top-right-radius: var(--tab-r); border-bottom-left-radius: 4px; }
+.reel-intro::before, .reel-intro::after { content: ""; position: absolute; width: var(--tab-r); height: var(--tab-r); background: radial-gradient(circle at 100% 0, transparent calc(var(--tab-r) - .5px), var(--bg) var(--tab-r)); pointer-events: none; }
+.reel-intro::before { left: 0; top: calc(var(--tab-r) * -1); }
+.reel-intro::after { right: calc(var(--tab-r) * -1); bottom: 0; }
+.reel-intro p { max-width: 19em; font: 300 var(--fs-h2)/var(--lh-head) var(--cond); letter-spacing: var(--ls-head); text-wrap: pretty; }
+@media (max-width: 639px) { .reel-intro { --tab-r: 12px; max-width: calc(100% - 24px); padding: 18px 24px 18px var(--left); } .reel-video .reel-hint { top: 7px; bottom: auto; } }   /* phones: the tab takes the bottom, so the project label moves to the top */
 .reel-intro .grey { color: var(--grey); }
 
 /* ---------- Work: heading left, 2-column grid right ---------- */
