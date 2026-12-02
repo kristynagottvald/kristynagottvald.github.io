@@ -397,7 +397,8 @@ function drawDesign(t) {
 }
 
 function panelOff(t) {
-  return (1 - easeIO(span(t, 10.0, 11.3))) * 760 + easeIO(span(t, 13.2, 13.7)) * 760;
+  const dy = WIDE ? 1000 : 760;   // wide hero: far enough that the mail piece (which rides in the panel's slot) leaves the shorter, wider frame completely
+  return (1 - easeIO(span(t, 10.0, 11.3))) * dy + easeIO(span(t, 13.2, 13.7)) * dy;
 }
 
 function drawCard(t) {
@@ -662,7 +663,7 @@ function drawLogo(t) {
   if (e <= 0) return;
   const ctx = drawingContext;
   if (LOGO) {
-    const w = 246 * e;   // 147.6px on the 720 canvas, the same logo size as the gallery sketch
+    const w = 246 * (WIDE ? 1.7 : 1) * e;   // 147.6px on the 720 canvas, the same logo size as the gallery sketch; larger on the wide hero
     const h = (w * LOGO.height) / LOGO.width;
     ctx.drawImage(LOGO.canvas, 600 - w / 2, 600 - h / 2, w, h);
   } else {
