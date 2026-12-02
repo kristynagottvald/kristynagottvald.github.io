@@ -420,10 +420,11 @@ window.__rb={play:play,seek:seek,pause:pause,T:T};
 function fit(){var w=st.clientWidth,k=Math.min(HERO?1.534:1,(innerWidth-32)/(w*1616/2000));cv.style.setProperty('--k',Math.max(k,.5).toFixed(4))}
 fit();addEventListener('resize',fit)})();
 show();
+var HERO_FROM=1;   /* the slideshow joins the animation this many seconds in */
 if(HERO){
   /* slideshow: plays once from the start each time the slide comes in, then holds the finished frame (the slide is about one cycle long) */
-  addEventListener('message',function(e){if(e.data==='reset')play({from:0,loop:false})});
-  if(!reduce)play({from:0,loop:false});
+  addEventListener('message',function(e){if(e.data==='reset')play({from:HERO_FROM,loop:false})});
+  if(!reduce)play({from:HERO_FROM,loop:false});
 }else if(!reduce){play({from:0,loop:true});
 new IntersectionObserver(function(e){e[0].isIntersecting?resume():pause()}).observe(document.body)}
 })();

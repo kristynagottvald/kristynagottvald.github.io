@@ -618,7 +618,7 @@
     const vf = frames[slide];
     if (vf.dataset.restart === '1' && /vimeo\.com/.test(vf.src || '')) {
       const cmd = (m) => { try { vf.contentWindow.postMessage(JSON.stringify(m), '*'); } catch (e) {} };
-      cmd({ method: 'setCurrentTime', value: 0 }); cmd({ method: 'play' });
+      cmd({ method: 'setCurrentTime', value: +vf.dataset.start || 0 }); cmd({ method: 'play' });
     }
     // A "|" in a label marks where it breaks onto a second line on phones (on desktop it reads as a space).
     const parts = (frames[slide].dataset.label || '').split('|');
@@ -634,7 +634,7 @@
     hint.classList.toggle('is-link', !!href);
     if (href) hint.setAttribute('href', href); else hint.removeAttribute('href');
     // The dither sketch starts over each time the slideshow comes back to it.
-    if (['reprise-prompt-demos-sketch.html?hero=1', 'mavenoid-hero-sketch.html?hero=1', 'lob-send-sketch.html?hero=1', 'postal-fix-spot-sketch.html?hero=1', 'lob-template-card-sketch.html?hero=1'].includes(frames[slide].getAttribute('src'))) { try { frames[slide].contentWindow.postMessage('reset', '*'); } catch (e) {} }
+    if (['reprise-prompt-demos-sketch.html?hero=1', 'mavenoid-hero-sketch.html?hero=1', 'lob-send-sketch.html?hero=1', 'lob-template-card-sketch.html?hero=1'].includes(frames[slide].getAttribute('src'))) { try { frames[slide].contentWindow.postMessage('reset', '*'); } catch (e) {} }
     clearTimeout(slideTimer);
     const dwell = +frames[slide].dataset.duration || 4000;   // the replatforming sketch gets 15s (its sequence runs 17s, the next slide cuts in early)
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) slideTimer = setTimeout(() => showSlide(slide + 1), dwell);

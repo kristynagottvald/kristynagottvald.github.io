@@ -663,7 +663,7 @@ function drawLogo(t) {
   if (e <= 0) return;
   const ctx = drawingContext;
   if (LOGO) {
-    const w = 246 * (WIDE ? 1.7 : 1) * e;   // 147.6px on the 720 canvas, the same logo size as the gallery sketch; larger on the wide hero
+    const w = 246 * (WIDE ? 1.3 : 1) * e;   // 147.6px on the 720 canvas, the same logo size as the gallery sketch; larger on the wide hero
     const h = (w * LOGO.height) / LOGO.width;
     ctx.drawImage(LOGO.canvas, 600 - w / 2, 600 - h / 2, w, h);
   } else {
