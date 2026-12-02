@@ -123,7 +123,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @keyframes ptr-click { 0%, 50%, 100% { transform: translate(0,0) scale(1); } 58% { transform: translate(1.8px,1.8px) scale(.5); } 68% { transform: translate(-.8px,-.8px) scale(1.2); } 80% { transform: translate(0,0) scale(1); } }
 @keyframes ripple { 0%, 56% { opacity: 0; transform: scale(.3); } 60% { opacity: 1; transform: scale(.6); } 86%, 100% { opacity: 0; transform: scale(3.4); } }
 /* the intro is a dark tab inset into the bottom-left of the hero; its corners are rounded and the video wraps round it */
-.reel-intro { --tab-r: 16px; position: absolute; left: 0; bottom: 0; z-index: 2; max-width: min(calc(100% - 140px), 880px); box-sizing: border-box; padding: 28px 60px 28px var(--left); background: var(--bg); border-top-right-radius: var(--tab-r); border-bottom-left-radius: 4px; }
+.reel-intro { --tab-r: 16px; position: absolute; left: 0; bottom: 0; z-index: 2; max-width: min(calc(100% - 140px), 880px); box-sizing: border-box; padding: 28px 70px 28px var(--left); background: var(--bg); border-top-right-radius: var(--tab-r); border-bottom-left-radius: 4px; }
 .reel-intro::before, .reel-intro::after { content: ""; position: absolute; width: var(--tab-r); height: var(--tab-r); background: radial-gradient(circle at 100% 0, transparent calc(var(--tab-r) - .5px), var(--bg) var(--tab-r)); pointer-events: none; }
 /* once the hero is too narrow for the tab and the project label to sit side by side, the label moves to the top-right corner */
 @container (max-width: 1240px) { .reel-hint { top: 12px; bottom: auto; } }
