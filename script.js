@@ -351,27 +351,15 @@
     return list.filter(Boolean);
   }
 
-  // On desktop the "Next up" image grows from 25% of the page to the second tile's left edge while it scrolls into view (its text column slides down beside it, see CSS), and cycles every 3 seconds.
+  // The "Next up" image fills its 50% column at every size (no scroll-driven resizing) and cycles through the project's images every 3 seconds.
   let nextTimer = null;
   function stopNextMedia() { clearInterval(nextTimer); nextTimer = null; }
-  function updateNextMedia() {
-    const m = $('.next-media');
-    if (!m || currentView !== 'case') return;
-    if (!matchMedia('(min-width: 900px)').matches) { m.style.width = ''; m.parentElement.style.minHeight = ''; return; }
-    // Grows from 25% of the page to the full right column, whose left edge lines up with the Overview column above.
-    const span = (m.parentElement.clientWidth - 40) / 2;   // the right column of a two-column split with a 40px gap, like the project intro
-    const from = Math.min(1, (window.innerWidth * 0.25) / span);
-    m.parentElement.style.minHeight = span * 9 / 16 + 'px';   // reserve the full-size image so the divider below never jumps
-    const t = Math.min(1, Math.max(0, (window.innerHeight - m.getBoundingClientRect().top) / (window.innerHeight * 0.8)));
-    m.style.width = (from + (1 - from) * t) * 100 + '%';
-  }
   function startNextMedia() {
     stopNextMedia();
     const m = $('.next-media');
     if (!m) return;
     const urls = JSON.parse(m.dataset.urls || '[]');
     let i = 0;
-    updateNextMedia();
     if (urls.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     nextTimer = setInterval(() => {
       const r = m.getBoundingClientRect();
@@ -391,8 +379,6 @@
       probe.src = urls[i];
     }, 3000);
   }
-  window.addEventListener('scroll', updateNextMedia, { passive: true });
-  window.addEventListener('resize', updateNextMedia);
 
   // While the "Next up" block is hovered the title dances, rests for 2 seconds, then dances again.
   // A dance that has started always finishes; it only stops looping once the pointer leaves.
