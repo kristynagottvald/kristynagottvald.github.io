@@ -618,7 +618,7 @@
     const vf = frames[slide];
     if (vf.dataset.restart === '1' && /vimeo\.com/.test(vf.src || '')) {
       const cmd = (m) => { try { vf.contentWindow.postMessage(JSON.stringify(m), '*'); } catch (e) {} };
-      cmd({ method: 'setCurrentTime', value: 0 }); cmd({ method: 'play' });
+      cmd({ method: 'setCurrentTime', value: +vf.dataset.start || 0 }); cmd({ method: 'play' });
     }
     // A "|" in a label marks where it breaks onto a second line on phones (on desktop it reads as a space).
     const parts = (frames[slide].dataset.label || '').split('|');
