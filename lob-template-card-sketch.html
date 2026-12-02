@@ -633,15 +633,15 @@ function drawCopy(t) {
   ctx.restore();
 }
 
-const visScale = (dw) => Math.max(0.76, Math.min(1.2, 0.98 + (dw - 2110) * 0.0007));   // narrower frames shrink the visual so the copy can stay large; 1.2 is the cap on wide screens
+const visScale = (dw) => Math.max(0.76, Math.min(1.0, 0.98 + (dw - 2110) * 0.0004));   // narrower frames shrink the visual so the copy can stay large; capped at 1.0 so very wide frames give the copy the room
 const galleryDy = () => (WIDE ? -150 : 0);   // wide hero: the gallery panel sits higher (the mail piece lands in its slot, so it moves too)
-const wideShift = (dw) => dw * 0.93 - visScale(dw) * 1121;   // x offset of the visual (gallery panel and mail pieces): its panel right edge (x 1121) lands 7% in from the right
+const wideShift = (dw) => dw * 0.95 - visScale(dw) * 1121;   // x offset of the visual (gallery panel and mail pieces): its panel right edge (x 1121) lands 5% in from the right
 // wide desktop hero: the copy sits on the left, left-aligned, in the space beside the visual
 function drawCopyWide(t, dw) {
   const ctx = drawingContext;
   ctx.save();
   ctx.textBaseline = 'middle';
-  const left = dw * 0.075;
+  const left = dw * 0.06;
   const avail = wideShift(dw) + visScale(dw) * 81 - left - 36;   // room between the copy and the visual's left edge
   const sansF = (px) => '400 ' + px + 'px ' + P5_FONT;
   const serifF = (px) => 'italic 400 ' + px + 'px "EB Garamond", Georgia, serif';
