@@ -947,7 +947,7 @@
   {
     "caseStudyContent": [
       {
-        "alt": "Postmark Awards 2026 brand visuals: the porcupine mascot, the logotype and the 2026 stamp",
+        "alt": "Postmark Awards 2026 logotype in white and purple on black, with a red stamp for the O",
         "src": "postmark-awards.webp",
         "type": "image"
       },
@@ -995,7 +995,9 @@
         "src": "postmark-unboxing-sketch.html",
         "title": "Postmark Awards recipient unboxing",
         "type": "sketch",
-        "hintLabel": "Drag to orbit",
+        "noHint": true,
+        "locked": true,
+        "fixedWidth": 1440,
         "aspect": "16 / 9",
         "bg": "#2A1568"
       },

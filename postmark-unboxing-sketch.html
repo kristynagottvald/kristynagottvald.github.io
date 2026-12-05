@@ -54,7 +54,8 @@ html body nav.back:not(.sb-panel):not(:has(>div))>a,html body nav.back:not(.sb-p
 </style>
 <style>/* portfolio embed: the sandbox project bar is hidden (its controls stay in the DOM for the page scripts) */
 nav.back, nav.back.sb-panel { display: none !important; }
-#cap { display: none !important; }   /* the numbered stage caption (01 The mailer ... 06 Award pulled) is hidden in the portfolio */
+#cap { display: none !important; }
+html, body, #stage, #stage canvas { pointer-events: none !important; cursor: default !important; }   /* the numbered stage caption (01 The mailer ... 06 Award pulled) is hidden in the portfolio */
 </style>
 </head>
 <body>
@@ -597,11 +598,7 @@ function bindUI() {
   play.onclick = () => { if (mode === 'auto') { mode = 'manual'; Pm = Pshow; play.textContent = 'Play'; play.setAttribute('aria-label', 'Play the unboxing'); } else { mode = 'auto'; tAuto = Pshow <= 1 ? Pshow * FWD : FWD + (Pshow - 1) / (PMAX - 1) * SPIN; play.textContent = 'Pause'; play.setAttribute('aria-label', 'Pause the unboxing'); } };
   scrub.oninput = () => { mode = 'manual'; Pm = Pshow = scrub.value / 1000; play.textContent = 'Play'; };
   save.onclick = () => { wantSave = true; };
-  /* drag to orbit, wheel / pinch to zoom */
-  let drag = null; holder.addEventListener('pointerdown', (e) => { drag = [e.clientX, e.clientY]; holder.classList.add('drag'); holder.setPointerCapture(e.pointerId); });
-  holder.addEventListener('pointermove', (e) => { if (!drag) return; userAngle -= (e.clientX - drag[0]) * 0.006; userElev = cl(userElev + (e.clientY - drag[1]) * 0.004, -0.3, 0.8); drag = [e.clientX, e.clientY]; });
-  const up = () => { drag = null; holder.classList.remove('drag'); }; holder.addEventListener('pointerup', up); holder.addEventListener('pointercancel', up);
-  holder.addEventListener('wheel', (e) => { e.preventDefault(); userZoom = cl(userZoom + e.deltaY * 0.8, -780, 1300); }, { passive: false });
+  /* portfolio embed: no drag, zoom or wheel handling, so the award never captures the visitor's mouse or scroll */
   window.__unbox = { setP(p) { mode = 'manual'; Pm = Pshow = p; }, play() { mode = 'auto'; } };
 }
 let lastStage = -1, wantSave = false;
