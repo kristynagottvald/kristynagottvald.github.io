@@ -947,6 +947,112 @@
   {
     "caseStudyContent": [
       {
+        "alt": "Postmark Awards 2026 brand visuals: the porcupine mascot, the logotype and the 2026 stamp",
+        "src": "postmark-awards.webp",
+        "type": "image"
+      },
+      {
+        "heading": "Mail that sticks.",
+        "type": "text",
+        "body": [
+          "The Postmark Awards, presented by Lob, celebrate the campaigns, creators and teams making direct mail sharp enough to stick, and worth keeping. For the 2026 edition I art directed the whole identity and its first applications: the mascot, the logotype, the landing page, the ebook lander, the recipient unboxing, plus social and video built in code.",
+          "Role: Art direction, motion design, brand identity, mascot illustration, web design, 3D design, social creative, creative coding"
+        ]
+      },
+      {
+        "src": "postmark-brand-visuals-sketch.html",
+        "title": "Postmark Awards 2026 brand visuals",
+        "type": "sketch",
+        "noHint": true,
+        "locked": true,
+        "fixedWidth": 1440,
+        "aspect": "16 / 9",
+        "bg": "#000"
+      },
+      {
+        "heading": "One stamp, stamped everywhere",
+        "type": "text",
+        "noLine": true,
+        "body": [
+          "The identity starts with the thing that proves mail was sent. A thick, perforated postage stamp is the O in the logotype, the zero in 2026, and the flag on every quill of a flat black porcupine, a mascot that holds its own among the awards’ black, red and purple. One shape, built once in code, so it can lift, stamp down and morph between portrait, square and landscape stamps wherever the brand shows up."
+        ]
+      },
+      {
+        "src": "postmark-landing-sketch.html",
+        "title": "Postmark Awards landing page",
+        "type": "sketch",
+        "hintLabel": "Scroll",
+        "aspect": "1440 / 900"
+      },
+      {
+        "src": "postmark-ebook-sketch.html",
+        "title": "Postmark Awards ebook lander",
+        "type": "sketch",
+        "hintLabel": "Scroll",
+        "aspect": "1440 / 900"
+      },
+      {
+        "src": "postmark-unboxing-sketch.html",
+        "title": "Postmark Awards recipient unboxing",
+        "type": "sketch",
+        "hintLabel": "Drag to orbit",
+        "aspect": "16 / 9",
+        "bg": "#2A1568"
+      },
+      {
+        "heading": "Built in code, ready for every channel",
+        "type": "text",
+        "body": [
+          "Winners get a box worth opening, modelled and animated as a low-poly 3D unboxing, and the same drawing kit that makes the mascot, logotype and stamps powers the campaign’s social and video. Every post and reveal is on-brand by construction, and re-exports at any size."
+        ]
+      },
+      {
+        "src": "postmark-social-sketch.html",
+        "title": "Postmark Awards social carousel",
+        "type": "sketch",
+        "noHint": true,
+        "aspect": "1 / 1",
+        "bg": "#0B0B0B",
+        "aside": [
+          "Social, in code",
+          "A four-slide carousel drawn in canvas: the stamping logotype, the headline slapped with stamps, a count up to 2 billion pieces of mail, and the porcupine holding up the ebook."
+        ]
+      },
+      {
+        "src": "postmark-reveal-sketch.html",
+        "title": "Postmark Awards video reveal",
+        "type": "sketch",
+        "noHint": true,
+        "aspect": "16 / 9",
+        "bg": "#F3EFFF"
+      },
+      {
+        "heading": "A reveal through the porcupine’s eye",
+        "type": "text",
+        "noLine": true,
+        "body": [
+          "For video, the black porcupine plods in, its eye opens onto the footage, and the camera dives through the eye until the footage fills the frame. The stand-in footage here is drawn in code; swap in any clip and the same move reveals it."
+        ]
+      }
+    ],
+    "category": "Art direction",
+    "client": "",
+    "clientName": "Lob",
+    "hideTitle": true,
+    "id": "821405113877340160",
+    "archived": true,
+    "mediaType": "image",
+    "noLine": true,
+    "pageTitle": "Postmark Awards 2026",
+    "summary": "",
+    "thumbnail": "postmark-awards.webp",
+    "squareThumbnail": "postmark-awards-square.webp",
+    "title": "Postmark Awards",
+    "year": 2026
+  },
+  {
+    "caseStudyContent": [
+      {
         "alt": "Clearco Australia Launch",
         "src": "clearco-australia-launch.webp",
         "type": "image"
