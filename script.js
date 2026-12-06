@@ -328,10 +328,10 @@
       }
       case 'pair':
         return `<div class="pair-row">${b.images.map((m) => m.sketch
-          ? `<figure class="block-media"><div class="embed sketch" style="aspect-ratio: ${esc(m.aspect || '16 / 9')}${m.bg ? `; background: ${esc(m.bg)}` : ''}"><iframe src="${esc(m.sketch)}" title="${esc(m.title || 'Interactive sketch')}" loading="lazy" allow="autoplay"></iframe></div></figure>`
+          ? `<figure class="block-media"><div class="embed sketch" style="aspect-ratio: ${esc(m.aspect || '16 / 9')}${m.bg ? `; background: ${esc(m.bg)}` : ''}"><iframe data-src="${esc(m.sketch)}" title="${esc(m.title || 'Interactive sketch')}" allow="autoplay"></iframe></div></figure>`
           : `<figure class="block-media"><img src="${esc(m.src)}" alt="${esc(m.alt || '')}" loading="lazy"></figure>`).join('')}</div>`;
       case 'sketch':
-        return `<figure class="block-media${b.half ? (b.half === 'left' ? ' half-left' : ' half-right') : ''}"><div class="embed sketch${b.locked ? ' locked' : ''}"${b.locked ? ` data-fw="${+b.fixedWidth || 1440}"` : ''}${b.aspect || b.bg ? ` style="${b.aspect ? `aspect-ratio: ${esc(b.aspect)};` : ''}${b.bg ? ` background: ${esc(b.bg)};` : ''}"` : ''}><iframe src="${esc(b.src)}" title="${esc(b.title || 'Interactive sketch')}" loading="lazy" allow="autoplay; camera"${b.locked ? ' tabindex="-1" inert aria-hidden="true"' : ''}></iframe>${b.noHint ? '' : `<span class="reel-hint"><span class="hint-cta">${esc(b.hintLabel || 'Interactive')} <svg class="ptr-svg" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle class="ripple" cx="7.2" cy="6.4" r="2.5" fill="none" stroke="currentColor" stroke-width="1"/><path class="ptr" d="M7.2 6.4l8.4 3.3-3.6 1.4-1.4 3.6z" fill="currentColor"/></svg></span></span>`}</div></figure>`;
+        return `<figure class="block-media${b.half ? (b.half === 'left' ? ' half-left' : ' half-right') : ''}"><div class="embed sketch${b.locked ? ' locked' : ''}"${b.locked ? ` data-fw="${+b.fixedWidth || 1440}"` : ''}${b.aspect || b.bg ? ` style="${b.aspect ? `aspect-ratio: ${esc(b.aspect)};` : ''}${b.bg ? ` background: ${esc(b.bg)};` : ''}"` : ''}><iframe data-src="${esc(b.src)}" title="${esc(b.title || 'Interactive sketch')}" allow="autoplay; camera"${b.locked ? ' tabindex="-1" inert aria-hidden="true"' : ''}></iframe>${b.noHint ? '' : `<span class="reel-hint"><span class="hint-cta">${esc(b.hintLabel || 'Interactive')} <svg class="ptr-svg" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle class="ripple" cx="7.2" cy="6.4" r="2.5" fill="none" stroke="currentColor" stroke-width="1"/><path class="ptr" d="M7.2 6.4l8.4 3.3-3.6 1.4-1.4 3.6z" fill="currentColor"/></svg></span></span>`}</div></figure>`;
       case 'video':
         return `<figure class="block-media"><video src="${esc(b.src)}"${b.poster ? ` poster="${esc(b.poster)}"` : ''} controls playsinline preload="metadata"></video>${b.caption ? `<figcaption class="figcap">${esc(b.caption)}</figcaption>` : ''}</figure>`;
       default:
@@ -467,6 +467,18 @@
       }, { rootMargin: '300px 0px' })
     : null;
 
+  // Sketch iframes (p5 / canvas) are heavy: mount one only while it is near the viewport and unmount it when it is far away,
+  // so a phone never holds every canvas at once (iOS Safari blanks frames or stalls the page when it runs out of memory).
+  const sketchObserver = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          const f = e.target;
+          if (e.isIntersecting) { if (f.getAttribute('src') !== f.dataset.src) f.src = f.dataset.src; }
+          else if (f.getAttribute('src') === f.dataset.src) f.src = 'about:blank';
+        });
+      }, { rootMargin: '150% 0px' })
+    : null;
+
   function loadEmbed(box) {
     const params = new URLSearchParams({ autoplay: '1', muted: '1', loop: '1', autopause: '0', playsinline: '1', dnt: '1' });
     if (box.dataset.hash) params.set('h', box.dataset.hash);
@@ -482,6 +494,7 @@
     const p = projects.concat(archive).find((x) => x.slug === id || x.id === id);
     if (!p) { location.hash = ''; return false; }
     stackEl.innerHTML = caseHTML(p);
+    stackEl.querySelectorAll('iframe[data-src]').forEach((f) => (sketchObserver ? sketchObserver.observe(f) : (f.src = f.dataset.src)));
     stackEl.querySelectorAll('.embed[data-vimeo]').forEach((box) => (embedObserver ? embedObserver.observe(box) : loadEmbed(box)));
     // A locked sketch (a demo that plays by itself) is laid out at a fixed desktop width and scaled to fit, so it looks the same at every screen size.
     stackEl.querySelectorAll('.embed.locked[data-fw]').forEach((box) => {
