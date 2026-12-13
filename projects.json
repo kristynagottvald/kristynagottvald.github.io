@@ -1889,5 +1889,120 @@
     "squareThumbnail": "brickana-enterprise-square.webp",
     "clientName": "Brickana",
     "archived": true
+  },
+  {
+    "caseStudyContent": [
+      {
+        "aspect": "16 / 9",
+        "bg": "#faf3dc",
+        "noHint": false,
+        "src": "thread-landing-sketch.html",
+        "title": "Thread 2026 conference landing page",
+        "type": "sketch",
+        "hintLabel": "Landing page",
+        "locked": true,
+        "fixedWidth": 1440
+      },
+      {
+        "type": "text",
+        "heading": "An identity rooted in craft.",
+        "body": [
+          "Thread is the SMS marketing conference from Attentive, the text-message marketing platform: three days of talks, workshops and good company in New York, with every keynote streamed live to anyone online. It needed a landing page that could sell the program, give people online the same front-row seat, and make registering effortless.",
+          "I gave the conference an identity of its own, built on one idea, craft, in a category where everything looks the same. The page is designed to convert: a live countdown creates urgency, the dates and registration sit in one place, and four tracks (Growth, Lifecycle, Messaging and Compliance) let each audience find the talks made for them."
+        ]
+      },
+      {
+        "aspect": "16 / 9",
+        "bg": "#ffee6e",
+        "noHint": true,
+        "src": "thread-brand-visuals-sketch.html",
+        "title": "Thread brand visuals",
+        "type": "sketch",
+        "locked": true,
+        "fixedWidth": 1440
+      },
+      {
+        "aspect": "16 / 9",
+        "bg": "#faf3dc",
+        "noHint": true,
+        "src": "thread-brand-guidelines-sketch.html",
+        "title": "Thread brand guidelines",
+        "type": "sketch",
+        "locked": true,
+        "fixedWidth": 1440
+      },
+      {
+        "aspect": "16 / 9",
+        "bg": "#0f0f12",
+        "noHint": true,
+        "src": "thread-live-session-sketch.html",
+        "title": "Thread live session generator",
+        "type": "sketch",
+        "locked": true,
+        "fixedWidth": 1440
+      },
+      {
+        "type": "text",
+        "body": [
+          "Thread’s keynotes and sessions stream live on LinkedIn, so every frame on screen carries the brand. Rather than design a set of one-off screens, I built a live-session generator that runs in the browser: producers set up a session in seconds, a run-of-show mode plays the full session in order, and every screen is ready for the stream."
+        ]
+      },
+      {
+        "type": "pair",
+        "images": [
+          {
+            "src": "thread-live-intro.webp",
+            "alt": "Thread intro live screen"
+          },
+          {
+            "src": "thread-live-session.webp",
+            "alt": "Thread session title live screen"
+          }
+        ]
+      },
+      {
+        "type": "pair",
+        "images": [
+          {
+            "src": "thread-live-live.webp",
+            "alt": "Thread live screen with audience question"
+          },
+          {
+            "src": "thread-live-statement.webp",
+            "alt": "Thread statement live screen"
+          }
+        ]
+      },
+      {
+        "aspect": "16 / 9",
+        "bg": "#fff17a",
+        "noHint": true,
+        "src": "thread-follow-up-email-sketch.html",
+        "title": "Thread 2026 follow-up email",
+        "type": "sketch"
+      },
+      {
+        "type": "text",
+        "body": [
+          "Role: Creative strategy, copywriting, art direction, web design, creative coding, motion design, broadcast graphics"
+        ]
+      }
+    ],
+    "category": "Brand identity",
+    "client": "",
+    "hideTitle": true,
+    "id": "821000000000000004",
+    "cardTitle": "Thread",
+    "cardSub": "The SMS marketing conference",
+    "mediaType": "image",
+    "noLine": true,
+    "pageTitle": "Thread",
+    "summary": "",
+    "thumbnail": "thread-cover.webp",
+    "title": "Thread",
+    "year": 2026,
+    "squareThumbnail": "thread-square.webp",
+    "clientName": "Attentive",
+    "archived": true
   }
 ]
