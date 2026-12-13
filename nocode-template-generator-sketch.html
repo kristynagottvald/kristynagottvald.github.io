@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="nocode-demo-engine.js"></script>
+<script src="nocode-demo-scripts.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Banner Template Studio • Kristyna Gottvald</title>
+<meta name="description" content="Pick a format, edit the copy and style, and preview a banner template live.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--nav-h:0px;
+  --navy:#FFFFFF; --ink:#F4F3FB; --stage:#efefef; --line:#e6e6e6; --indigo:#3F33F0; --magenta:#E85CF0;
+  --lime:#3F33F0; --lav:#8A78F0; --coral:#F2694A; --text:#15153A; --muted:#777777; --dark:#15153A;
+  --font:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--ink);color:var(--text);font:400 14px/1.4 var(--font);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:1fr 360px;height:calc(100vh - var(--nav-h, 80px));height:calc(100dvh - var(--nav-h, 80px))}
+
+/* ---------- panel (the white HOB Studio look) ---------- */
+.panel{order:2;background:#fff;border-left:1px solid #e6e6e6;overflow-y:auto;padding:20px 20px 40px;font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:13px;color:#111}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.brand h1{font-size:13px;font-weight:600}
+details{border-top:1px solid #ececec;padding:16px 0}
+.brand + details{border-top:0;padding-top:0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+  font-size:13px;font-weight:600;color:#111}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:16px;font-weight:400;color:#777}
+details[open] summary::after{content:"–"}
+.fields{display:grid;gap:14px;margin-top:14px}
+label,.lbl{display:block;font-size:12px;color:#777;margin-bottom:6px;font-weight:500}
+.row{display:flex;justify-content:space-between;align-items:center}
+.row output{font-size:12px;color:#111;font-variant-numeric:tabular-nums}
+input[type=text],textarea{width:100%;background:#f3f3f3;border:0;border-radius:8px;
+  padding:9px 10px;font-size:13px;resize:vertical;font-family:inherit}
+input[type=text]:focus,textarea:focus{outline:2px solid #3d4ee0;outline-offset:2px}
+textarea:disabled{opacity:.4}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:#f3f3f3;
+  border:0;border-radius:10px;padding:3px}
+.seg button{background:none;border:0;border-radius:7px;padding:9px 6px;cursor:pointer;font-size:12px;font-weight:500;color:#111;min-height:36px}
+.seg button[aria-pressed=true]{background:#111;color:#fff}
+.seg button:hover:not([aria-pressed=true]){background:#e8e8e8}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #3d4ee0;outline-offset:2px}
+.ratio button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px}
+.ratio i{display:block;border:2px solid currentColor;border-radius:2px}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.swatches button{border:2px solid transparent;border-radius:8px;background:#f3f3f3;padding:4px;cursor:pointer;text-align:left}
+.swatches button[aria-pressed=true]{outline:2px solid #111;outline-offset:2px}
+.swatches span{display:grid;grid-template-columns:repeat(4,1fr);height:30px;border-radius:4px;overflow:hidden}
+.swatches em{display:block;font-style:normal;font-size:10px;color:#777;padding:5px 2px 1px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:none}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:#ececec;border-radius:2px}
+input[type=range]::-moz-range-track{height:4px;background:#ececec;border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;background:#111;border:0;border-radius:50%}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;background:#111;border:0;border-radius:50%}
+.check{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;color:#111;margin:0}
+.check input{width:16px;height:16px;accent-color:#111;margin:0}
+.seedrow{display:grid;grid-template-columns:1fr auto;gap:8px}
+.btn{background:#f3f3f3;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:500;font-size:12px;min-height:40px}
+.btn:hover{background:#e8e8e8}
+.btn.primary{background:#111;color:#fff}
+.btn.primary:hover{background:#2a2a2a}
+.btn:disabled{opacity:.45;cursor:default}
+.btns{display:grid;gap:8px}
+.hint{font-size:11px;color:#999}
+
+/* ---------- stage ---------- */
+.stage{display:grid;place-items:center;padding:24px;min-width:0;min-height:0;position:relative;
+  background-color:#efefef;background-image:radial-gradient(#dcdcdc 2px,transparent 2px);background-size:24px 24px}
+.inner{position:absolute;inset:24px 24px 56px;display:grid;place-items:center}
+canvas{display:block;image-rendering:auto;background:#000}
+.meta{position:absolute;left:24px;right:24px;bottom:18px;display:flex;justify-content:space-between;gap:12px;
+  font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* ---------- mobile: preview on top (sticky), controls stacked below ---------- */
+@media (max-width:860px){
+  .app{display:flex;flex-direction:column;height:auto;min-height:calc(100dvh - var(--nav-h, 80px))}
+  .stage{order:-1;position:sticky;top:0;z-index:5;height:46dvh;padding:12px;border-bottom:1px solid #e6e6e6}
+  .inner{inset:12px 12px 34px}
+  .meta{left:12px;right:12px;bottom:8px;font-size:11px}
+  .panel{border-left:0;overflow:visible;padding:16px 16px calc(40px + env(safe-area-inset-bottom))}
+}
+.xstat{font-size:12px;line-height:1.4;opacity:.75;min-height:1.4em;margin-top:6px}
+.xstat i{display:block;height:3px;margin-top:6px;background:currentColor;opacity:.9;width:0;transition:width .15s}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="panel" aria-label="Controls">
+    <div class="brand"><div><h1>Banner Template Studio</h1></div></div>
+
+    <details open>
+      <summary>Format</summary>
+      <div class="fields">
+        <div>
+          <span class="lbl">Aspect ratio</span>
+          <div class="seg ratio" data-key="aspect" role="group" aria-label="Aspect ratio">
+            <button data-v="1x1"><i style="width:22px;height:22px"></i>1:1</button>
+            <button data-v="16x9"><i style="width:30px;height:17px"></i>16:9</button>
+            <button data-v="9x16"><i style="width:17px;height:30px"></i>9:16</button>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details open>
+      <summary>Copy</summary>
+      <div class="fields">
+        <div><label for="eyebrow">Eyebrow</label><input type="text" id="eyebrow" data-text="eyebrow" autocomplete="off"></div>
+        <div><label for="heading">Heading</label><textarea id="heading" rows="2" data-text="heading"></textarea></div>
+        <label class="check"><input type="checkbox" data-key="showSub"> Show subheading</label>
+        <div><label for="sub">Subheading</label><textarea id="sub" rows="2" data-text="sub"></textarea></div>
+        <div>
+          <span class="lbl">Eyebrow position</span>
+          <div class="seg" data-key="eyebrowPos"><button data-v="above">Above</button><button data-v="below">Below</button></div>
+        </div>
+        <label class="check"><input type="checkbox" data-key="marker"> Pixel marker on eyebrow</label>
+        <div class="row"><label for="ts" style="margin:0">Type scale</label><output id="o-typeScale"></output></div>
+        <input type="range" id="ts" data-key="typeScale" min="0.7" max="1.3" step="0.05">
+      </div>
+    </details>
+
+    <details open>
+      <summary>Layout</summary>
+      <div class="fields">
+        <div>
+          <span class="lbl">Visual layout</span>
+          <div class="seg" data-key="layout">
+            <button data-v="stair">Stair</button><button data-v="around">Around</button><button data-v="band">Edge</button>
+          </div>
+        </div>
+        <div>
+          <span class="lbl">Text position</span>
+          <div class="seg" data-key="anchor"><button data-v="top">Top</button><button data-v="middle">Middle</button><button data-v="bottom">Bottom</button></div>
+        </div>
+      </div>
+    </details>
+
+    <details open>
+      <summary>Visual system</summary>
+      <div class="fields">
+        <div>
+          <span class="lbl">Theme</span>
+          <div class="swatches" data-key="theme" id="themes"></div>
+        </div>
+        <div>
+          <span class="lbl">Cell size</span>
+          <div class="seg" data-key="module">
+            <button data-v="40">Fine</button><button data-v="60">Medium</button><button data-v="120">Large</button>
+          </div>
+        </div>
+        <div><div class="row"><label for="density" style="margin:0">Density</label><output id="o-density"></output></div>
+          <input type="range" id="density" data-key="density" min="0.2" max="1" step="0.05"></div>
+        <div><div class="row"><label for="spread" style="margin:0">Spread</label><output id="o-spread"></output></div>
+          <input type="range" id="spread" data-key="spread" min="0" max="1" step="0.05"></div>
+        <div><div class="row"><label for="variety" style="margin:0">Block variety</label><output id="o-variety"></output></div>
+          <input type="range" id="variety" data-key="variety" min="0" max="1" step="0.05"></div>
+        <div><div class="row"><label for="dither" style="margin:0">Dither tiles</label><output id="o-dither"></output></div>
+          <input type="range" id="dither" data-key="dither" min="0" max="1" step="0.05"></div>
+        <label class="check"><input type="checkbox" data-key="glyphs"> Glyph tiles ({{ }} &amp; Aa)</label>
+      </div>
+    </details>
+
+    <details open>
+      <summary>Pattern seed</summary>
+      <div class="fields">
+        <div class="seedrow">
+          <input type="text" id="seed" inputmode="numeric" aria-label="Seed" autocomplete="off">
+          <button class="btn" id="shuffle" title="Shortcut: R">Shuffle</button>
+        </div>
+        <p class="hint">Same seed + same settings = same pattern. Copy stays locked to the grid when you shuffle.</p>
+        <label class="check"><input type="checkbox" data-key="grid"> Show grid &amp; safe zones</label>
+      </div>
+    </details>
+
+    <details open>
+      <summary>Export</summary>
+      <div class="fields">
+        <div><span class="lbl">File type</span>
+          <div class="seg" data-key="fmt"><button data-v="png">PNG</button><button data-v="jpg">JPG</button><button data-v="webp">WebP</button><button data-v="mp4">MP4</button></div></div>
+        <div><span class="lbl">Size</span>
+          <div class="seg" data-key="size"><button data-v="social">Social 1×</button><button data-v="retina">Retina 2×</button><button data-v="email">Email 600w</button></div></div>
+        <div class="btns">
+          <button class="btn primary" id="dl">Download <span id="dlLabel"></span></button>
+          <button class="btn" id="dlAll">Download all 3 ratios</button>
+        </div>
+        <div class="xstat" id="xstat" role="status" aria-live="polite"></div>
+      </div>
+    </details>
+  </aside>
+
+  <main class="stage" id="stage">
+    <div class="inner" id="inner"><canvas id="cv" role="img" aria-label="Banner preview"></canvas></div>
+    <div class="meta"><span id="metaDims"></span><span id="metaGrid"></span></div>
+  </main>
+</div>
+
+<script>
+/* =====================================================================
+   HERO BANNER ENGINE
+   ---------------------------------------------------------------------
+   Grid:   1 UNIT = 60px @ 1080 base. Every format is a whole number of units
+           (1:1 = 18×18, 16:9 = 32×18, 9:16 = 18×32). Margin = 2 units.
+   Type:   sizes are defined in units, so copy is identical in every format.
+   Safe zone: 16:9 (4 units) and 9:16 (6 units) keep copy below safeTop so social UI doesn't cover it.
+   Visual: tiles are placed on a module grid (40 / 60 / 120 px) that
+           subdivides the unit grid. build() is pure (state -> model) and
+           draw() is pure (model -> pixels), so porting to p5.js is a
+           matter of swapping the draw calls.
+   ===================================================================== */
+const UNIT = 60;
+const MARGIN = 2 * UNIT;
+const ASPECTS = {
+  '1x1':  {w:1080, h:1080, textW:13*UNIT, wx:.5, bias:.17},
+  '16x9': {w:1920, h:1080, textW:16*UNIT, wx:.7, safeTop:4*UNIT, bias:.38, hK:1.15, clear:{x:6.5*UNIT,y:7.5*UNIT}},
+  '9x16': {w:1080, h:1920, textW:13*UNIT, wx:.3, safeTop:6*UNIT, bias:.11, eyebrowK:1.4, big:true}
+};
+const C = {navy:'#15153A', indigo:'#3F30F2', ink:'#1B1670', magenta:'#E85DF4', lime:'#E6EA9C', lav:'#A18BFF', coral:'#FF6F5B', white:'#FFFFFF', deepnavy:'#262680'};
+const THEMES = {
+  indigo:  {name:'Indigo',   bg:C.indigo, text:C.white, eyebrow:C.lime,   tiles:[C.coral,C.magenta,C.lime,C.lav],        logoTile:C.ink},
+  midnight:{name:'Midnight', bg:C.navy,   text:C.white, eyebrow:C.lime,   tiles:[C.indigo,C.magenta,C.lime,C.lav,C.coral],logoTile:C.indigo},
+  lav:     {name:'Lavender', bg:C.lav,    text:C.navy,  eyebrow:C.navy,   tiles:[C.indigo,C.lime,C.magenta,C.deepnavy,C.coral],logoTile:C.indigo}
+};
+const FONT = '"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif';
+const SERIF = 'Georgia,"Times New Roman",serif';
+/* motion timeline (ms): hold, tiles fly off in a stagger, the Aa tiles beneath type, then flip to the real tiles */
+const T_HOLD=1500, T_EXIT_SPREAD=3200, T_EXIT_DUR=2400, T_FLIP_START=7100, T_FLIP_STAGGER=200, T_FLIP_DUR=950, T_CYCLE=12400;
+const easeIO=t=>{t=Math.min(1,Math.max(0,t));return -(Math.cos(Math.PI*t)-1)/2};
+const BAYER = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+
+const DEFAULTS = {
+  aspect:'1x1', eyebrow:'Introducing', heading:"Lob's No-Code\nDesign Suite",
+  sub:'Personalize every piece of direct mail\nwithout writing a line of code.',
+  showSub:false, eyebrowPos:'above', marker:false, typeScale:1,
+  layout:'stair', anchor:'middle', logo:'none', logoText:'Lob',
+  theme:'indigo', module:60, density:.85, spread:.5, variety:.5, dither:.3, glyphs:true,
+  seed:2417, grid:false, fmt:'png', size:'social', motion:'auto'
+};
+const state = Object.assign({}, DEFAULTS);
+
+/* ---------- helpers ---------- */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const smooth=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+const lum=h=>{const n=parseInt(h.slice(1),16),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};
+  return .2126*f(n>>16&255)+.7152*f(n>>8&255)+.0722*f(n&255)};
+const contrast=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const mctx=document.createElement('canvas').getContext('2d');
+
+function wrapText(ctx,text,maxW){
+  const out=[];
+  for(const para of text.split('\n')){
+    const words=para.split(/\s+/).filter(Boolean); let line='';
+    if(!words.length){out.push('');continue}
+    for(const w of words){
+      const t=line?line+' '+w:w;
+      if(line && ctx.measureText(t).width>maxW){out.push(line);line=w}else line=t;
+    }
+    out.push(line);
+  }
+  return out;
+}
+function trackedW(ctx,t,tr){let w=0;for(const ch of t)w+=ctx.measureText(ch).width+tr;return w-tr}
+function drawTracked(ctx,t,x,y,tr){for(const ch of t){ctx.fillText(ch,x,y);x+=ctx.measureText(ch).width+tr}}
+
+/* =====================================================================
+   BUILD: state -> model
+   ===================================================================== */
+function build(S){
+  const A=ASPECTS[S.aspect], W=A.w, H=A.h, M=+S.module, th=THEMES[S.theme];
+  const cols=W/M, rows=H/M, ts=+S.typeScale;
+  const rng=mulberry32((+S.seed||1)*7919+13);
+
+  /* ---- type (all sizes in grid units => identical in every format) ---- */
+  const hs=1.6*UNIT*ts*(A.hK||1), es=.38*UNIT*ts*(A.eyebrowK||1), ss=.58*UNIT*ts, wmS=.8*UNIT;
+  const hLH=hs*1.08, sLH=ss*1.35, gapE=.6*UNIT*ts, gapS=.5*UNIT*ts;
+  const maxW=A.textW;
+  mctx.font=`300 ${hs}px ${FONT}`;
+  const hLines=wrapText(mctx,S.heading.trim()||' ',maxW);
+  let sLines=[];
+  if(S.showSub && S.sub.trim()){mctx.font=`400 ${ss}px ${FONT}`;sLines=wrapText(mctx,S.sub.trim(),maxW)}
+  const eyebrow=(S.eyebrow||'').trim().toUpperCase();
+  const eTr=es*.14, markW=S.marker?.26*UNIT*ts*(A.eyebrowK||1):0, markGap=S.marker?.22*UNIT*ts*(A.eyebrowK||1):0;
+  mctx.font=`600 ${es}px ${FONT}`;
+  const eW=eyebrow?trackedW(mctx,eyebrow,eTr)+markW+markGap:0;
+
+  // vertical stack
+  const items=[]; // {kind,h}
+  const E={kind:'eyebrow',h:es}, Hd={kind:'heading',h:hLH*hLines.length}, Sb=sLines.length?{kind:'sub',h:sLH*sLines.length}:null;
+  if(eyebrow && S.eyebrowPos==='above'){items.push(E,{gap:gapE})}
+  items.push(Hd);
+  if(Sb)items.push({gap:gapS},Sb);
+  if(eyebrow && S.eyebrowPos==='below'){items.push({gap:gapE*.8},E)}
+  const totalH=items.reduce((a,i)=>a+(i.h||i.gap),0);
+
+  const wmOn=S.logo==='word';
+  const bottomLimit=H-MARGIN-(wmOn?wmS+UNIT:0);
+  const topLimit=Math.max(MARGIN,A.safeTop||0);
+  let y0;
+  if(S.anchor==='top') y0=topLimit;
+  else if(S.anchor==='bottom') y0=bottomLimit-totalH;
+  else y0=Math.round(((topLimit+(H-MARGIN-topLimit)*A.bias)-totalH/2)/(UNIT/2))*(UNIT/2);
+  y0=Math.max(topLimit,y0);
+
+  const texts=[]; let y=y0, textR=MARGIN;
+  for(const it of items){
+    if(it.gap){y+=it.gap;continue}
+    if(it.kind==='eyebrow'){
+      texts.push({k:'eyebrow',t:eyebrow,x:MARGIN+markW+markGap,y:y+es*.8,font:`600 ${es}px ${FONT}`,color:th.eyebrow,tr:eTr});
+      if(S.marker)texts.push({k:'marker',x:MARGIN,y:y+(es-markW)/2+es*.02,s:markW});
+      textR=Math.max(textR,MARGIN+eW);
+    }else if(it.kind==='heading'){
+      mctx.font=`300 ${hs}px ${FONT}`;
+      hLines.forEach((l,i)=>{texts.push({k:'heading',t:l,x:MARGIN,y:y+i*hLH+(hLH-hs)/2+hs*.8,font:`300 ${hs}px ${FONT}`,color:th.text,tr:-hs*.01});
+        textR=Math.max(textR,MARGIN+mctx.measureText(l).width)});
+    }else{
+      mctx.font=`400 ${ss}px ${FONT}`;
+      sLines.forEach((l,i)=>{texts.push({k:'sub',t:l,x:MARGIN,y:y+i*sLH+(sLH-ss)/2+ss*.8,font:`400 ${ss}px ${FONT}`,color:th.text,alpha:.82,tr:0});
+        textR=Math.max(textR,MARGIN+mctx.measureText(l).width)});
+    }
+    y+=it.h;
+  }
+  const textRect={x0:MARGIN,y0:y0,x1:textR,y1:y0+totalH};
+  let wm=null;
+  if(wmOn){mctx.font=`700 ${wmS}px ${FONT}`;const w=mctx.measureText(S.logoText||'').width;
+    wm={t:S.logoText||'',x:MARGIN,y:H-MARGIN,size:wmS,color:th.text,rect:{x0:MARGIN,y0:H-MARGIN-wmS*.8,x1:MARGIN+w,y1:H-MARGIN}}}
+
+  /* ---- cell grid ---- */
+  const occ=new Int16Array(cols*rows).fill(-1), forb=new Uint8Array(cols*rows);
+  const idx=(c,r)=>r*cols+c;
+  const padC=M<=60?1:0;
+  const mark=(R)=>{
+    const c0=Math.max(0,Math.floor(R.x0/M)-padC), c1=Math.min(cols-1,Math.ceil(R.x1/M)-1+padC);
+    const r0=Math.max(0,Math.floor(R.y0/M)-padC), r1=Math.min(rows-1,Math.ceil(R.y1/M)-1+padC);
+    for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++)forb[idx(c,r)]=1;
+  };
+  mark(textRect); if(wm)mark(wm.rect);
+  // keep-clear zone: a rounded halo around the copy where no tiles are placed
+  if(A.clear){
+    const kx=A.clear.x, ky=A.clear.y;
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+      const px=(c+.5)*M, py=(r+.5)*M;
+      const dx=Math.max(textRect.x0-px,0,px-textRect.x1)/kx, dy=Math.max(textRect.y0-py,0,py-textRect.y1)/ky;
+      if(Math.hypot(dx,dy)<=1)forb[idx(c,r)]=1;
+    }
+  }
+
+  // logo tile (top-right)
+  let logoTile=null;
+  if(S.logo==='tile'){
+    const L=Math.max(1,Math.ceil(2*UNIT/M));
+    logoTile={c:cols-L,r:0,w:L,h:L};
+    for(let r=0;r<L;r++)for(let c=cols-L;c<cols;c++)occ[idx(c,r)]=-2;
+  }
+
+  /* ---- probability field ---- */
+  const field=new Float32Array(cols*rows), dn=+S.density, sp=+S.spread;
+  const short=Math.min(W,H);
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+    const px=(c+.5)*M, py=(r+.5)*M, x=px/W, yy=py/H, j=rng()-.5; let p=0;
+    if(S.layout==='stair'){
+      const wx=A.wx, t=x*wx+yy*(1-wx), thr=1-(.12+.5*sp), tj=t+j*.12;
+      p=tj<thr?0:dn*(.35+.65*smooth(thr,1,tj));
+    }else if(S.layout==='band'){
+      const a=W<H?yy:x, thr=1-(.12+.4*sp), aj=a+j*.06;
+      p=aj<thr?0:dn*(.55+.45*smooth(thr,1,aj));
+    }else{
+      const de=Math.min(px,W-px,py,H-py)/short, k=.1+.34*sp;
+      const dx=Math.max(textRect.x0-px,0,px-textRect.x1), dy=Math.max(textRect.y0-py,0,py-textRect.y1);
+      const dt=Math.hypot(dx,dy)/short;
+      p=dn*Math.max(Math.exp(-de/k), .7*Math.exp(-dt/(.04+.12*sp)))*(1+j*.5);
+      if(p<.05)p=0;
+    }
+    if(A.big){   // tall format: copy sits high; tiles start a clear gap below it, thin near the copy and thicken toward the bottom edge
+      const y0f=textRect.y1+3.5*UNIT+(1-x)*6*UNIT, tf=py+j*UNIT*1.2;   // the stair climbs to the right: the cluster starts higher on the right edge
+      p=tf<y0f?0:dn*(.12+.58*smooth(y0f,H-2*UNIT,tf));
+    }
+    field[idx(c,r)]=Math.min(1,Math.max(0,p));
+  }
+
+  /* ---- place blocks ---- */
+  const v=+S.variety;
+  const SIZES=A.big?[[1,1,.12],[2,1,.35*v],[1,2,.35*v],[2,2,3*v],[3,3,2*v],[4,4,.7*v],[3,2,.4*v],[2,3,.4*v]]:[[1,1,1],[2,1,.5*v],[1,2,.5*v],[2,2,(M<=60?1.6:.8)*v],[1,4,(M<=60?.25:0)*v],[3,3,(M<=40?.8:0)*v]].filter(s=>s[2]>0);
+  const order=[...Array(cols*rows).keys()];
+  for(let i=order.length-1;i>0;i--){const k=Math.floor(rng()*(i+1));[order[i],order[k]]=[order[k],order[i]]}
+  const blocks=[]; let lastColor=null;
+  const fits=(c,r,w,h)=>{
+    if(c+w>cols||r+h>rows)return false;
+    for(let rr=r;rr<r+h;rr++)for(let cc=c;cc<c+w;cc++){const i=idx(cc,rr);if(occ[i]!==-1||forb[i]||field[i]<=0)return false}
+    return true;
+  };
+  const pickColor=(avoid)=>{
+    let col=th.tiles[Math.floor(rng()*th.tiles.length)];
+    if(col===avoid)col=th.tiles[Math.floor(rng()*th.tiles.length)];
+    return col;
+  };
+  for(const i of order){
+    if(occ[i]!==-1||forb[i])continue;
+    const c=i%cols, r=(i/cols)|0;
+    if(rng()>field[i])continue;
+    const ranked=SIZES.map(s=>({s,k:-Math.log(rng()+1e-9)/s[2]})).sort((a,b)=>a.k-b.k);
+    let pick=null; for(const {s} of ranked){if(fits(c,r,s[0],s[1])){pick=s;break}}
+    if(!pick)continue;
+    const b={c,r,w:pick[0],h:pick[1],type:'solid',fill:pickColor(lastColor)}; lastColor=b.fill;
+    const id=blocks.length;
+    for(let rr=r;rr<r+b.h;rr++)for(let cc=c;cc<c+b.w;cc++)occ[idx(cc,rr)]=id;
+    blocks.push(b);
+  }
+
+  /* ---- assign tile types ---- */
+  const eligible=blocks.filter(b=>b.w===b.h && b.w*M>=100);
+  const glyphSet=new Set();
+  if(S.glyphs){
+    const pool=[...eligible]; const n=Math.min(pool.length,2+Math.round(dn*3));
+    for(let i=0;i<n;i++){const k=Math.floor(rng()*pool.length);glyphSet.add(pool.splice(k,1)[0])}
+  }
+  const INKS=[C.indigo,C.indigo,C.indigo,C.lime,C.lime];
+  const DIRS=['L','L','L','BL','BL','R','BR','TL','TR'];
+  for(const b of blocks){
+    if(glyphSet.has(b)){
+      b.type='glyph'; const serif=rng()<.55; b.serif=serif;
+      b.glyph=serif?['{{}}','{{{}}}','{{}}','Aa','Gg'][Math.floor(rng()*5)]:['{{}}','Aa','{{}}','Aa'][Math.floor(rng()*4)];
+      b.fs=b.glyph.indexOf('{')>=0?.78+rng()*.17:.72+rng()*.1;
+      const inks=INKS.filter(c=>c!==b.fill&&contrast(c,b.fill)>=2);
+      b.fg=inks[Math.floor(rng()*inks.length)]||C.indigo;
+    }else if(rng()<S.dither){
+      b.type='dither';
+      const pool=[...new Set([...th.tiles,C.indigo,C.lime])];
+      const others=pool.filter(c=>c!==b.fill&&contrast(c,b.fill)>=1.4);
+      b.fg=others[Math.floor(rng()*others.length)]||C.white;
+      b.dir=DIRS[Math.floor(rng()*DIRS.length)]; b.top=rng()<.2?.19:0;
+    }
+  }
+  /* ---- motion: ~25% of layouts (picked by seed) animate their glyph tiles ---- */
+  const glyphs=blocks.filter(b=>b.type==='glyph');
+  const motion=glyphs.length>0 && S.motion!=='off' && (S.motion==='on' || (((Math.imul(+S.seed||1,2654435761)>>>14)&3)===0));   // 'auto' is about 25% of seeds; the demo forces it on or off
+  if(motion){
+    const mr=mulberry32((+S.seed||1)*31+7), order=glyphs.map((_,i)=>i);
+    for(let i=order.length-1;i>0;i--){const j=Math.floor(mr()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+    glyphs.forEach((b,k)=>{
+      const a=mr()*Math.PI*2, serif=mr()<.5, bgs=th.tiles.filter(c=>c!==b.fill);
+      const abg=bgs[k%bgs.length], inks=[C.indigo,C.lime].filter(c=>contrast(c,abg)>=2);
+      b.mo={dx:Math.cos(a),dy:Math.sin(a),rot:(mr()-.5)*.22,delay:mr()*T_EXIT_SPREAD,order:order[k],
+        types:k%2===1, tgt:serif?'Gg':'Aa',
+        a:{fill:abg,fg:inks[0]||C.indigo,glyph:'Aa',serif,fs:serif?.72:.82}};
+    });
+  }
+  return {W,H,M,cols,rows,blocks,texts,wm,logoTile,textRect,theme:th,S,margin:MARGIN,forb,motion,
+          logoText:S.logoText||''};
+}
+
+/* =====================================================================
+   DRAW: model -> pixels   (sc = output scale)
+   ===================================================================== */
+function fillR(ctx,x,y,w,h,sc){
+  const x0=Math.round(x*sc),y0=Math.round(y*sc),x1=Math.round((x+w)*sc),y1=Math.round((y+h)*sc);
+  ctx.fillRect(x0,y0,Math.max(1,x1-x0),Math.max(1,y1-y0));
+}
+const DITHER_RES=6; // fine dither dots
+function drawDither(ctx,b,x,y,w,h,sc){
+  const res=DITHER_RES, cols=Math.ceil(w/res), rows=Math.ceil(h/res);
+  ctx.fillStyle=b.fg;
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+    let u=c/cols, v=r/rows;
+    if(v<b.top)continue;
+    if(b.dir==='R'||b.dir==='BR'||b.dir==='TR')u=1-u;
+    if(b.dir==='TL'||b.dir==='TR')v=1-v;
+    const fade=b.dir==='L'||b.dir==='R'?1-u*1.05:(1-u)*.55+v*.55;
+    if(fade>BAYER[r%4][c%4]/16+.04){
+      const px=x+c*res, py=y+r*res;
+      fillR(ctx,px,py,Math.min(res,x+w-px),Math.min(res,y+h-py),sc);
+    }
+  }
+}
+function drawGlyph(ctx,b,x,y,s,sc){
+  ctx.save();ctx.scale(sc,sc);
+  ctx.beginPath();ctx.rect(x,y,s,s);ctx.clip();
+  ctx.font=(b.serif?'italic normal ':'normal bold ')+s*b.fs+'px '+(b.serif?SERIF:'Arial,Helvetica,sans-serif');
+  ctx.fillStyle=b.fg; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+  const brace=b.glyph.indexOf('{')>=0;
+  ctx.fillText(b.glyph,x+s/2,y+s*.5+s*b.fs*(brace?.3:.35));
+  ctx.restore();
+}
+function drawSelector(ctx,x,y,w,h,sc){
+  const n=12;
+  ctx.save();ctx.scale(sc,sc);
+  ctx.strokeStyle=C.ink;ctx.lineWidth=2;ctx.lineJoin='miter';ctx.strokeRect(x,y,w,h);
+  ctx.fillStyle=C.white;
+  for(const [hx,hy] of [[x,y],[x+w,y],[x,y+h],[x+w,y+h]]){ctx.fillRect(hx-n/2,hy-n/2,n,n);ctx.strokeRect(hx-n/2,hy-n/2,n,n)}
+  ctx.restore();
+}
+function drawFace(ctx,f,x,y,s,sc,sel){
+  ctx.fillStyle=f.fill; fillR(ctx,x,y,s,s,sc);
+  drawGlyph(ctx,f,x,y,s,sc);
+  if(f.caret){   // blinking text caret after the typed letters
+    ctx.save();ctx.scale(sc,sc);ctx.beginPath();ctx.rect(x,y,s,s);ctx.clip();
+    ctx.font='italic normal '+s*f.fs+'px '+SERIF; if(!f.serif)ctx.font='normal bold '+s*f.fs+'px Arial,Helvetica,sans-serif';
+    const w=ctx.measureText(f.glyph).width, capH=s*f.fs*.72, base=y+s*.5+s*f.fs*.35;
+    ctx.fillStyle=f.fg; ctx.fillRect(x+s/2+w/2+6,base-capH,5,capH); ctx.restore();
+  }
+  if(sel)drawSelector(ctx,x,y,s,s,sc);
+}
+function drawMotion(ctx,m,sc,t){
+  const {M,theme}=m, gl=m.blocks.filter(b=>b.type==='glyph'), travel=Math.hypot(m.W,m.H);
+  for(const b of gl){
+    const o=b.mo, x=b.c*M, y=b.r*M, s=b.w*M;
+    const real={fill:b.fill,fg:b.fg,glyph:b.glyph,serif:b.serif,fs:b.fs};
+    // face under the flying tile: "Aa" that types out a new letter pair, then flips to the real tile
+    const a=Object.assign({},o.a), u=t-(T_HOLD+o.delay+T_EXIT_DUR*.7);
+    if(o.types){
+      const seq=['Aa','A','','',o.tgt[0],o.tgt], step=150;
+      if(u>=0&&t<T_FLIP_START){a.glyph=seq[Math.min(Math.floor(u/step),seq.length-1)]; a.caret=u<seq.length*step+700&&Math.floor(t/260)%2===0}
+      else if(t>=T_FLIP_START)a.glyph=o.tgt;
+    }
+    const p=easeIO((t-T_FLIP_START-o.order*T_FLIP_STAGGER)/T_FLIP_DUR);
+    if(p<=0)drawFace(ctx,a,x,y,s,sc,false);
+    else if(p>=1)drawFace(ctx,real,x,y,s,sc,true);
+    else{
+      ctx.fillStyle=theme.bg; fillR(ctx,x,y,s,s,sc);
+      const k=Math.max(Math.abs(1-2*p),.001), cy=(y+s/2)*sc;
+      ctx.save(); ctx.translate(0,cy); ctx.scale(1,k); ctx.translate(0,-cy);
+      drawFace(ctx,p<.5?a:real,x,y,s,sc,p>=.5);
+      ctx.fillStyle='rgba(0,0,0,'+(.31*(1-k)).toFixed(3)+')'; fillR(ctx,x,y,s,s,sc);
+      ctx.restore();
+    }
+    const off=easeIO((t-T_HOLD-o.delay)/T_EXIT_DUR);
+    if(off<1){   // the real tile, selected, drifts off along its own vector
+      const px=x+o.dx*travel*off, py=y+o.dy*travel*off, cx=(px+s/2)*sc, cy2=(py+s/2)*sc;
+      ctx.save(); ctx.translate(cx,cy2); ctx.rotate(o.rot*off); ctx.translate(-cx,-cy2);
+      drawFace(ctx,real,px,py,s,sc,true); ctx.restore();
+    }
+  }
+}
+function draw(ctx,m,sc,opts={}){
+  const {W,H,M,theme}=m, anim=m.motion&&opts.t!=null;
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.fillStyle=theme.bg; ctx.fillRect(0,0,Math.ceil(W*sc),Math.ceil(H*sc));
+
+  for(const b of m.blocks){
+    const x=b.c*M,y=b.r*M,w=b.w*M,h=b.h*M;
+    ctx.fillStyle=b.fill; fillR(ctx,x,y,w,h,sc);
+    if(b.type==='dither')drawDither(ctx,b,x,y,w,h,sc);
+    else if(b.type==='glyph'&&!anim)drawGlyph(ctx,b,x,y,w,sc);
+  }
+  if(anim)drawMotion(ctx,m,sc,opts.t%T_CYCLE);
+  else for(const b of m.blocks)if(b.type==='glyph')drawSelector(ctx,b.c*M,b.r*M,b.w*M,b.h*M,sc);
+  if(m.logoTile){
+    const L=m.logoTile,x=L.c*M,y=L.r*M,w=L.w*M;
+    ctx.fillStyle=theme.logoTile; fillR(ctx,x,y,w,w,sc);
+    ctx.save();ctx.scale(sc,sc);ctx.fillStyle=C.white;ctx.textAlign='center';ctx.textBaseline='alphabetic';
+    const fs=w*.3; ctx.font=`700 ${fs}px ${FONT}`; ctx.fillText(m.logoText,x+w/2,y+w/2+fs*.35);ctx.restore();
+  }
+
+  ctx.save(); ctx.scale(sc,sc); ctx.textBaseline='alphabetic'; ctx.textAlign='left';
+  for(const t of m.texts){
+    if(t.k==='marker'){
+      const u=t.s/4; ctx.fillStyle=C.magenta;
+      for(let j=0;j<4;j++)for(let i=0;i<4;i++)if((i+j)%2===0)ctx.fillRect(t.x+i*u,t.y+j*u,u,u);
+      continue;
+    }
+    ctx.font=t.font; ctx.fillStyle=t.color; ctx.globalAlpha=t.alpha||1;
+    if(t.k==='eyebrow')drawTracked(ctx,t.t,t.x,t.y,t.tr);
+    else if(t.k==='heading')drawTracked(ctx,t.t,t.x,t.y,t.tr);
+    else ctx.fillText(t.t,t.x,t.y);
+    ctx.globalAlpha=1;
+  }
+  if(m.wm){ctx.font=`700 ${m.wm.size}px ${FONT}`;ctx.fillStyle=m.wm.color;ctx.fillText(m.wm.t,m.wm.x,m.wm.y)}
+  ctx.restore();
+
+  if(opts.grid){
+    ctx.save();ctx.scale(sc,sc);
+    const lw=1/sc*Math.max(1,sc);
+    ctx.lineWidth=lw;
+    for(let c=0;c<=m.cols;c++){ctx.strokeStyle=(c*M)%UNIT===0?'rgba(255,255,255,.35)':'rgba(255,255,255,.12)';ctx.beginPath();ctx.moveTo(c*M,0);ctx.lineTo(c*M,H);ctx.stroke()}
+    for(let r=0;r<=m.rows;r++){ctx.strokeStyle=(r*M)%UNIT===0?'rgba(255,255,255,.35)':'rgba(255,255,255,.12)';ctx.beginPath();ctx.moveTo(0,r*M);ctx.lineTo(W,r*M);ctx.stroke()}
+    ctx.setLineDash([10,8]);ctx.strokeStyle='#FF3B6B';ctx.lineWidth=2/sc*Math.max(1,sc);
+    ctx.strokeRect(MARGIN,MARGIN,W-2*MARGIN,H-2*MARGIN);
+    if(ASPECTS[m.S.aspect].safeTop){const SZ=ASPECTS[m.S.aspect].safeTop;ctx.fillStyle='rgba(255,59,107,.16)';ctx.fillRect(0,0,W,SZ);ctx.setLineDash([]);ctx.strokeStyle='#FF3B6B';ctx.beginPath();ctx.moveTo(0,SZ);ctx.lineTo(W,SZ);ctx.stroke();ctx.setLineDash([10,8])}
+    ctx.strokeStyle='#00E5FF';const R=m.textRect;ctx.strokeRect(R.x0,R.y0,R.x1-R.x0,R.y1-R.y0);
+    ctx.restore();
+  }
+}
+
+/* =====================================================================
+   UI
+   ===================================================================== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const cv=$('#cv'), cctx=cv.getContext('2d'), inner=$('#inner');
+
+// theme swatches
+$('#themes').innerHTML=Object.entries(THEMES).map(([k,t])=>
+  `<button data-v="${k}" aria-label="${t.name} theme"><span style="background:${t.bg}">${
+    t.tiles.slice(0,4).map(c=>`<b style="background:${c}"></b>`).join('')}</span><em>${t.name}</em></button>`).join('');
+$$('#themes b').forEach(b=>b.style.display='block');
+$$('#themes span').forEach((s,i)=>{const t=Object.values(THEMES)[i];s.style.background=t.bg});
+
+function syncUI(){
+  $$('[data-key]').forEach(el=>{
+    const k=el.dataset.key;
+    if(el.matches('.seg,.swatches'))el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v)===String(state[k])));
+    else if(el.type==='checkbox')el.checked=!!state[k];
+    else if(el.type==='range'){el.value=state[k];const o=$('#o-'+k);if(o)o.textContent=(+state[k]).toFixed(2).replace(/0$/,'')}
+  });
+  $$('[data-text]').forEach(el=>{if(document.activeElement!==el)el.value=state[el.dataset.text]});
+  $('#sub').disabled=!state.showSub;
+  if(document.activeElement!==$('#seed'))$('#seed').value=state.seed;
+  const d=outDims(state.aspect);
+  $('#dlLabel').textContent=`${d.w} × ${d.h} ${state.fmt.toUpperCase()}`;
+  if(!exporting)$('#xstat').textContent=state.fmt==='mp4'?(build(state).motion?'MP4 records the full 12.4 s motion loop.':'This layout is still, so the MP4 is a 3 s hold. Shuffle (R) for one of the layouts that moves.'):'';
+}
+function outScale(W){return state.size==='email'?600/W:state.fmt==='mp4'?1:state.size==='retina'?2:1}   // video stays at 1x: 2x would exceed what H.264 encoders accept
+function outDims(aspect){const A=ASPECTS[aspect],s=outScale(A.w),ev=n=>state.fmt==='mp4'?Math.round(n/2)*2:Math.round(n);return{w:ev(A.w*s),h:ev(A.h*s),s}}
+
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('.seg button,.swatches button'); if(!btn)return;
+  const key=btn.closest('[data-key]').dataset.key; let v=btn.dataset.v;
+  if(key==='module')v=+v;
+  state[key]=v; syncUI(); schedule();
+});
+document.addEventListener('input',e=>{
+  const el=e.target;
+  if(el.dataset.text){state[el.dataset.text]=el.value;schedule()}
+  else if(el.dataset.key){const k=el.dataset.key;state[k]=el.type==='checkbox'?el.checked:el.type==='range'?+el.value:el.value;syncUI();schedule()}
+});
+$('#seed').addEventListener('input',e=>{const n=parseInt(e.target.value,10);if(n>0){state.seed=n;schedule()}});
+function shuffle(){state.seed=1+Math.floor(Math.random()*99999);syncUI();schedule()}
+$('#shuffle').addEventListener('click',shuffle);
+document.addEventListener('keydown',e=>{
+  if((e.key==='r'||e.key==='R')&&!e.metaKey&&!e.ctrlKey&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))shuffle();
+});
+
+/* ---------- preview ---------- */
+let raf=0, animRaf=0;
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function schedule(){cancelAnimationFrame(raf);raf=requestAnimationFrame(renderPreview)}
+function renderPreview(){
+  const m=build(state);
+  const aw=inner.clientWidth, ah=inner.clientHeight;
+  const cs=Math.max(.05,Math.min(aw/m.W,ah/m.H));
+  cv.style.width=m.W*cs+'px'; cv.style.height=m.H*cs+'px';
+  const pv=Math.min(1,cs*(window.devicePixelRatio||1));
+  cv.width=Math.round(m.W*pv); cv.height=Math.round(m.H*pv);
+  cancelAnimationFrame(animRaf);
+  if(m.motion&&!REDUCED){const t0=performance.now(); const tick=now=>{draw(cctx,m,pv,{grid:state.grid,t:now-t0});animRaf=requestAnimationFrame(tick)}; animRaf=requestAnimationFrame(tick)}
+  else draw(cctx,m,pv,{grid:state.grid});
+  const d=outDims(state.aspect);
+  $('#metaDims').textContent=`${state.aspect.replace('x',':')} · export ${d.w} × ${d.h}`;
+  $('#metaGrid').textContent=`${m.W/UNIT}×${m.H/UNIT} units · ${m.cols}×${m.rows} cells · ${m.blocks.length} tiles${m.motion?' · ▶ motion':''}`;
+}
+new ResizeObserver(schedule).observe(inner);
+window.addEventListener('resize',schedule);
+
+/* ---------- export ---------- */
+function renderFull(aspect){
+  const st=Object.assign({},state,{aspect}), m=build(st), s=outScale(m.W);
+  const c=document.createElement('canvas'); c.width=Math.round(m.W*s); c.height=Math.round(m.H*s);
+  draw(c.getContext('2d'),m,s,{grid:false}); return c;
+}
+/* ---------- MP4 export (WebCodecs + mp4-muxer): the motion loop, or a 3 s hold for a still layout ---------- */
+const FPS=30; let exporting=false;
+const loadScript=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>no(new Error('Could not load the MP4 encoder'));document.head.appendChild(e)});
+function xprog(k,text){const x=$('#xstat');x.innerHTML=text+'<i style="width:'+Math.round(k*100)+'%"></i>'}
+async function encoderFor(w,h){
+  if(typeof VideoEncoder==='undefined')throw new Error('MP4 export needs a recent Chrome, Edge, Safari or Firefox');
+  if(!window.Mp4Muxer)await loadScript('https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.min.js');
+  for(const [mux,codec] of [['avc','avc1.640028'],['avc','avc1.4d0028'],['vp9','vp09.00.40.08']]){
+    const cfg={codec,width:w,height:h,bitrate:10e6,framerate:FPS};
+    try{if((await VideoEncoder.isConfigSupported(cfg)).supported)return{mux,cfg}}catch(e){/* try the next codec */}
+  }
+  throw new Error('This browser cannot encode MP4 video');
+}
+async function exportMP4(aspect,dry){
+  const st=Object.assign({},state,{aspect}), m=build(st), d=outDims(aspect), name=`hero-${aspect}-s${state.seed}-${d.w}x${d.h}.mp4`;
+  const total=Math.round((m.motion?T_CYCLE:3000)/1000*FPS);
+  exporting=true; $('#dl').disabled=$('#dlAll').disabled=true;
+  try{
+    if(dry){const n=m.motion?80:20;for(let i=0;i<=n;i++){xprog(i/n,'Rendering '+aspect.replace('x',':')+' MP4…');await new Promise(r=>setTimeout(r,60))}xprog(1,'Exported '+name);return}   // demo clicks show progress only
+    xprog(0,'Preparing…');
+    const {mux,cfg}=await encoderFor(d.w,d.h);
+    const muxer=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget(),video:{codec:mux,width:d.w,height:d.h,frameRate:FPS},fastStart:'in-memory'});
+    let failed=null;
+    const enc=new VideoEncoder({output:(c,meta)=>muxer.addVideoChunk(c,meta),error:e=>{failed=e}}); enc.configure(cfg);
+    const c=document.createElement('canvas'); c.width=d.w; c.height=d.h; const cx=c.getContext('2d');
+    for(let i=0;i<total;i++){
+      if(failed)throw failed;
+      draw(cx,m,d.w/m.W,{grid:false,t:i*1000/FPS});
+      const f=new VideoFrame(c,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});
+      enc.encode(f,{keyFrame:i%(FPS*2)===0}); f.close();
+      if(enc.encodeQueueSize>6||i%10===0){xprog(i/total,`Rendering ${aspect.replace('x',':')} MP4… ${Math.round(i/total*100)}%`);await new Promise(r=>setTimeout(r,0))}
+    }
+    await enc.flush(); if(failed)throw failed; enc.close(); muxer.finalize();
+    const blob=new Blob([muxer.target.buffer],{type:'video/mp4'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    xprog(1,`Saved ${name} (${(blob.size/1048576).toFixed(1)} MB)`);
+  }catch(err){xprog(0,'Export failed: '+err.message)}
+  finally{exporting=false; $('#dl').disabled=$('#dlAll').disabled=false}
+}
+function download(aspect,dry){
+  if(state.fmt==='mp4')return exportMP4(aspect,dry);
+  return new Promise(res=>{
+    const c=renderFull(aspect), type={png:'image/png',jpg:'image/jpeg',webp:'image/webp'}[state.fmt];
+    c.toBlob(b=>{
+      const a=document.createElement('a'); a.href=URL.createObjectURL(b);
+      a.download=`hero-${aspect}-s${state.seed}-${c.width}x${c.height}.${state.fmt}`;
+      document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);res();
+    },type,.92);
+  });
+}
+$('#dl').addEventListener('click',e=>download(state.aspect,!e.isTrusted));
+$('#dlAll').addEventListener('click',async e=>{const dry=!e.isTrusted;for(const a of Object.keys(ASPECTS)){await download(a,dry);await new Promise(r=>setTimeout(r,400))}});
+
+/* ---------- boot (wait for fonts so text metrics are right) ---------- */
+syncUI(); schedule();
+Promise.allSettled([
+  document.fonts.load(`300 96px "Inter Tight"`),document.fonts.load(`400 36px "Inter Tight"`),
+  document.fonts.load(`600 23px "Inter Tight"`),document.fonts.load(`700 48px "Inter Tight"`)
+]).then(()=>document.fonts.ready).then(schedule);
+</script>
+</body>
+</html>
