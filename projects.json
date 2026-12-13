@@ -1818,7 +1818,7 @@
       },
       {
         "aspect": "16 / 9",
-        "bg": "#0f0f12",
+        "bg": "#faf3dc",
         "noHint": true,
         "src": "wave-weave-demo/index.html",
         "title": "Wave Weave flow",
@@ -2013,7 +2013,7 @@
       },
       {
         "aspect": "16 / 9",
-        "bg": "#0f0f12",
+        "bg": "#faf3dc",
         "noHint": true,
         "src": "thread-live-session-sketch.html#demo",
         "title": "Thread live session generator",
@@ -2092,7 +2092,6 @@
     "title": "Thread",
     "year": 2026,
     "squareThumbnail": "thread-square.webp",
-    "clientName": "Attentive",
-    "archived": true
+    "clientName": "Attentive"
   }
 ]
