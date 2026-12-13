@@ -1480,12 +1480,12 @@
         "type": "pair",
         "images": [
           {
-            "src": "brickana-memory.webp",
-            "alt": "Brickana project memory: everything your team knows, in one place"
-          },
-          {
             "src": "brickana-trust.webp",
             "alt": "Brickana: your data stays yours"
+          },
+          {
+            "src": "brickana-memory.webp",
+            "alt": "Brickana project memory: everything your team knows, in one place"
           }
         ]
       },
