@@ -549,6 +549,7 @@ function draw() {
   if (!texReady) return;
   const dt = Math.min(0.1, deltaTime / 1000);
   if (CLIP) clock = (window.__clock != null ? window.__clock : clock + dt); else if (!reduce) clock += dt;
+  if (SOLO && HP.has('still')) clock = 1.4; /* #award&still: a held pose, no sway */
   let P;
   if (SOLO) P = 1; else if (CLIP) P = currentP(clock); else if (mode === 'auto') { tAuto += reduce ? 0 : dt; P = autoP(tAuto); Pshow = P; } else { Pshow += (Pm - Pshow) * Math.min(1, dt * 5); P = Pshow; }
   const t = clock;
