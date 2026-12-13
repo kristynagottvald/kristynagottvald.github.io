@@ -514,6 +514,23 @@
         ]
       },
       {
+        "aspect": "1 / 1",
+        "bg": "#FFFFFF",
+        "half": "left",
+        "noHint": true,
+        "src": "postmark-awards-social-sketch.html#s=3",
+        "title": "Postmark Awards social post 3",
+        "type": "sketch"
+      },
+      {
+        "aspect": "16 / 9",
+        "bg": "#7A4BFF",
+        "noHint": true,
+        "src": "postmark-awards-frame-sketch.html#a=2",
+        "title": "Mail for Good Award",
+        "type": "sketch"
+      },
+      {
         "aspect": "16 / 9",
         "bg": "#f3f2ef",
         "noHint": true,
