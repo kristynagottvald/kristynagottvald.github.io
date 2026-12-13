@@ -1939,14 +1939,17 @@
         "type": "image"
       },
       {
-        "type": "image",
-        "src": "brickana-memory.webp",
-        "alt": "Brickana project memory: everything your team knows, in one place"
-      },
-      {
-        "type": "image",
-        "src": "brickana-trust.webp",
-        "alt": "Brickana: your data stays yours"
+        "type": "pair",
+        "images": [
+          {
+            "src": "brickana-memory.webp",
+            "alt": "Brickana project memory: everything your team knows, in one place"
+          },
+          {
+            "src": "brickana-trust.webp",
+            "alt": "Brickana: your data stays yours"
+          }
+        ]
       },
       {
         "type": "image",
