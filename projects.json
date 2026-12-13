@@ -1952,6 +1952,16 @@
       },
       {
         "aspect": "16 / 9",
+        "bg": "#fff383",
+        "noHint": true,
+        "src": "thread-follow-up-email-sketch.html",
+        "title": "Thread 2026 follow-up email",
+        "type": "sketch",
+        "locked": true,
+        "fixedWidth": 1440
+      },
+      {
+        "aspect": "16 / 9",
         "bg": "#faf3dc",
         "noHint": true,
         "src": "thread-brand-guidelines-sketch.html",
@@ -2041,14 +2051,6 @@
             "alt": "Thread statement live screen"
           }
         ]
-      },
-      {
-        "aspect": "16 / 9",
-        "bg": "#fff17a",
-        "noHint": true,
-        "src": "thread-follow-up-email-sketch.html",
-        "title": "Thread 2026 follow-up email",
-        "type": "sketch"
       },
       {
         "aspect": "16 / 9",
