@@ -342,15 +342,15 @@ const items = [];
     const k = post ? 0 : ++fi;
     const asp = post ? '1x1' : (['a01','a02','a03','a04','a05','a06','a07','a08','a09','a10','a11','a12','a13','a14','a15','a16','a17','a18','a19','a20','a21','a22','a23'][k - 1], k === 2 || k === 5 || k === 8 || k === 10 || k === 12 || k === 14 || k === 16 || k === 18 || k === 20 || k === 22 ? '9x16' : '1x1');
     items.push({
-      post, asp, file: post ? null : 'assets/a' + String(k).padStart(2, '0') + '-' + asp + '.webp',
+      post, asp, file: post ? null : 'nocode-audit-assets/a' + String(k).padStart(2, '0') + '-' + asp + '.webp',
       status: post ? 'needs' : STATUS[i], ver: ver[i], camp: camp[i % 4],
       name: post ? 'LOB_NoCode_1x1_v2.png' : `LOB_${['Hero','Post','Story','Mail'][i % 4]}_${asp}_v${ver[i]}.png`
     });
   }
 }
 /* the two real campaign posts shared for the library replace two generated tiles */
-Object.assign(items[0], {file: 'assets/b01-1x1.webp', asp: '1x1', name: 'LOB_Connector_1x1_v3.png'});
-Object.assign(items[3], {file: 'assets/b02-1x1.webp', asp: '1x1', name: 'LOB_HeadStart_1x1_v3.png'});
+Object.assign(items[0], {file: 'nocode-audit-assets/b01-1x1.webp', asp: '1x1', name: 'LOB_Connector_1x1_v3.png'});
+Object.assign(items[3], {file: 'nocode-audit-assets/b02-1x1.webp', asp: '1x1', name: 'LOB_HeadStart_1x1_v3.png'});
 const statusAt = (it, t) => it.post && t >= 18000 ? 'changes' : it.status;
 const countsAt = t => { const c = {all:items.length, scan:0, needs:0, changes:0, approved:0}; items.forEach(it => { const s = statusAt(it, t); if(s === 'queued' || s === 'scanning') c.scan++; else c[s]++; }); return c; };
 

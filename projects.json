@@ -2144,6 +2144,35 @@
         "hintLabel": "Landing page"
       },
       {
+        "type": "pair",
+        "images": [
+          {
+            "src": "nocode-post-connector.webp",
+            "alt": "Use a connector that matches how you already create: InDesign and Figma social post"
+          },
+          {
+            "sketch": "nocode-field-mapping-sketch.html",
+            "title": "Dynamic Field Mapping social animation",
+            "aspect": "1 / 1",
+            "bg": "#3F30F2",
+            "locked": true,
+            "fixedWidth": 800
+          },
+          {
+            "src": "nocode-post-headstart.webp",
+            "alt": "Give yourself a head start on your next campaign: Design Library social post"
+          }
+        ]
+      },
+      {
+        "type": "video",
+        "src": "nocode-template-clip.mp4",
+        "poster": "nocode-template-poster.jpg",
+        "clip": true,
+        "title": "Template generator demo",
+        "hintLabel": "Demo • Template generator"
+      },
+      {
         "type": "sketch",
         "src": "nocode-hands-sketch.html",
         "title": "Dithered hands animation",
@@ -2154,49 +2183,12 @@
         "fixedWidth": 1440
       },
       {
-        "type": "sketch",
-        "src": "nocode-bottom-sketch.html",
-        "title": "See No-Code in action and call to action",
-        "aspect": "16 / 9",
-        "bg": "#3F32E8",
-        "noHint": true,
-        "locked": true,
-        "fixedWidth": 1440
-      },
-      {
-        "type": "image",
-        "src": "nocode-social.webp",
-        "alt": "No-Code Design Suite social posts"
-      },
-      {
-        "type": "sketch",
-        "src": "nocode-field-mapping-sketch.html",
-        "title": "Dynamic Field Mapping social animation",
-        "aspect": "1 / 1",
-        "bg": "#3F30F2",
-        "noHint": true,
-        "locked": true,
-        "half": "left"
-      },
-      {
-        "type": "sketch",
-        "src": "nocode-template-generator-sketch.html",
-        "title": "Banner template generator",
-        "aspect": "16 / 9",
-        "bg": "#efefef",
-        "noHint": true,
-        "locked": true,
-        "fixedWidth": 1440
-      },
-      {
-        "type": "sketch",
-        "src": "nocode-audit-engine-sketch.html",
-        "title": "Brand audit engine",
-        "aspect": "16 / 9",
-        "bg": "#efefef",
-        "noHint": true,
-        "locked": true,
-        "fixedWidth": 1440
+        "type": "video",
+        "src": "nocode-audit-clip.mp4",
+        "poster": "nocode-audit-poster.jpg",
+        "clip": true,
+        "title": "Audit engine demo",
+        "hintLabel": "Demo • Audit engine"
       }
     ]
   }

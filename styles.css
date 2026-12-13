@@ -105,6 +105,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hint-sep { opacity: .7; }
 .reel-hint.is-plain .hint-sep, .reel-hint.is-plain .hint-cta { display: none; }
 .reel-hint { text-decoration: none; }
+.clip-wrap { position: relative; }
+.clip-wrap video { display: block; }
+.clip-wrap .reel-hint { top: 12px; bottom: auto; }
+.hint-dot { width: 6px; height: 6px; border-radius: 50%; background: #8fd694; flex: none; display: inline-block; }
 .reel-hint .hint-go { display: none; flex: none; transition: transform .35s var(--ease); }
 .reel-hint.is-link { pointer-events: auto; cursor: pointer; }
 .reel-hint.is-link .hint-go { display: block; }
@@ -186,7 +190,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .block-media.half-left { width: calc(50% - 6px); }
 .pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }   /* two images side by side, same split as the half-width blocks */
 .pair-row .block-media { width: 100%; margin: 0; }
-@media (max-width: 700px) { .pair-row { grid-template-columns: 1fr; gap: var(--pad); } }
+.pair-row.cols-3 { grid-template-columns: repeat(3, 1fr); }   /* three posts in one row */
+@media (max-width: 700px) { .pair-row, .pair-row.cols-3 { grid-template-columns: 1fr; gap: var(--pad); } }
 .figcap { color: var(--grey); padding-top: 8px; }
 .embed { position: relative; aspect-ratio: 16 / 9; background: var(--off-black); border-radius: var(--r-md); overflow: hidden; }
 .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -414,7 +419,7 @@ a.next:hover .hint-arrow { transform: translate(2px, -2px); }
 .embed.sketch iframe { inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); max-width: none; }
 /* Locked sketches play by themselves: the pointer can't reach them. The frame is a fixed 16:9 desktop viewport, scaled down to the column width. */
 .embed.sketch.locked { --sc: 1; }
-.embed.sketch.locked iframe { inset: 0; width: calc(var(--fw, 1440) * 1px); height: calc(var(--fw, 1440) * 9px / 16); pointer-events: none; transform-origin: 0 0; transform: scale(var(--sc)); }
+.embed.sketch.locked iframe { inset: 0; width: calc(var(--fw, 1440) * 1px); height: calc(var(--fw, 1440) * 1px / var(--ar, 1.7778)); pointer-events: none; transform-origin: 0 0; transform: scale(var(--sc)); }
 
 /* Divider above "Next up" */
 .case-end a.next { border-top: 1px solid var(--line); padding-top: 28px; }

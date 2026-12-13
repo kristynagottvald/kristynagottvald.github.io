@@ -336,13 +336,17 @@
         return `<figure class="block-media"><div class="embed" data-vimeo="${id}"${hash} data-title="${esc(b.title || 'Video')}"></div></figure>`;
       }
       case 'pair':
-        return `<div class="pair-row">${b.images.map((m) => m.sketch
-          ? `<figure class="block-media"><div class="embed sketch" style="aspect-ratio: ${esc(m.aspect || '16 / 9')}${m.bg ? `; background: ${esc(m.bg)}` : ''}"><iframe data-src="${esc(m.sketch)}" title="${esc(m.title || 'Interactive sketch')}" allow="autoplay"></iframe></div></figure>`
+        return `<div class="pair-row cols-${b.images.length}">${b.images.map((m) => m.sketch
+          ? `<figure class="block-media"><div class="embed sketch${m.locked ? ' locked' : ''}"${m.locked ? ` data-fw="${+m.fixedWidth || 1440}"` : ''} style="aspect-ratio: ${esc(m.aspect || '16 / 9')}; --ar: ${arNum(m.aspect || '16 / 9')}${m.bg ? `; background: ${esc(m.bg)}` : ''}"><iframe data-src="${esc(m.sketch)}" title="${esc(m.title || 'Interactive sketch')}" allow="autoplay"${m.locked ? ' tabindex="-1" inert aria-hidden="true"' : ''}></iframe></div></figure>`
           : `<figure class="block-media"><img src="${esc(m.src)}" alt="${esc(m.alt || '')}" loading="lazy"></figure>`).join('')}</div>`;
       case 'sketch':
-        return `<figure class="block-media${b.half ? (b.half === 'left' ? ' half-left' : ' half-right') : ''}"><div class="embed sketch${b.locked ? ' locked' : ''}"${b.locked ? ` data-fw="${+b.fixedWidth || 1440}"` : ''}${b.aspect || b.bg ? ` style="${b.aspect ? `aspect-ratio: ${esc(b.aspect)};` : ''}${b.bg ? ` background: ${esc(b.bg)};` : ''}"` : ''}><iframe data-src="${esc(b.src)}" title="${esc(b.title || 'Interactive sketch')}" allow="autoplay; camera"${b.locked ? ' tabindex="-1" inert aria-hidden="true"' : ''}></iframe>${b.noHint ? '' : `<span class="reel-hint"><span class="hint-cta">${esc(b.hintLabel || 'Interactive')} ${b.hintIcon === 'play' ? '<svg class="ptr-svg play-svg" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.6 12z" fill="currentColor"/></svg>' : '<svg class="ptr-svg" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle class="ripple" cx="7.2" cy="6.4" r="2.5" fill="none" stroke="currentColor" stroke-width="1"/><path class="ptr" d="M7.2 6.4l8.4 3.3-3.6 1.4-1.4 3.6z" fill="currentColor"/></svg>'}</span></span>`}</div>${b.caption ? `<figcaption class="figcap">${esc(b.caption)}</figcaption>` : ''}</figure>`;
+        return `<figure class="block-media${b.half ? (b.half === 'left' ? ' half-left' : ' half-right') : ''}"><div class="embed sketch${b.locked ? ' locked' : ''}"${b.locked ? ` data-fw="${+b.fixedWidth || 1440}"` : ''}${b.aspect || b.bg ? ` style="${b.aspect ? `aspect-ratio: ${esc(b.aspect)}; --ar: ${arNum(b.aspect)};` : ''}${b.bg ? ` background: ${esc(b.bg)};` : ''}"` : ''}><iframe data-src="${esc(b.src)}" title="${esc(b.title || 'Interactive sketch')}" allow="autoplay; camera"${b.locked ? ' tabindex="-1" inert aria-hidden="true"' : ''}></iframe>${b.noHint ? '' : `<span class="reel-hint"><span class="hint-cta">${esc(b.hintLabel || 'Interactive')} ${b.hintIcon === 'play' ? '<svg class="ptr-svg play-svg" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.8v12.4L18.6 12z" fill="currentColor"/></svg>' : '<svg class="ptr-svg" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle class="ripple" cx="7.2" cy="6.4" r="2.5" fill="none" stroke="currentColor" stroke-width="1"/><path class="ptr" d="M7.2 6.4l8.4 3.3-3.6 1.4-1.4 3.6z" fill="currentColor"/></svg>'}</span></span>`}</div>${b.caption ? `<figcaption class="figcap">${esc(b.caption)}</figcaption>` : ''}</figure>`;
       case 'video':
-        return `<figure class="block-media"><video src="${esc(b.src)}"${b.poster ? ` poster="${esc(b.poster)}"` : ''} controls playsinline preload="metadata"></video>${b.caption ? `<figcaption class="figcap">${esc(b.caption)}</figcaption>` : ''}</figure>`;
+        if (b.clip) {
+          // a recorded demo that loops silently, with the same top-right pill as the live demos; it plays only while on screen
+          return `<figure class="block-media${b.half ? (b.half === 'left' ? ' half-left' : ' half-right') : ''}"><div class="clip-wrap"><video class="clip" src="${esc(b.src)}"${b.poster ? ` poster="${esc(b.poster)}"` : ''} loop muted playsinline preload="metadata" aria-label="${esc(b.title || 'Demo clip')}"></video>${b.hintLabel ? `<span class="reel-hint"><span class="hint-cta"><i class="hint-dot"></i>${esc(b.hintLabel)}</span></span>` : ''}</div>${b.caption ? `<figcaption class="figcap">${esc(b.caption)}</figcaption>` : ''}</figure>`;
+        }
+        return `<figure class="block-media${b.half ? (b.half === 'left' ? ' half-left' : ' half-right') : ''}"><video src="${esc(b.src)}"${b.poster ? ` poster="${esc(b.poster)}"` : ''} controls playsinline preload="metadata"></video>${b.caption ? `<figcaption class="figcap">${esc(b.caption)}</figcaption>` : ''}</figure>`;
       default:
         return '';
     }
@@ -352,6 +356,8 @@
   const wave = (t) => { let n = 0; return t.split(' ').map((w) => `<span class="w" aria-hidden="true">${[...w].map((c) => `<span class="ch" style="--i:${n++}">${esc(c)}</span>`).join('')}</span>`).join(' '); };
 
   const pageTitle = (p) => p.pageTitle || p.title;
+  // numeric ratio of an "a / b" aspect string, for locked sketches that are not 16:9
+  function arNum(a) { const m = String(a).match(/([\d.]+)\s*\/\s*([\d.]+)/); return m ? (+m[1] / +m[2]).toFixed(4) : 1.7778; }
 
   // Every image of a project, thumbnail first, for the "Next up" cycle.
   function nextImages(q) {
@@ -488,6 +494,16 @@
       }, { rootMargin: '150% 0px' })
     : null;
 
+  // Demo clips play only while they are on screen, so a long page is not decoding video it cannot show.
+  const clipObserver = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          const v = e.target;
+          if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+        });
+      }, { threshold: 0.15 })
+    : null;
+
   function loadEmbed(box) {
     const params = new URLSearchParams({ autoplay: '1', muted: '1', loop: '1', autopause: '0', playsinline: '1', dnt: '1' });
     if (box.dataset.hash) params.set('h', box.dataset.hash);
@@ -504,6 +520,7 @@
     if (!p) { location.hash = ''; return false; }
     stackEl.innerHTML = caseHTML(p);
     stackEl.querySelectorAll('iframe[data-src]').forEach((f) => (sketchObserver ? sketchObserver.observe(f) : (f.src = f.dataset.src)));
+    stackEl.querySelectorAll('video.clip').forEach((v) => { if (clipObserver) clipObserver.observe(v); else v.play().catch(() => {}); });
     stackEl.querySelectorAll('.embed[data-vimeo]').forEach((box) => (embedObserver ? embedObserver.observe(box) : loadEmbed(box)));
     // A locked sketch (a demo that plays by itself) is laid out at a fixed desktop width and scaled to fit, so it looks the same at every screen size.
     stackEl.querySelectorAll('.embed.locked[data-fw]').forEach((box) => {
