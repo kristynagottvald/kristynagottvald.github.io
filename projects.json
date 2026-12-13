@@ -1900,6 +1900,21 @@
         "alt": "Brickana home page hero",
         "src": "brickana-enterprise-02.webp",
         "type": "image"
+      },
+      {
+        "type": "image",
+        "src": "brickana-memory.webp",
+        "alt": "Brickana project memory: everything your team knows, in one place"
+      },
+      {
+        "type": "image",
+        "src": "brickana-trust.webp",
+        "alt": "Brickana: your data stays yours"
+      },
+      {
+        "type": "image",
+        "src": "brickana-cost.webp",
+        "alt": "Brickana: you cant run a big project on lost knowledge"
       }
     ],
     "category": "Brand identity",
