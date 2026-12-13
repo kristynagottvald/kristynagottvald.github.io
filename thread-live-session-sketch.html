@@ -86,6 +86,9 @@ html body nav.back>div{margin-left:auto}
 html body nav.back,html body nav.back.sb-panel{display:none!important}
 /* #demo: plays the run of show by itself, nothing in the page can be clicked, typed into or dragged */
 html.demo,html.demo *{pointer-events:none!important;user-select:none!important}
+/* #demo: the generator sits on a yellow grid with room around it */
+html.demo body{background-color:#fdf392;background-image:linear-gradient(#e5dc85 1.5px,transparent 1.5px),linear-gradient(90deg,#e5dc85 1.5px,transparent 1.5px);background-size:66px 66px;background-position:center top;overflow:hidden}
+html.demo .app{height:calc(100vh - 112px);height:calc(100dvh - 112px);margin:56px 64px;border-radius:6px;overflow:hidden;background:var(--bg);box-shadow:0 22px 60px rgba(60,50,0,.28),0 2px 0 rgba(0,0,0,.5)}
 </style>
 </head>
 <body>
