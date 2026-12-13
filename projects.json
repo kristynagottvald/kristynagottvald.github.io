@@ -467,16 +467,16 @@
         "type": "pair",
         "images": [
           {
-            "sketch": "postmark-awards-frame-sketch.html#a=0",
-            "title": "Standout Design Award",
-            "aspect": "16 / 9",
-            "bg": "#0B0B0B"
-          },
-          {
             "sketch": "postmark-awards-frame-sketch.html#a=1",
             "title": "Most Personal Award",
             "aspect": "16 / 9",
             "bg": "#F2442E"
+          },
+          {
+            "sketch": "postmark-awards-frame-sketch.html#a=0",
+            "title": "Standout Design Award",
+            "aspect": "16 / 9",
+            "bg": "#0B0B0B"
           }
         ]
       },
@@ -500,10 +500,12 @@
       {
         "aspect": "16 / 9",
         "bg": "#2A1568",
-        "noHint": true,
+        "noHint": false,
         "src": "postmark-awards-unboxing-sketch.html",
         "title": "Postmark Awards unboxing",
-        "type": "sketch"
+        "type": "sketch",
+        "hintLabel": "Unboxing video",
+        "hintIcon": "play"
       },
       {
         "type": "pair",
@@ -534,9 +536,7 @@
       },
       {
         "body": [
-          "Planned for every touchpoint from day one, from the landing page and ebook to social, video and the physical award. Designing the whole system at once meant the stamp, the mascot and the purple-and-red palette behave the same on a feed post, a landing page and a glass trophy, instead of being adapted piece by piece after launch.",
           "Winners get a moment of their own: an unboxing film that aligns the team and the vendor on the glass award. Showing the mailer, the lid and the award in motion settled the details words and flat mockups leave open, such as what is printed inside the lid, how the award sits in its insert and what the winner sees first.",
-          "Most of the pieces here are built as working code, not static mockups: the landing page, the unboxing, the LinkedIn carousel and the ebook page. That let the team review real motion, scale and sequencing early, and gave the program assets that were ready to ship and easy to update for each award category and winner.",
           "Role: Creative strategy, copywriting, art direction, brand identity, mascot illustration, motion design, web design, 3D design, social creative, creative coding"
         ],
         "type": "text"
@@ -1971,44 +1971,30 @@
         "fixedWidth": 1440
       },
       {
-        "aspect": "16 / 9",
-        "bg": "#faf3dc",
-        "noHint": true,
-        "src": "thread-brand-guidelines-sketch.html#open=logo&to=.demo&at=170",
-        "title": "Thread logo clear space",
-        "type": "sketch",
-        "locked": true,
-        "fixedWidth": 1440
+        "type": "pair",
+        "images": [
+          {
+            "src": "thread-guidelines-logo.webp",
+            "alt": "Thread logo and clear space"
+          },
+          {
+            "src": "thread-guidelines-typography.webp",
+            "alt": "Thread typography specs"
+          }
+        ]
       },
       {
-        "aspect": "16 / 9",
-        "bg": "#faf3dc",
-        "noHint": true,
-        "src": "thread-brand-guidelines-sketch.html#open=typography&to=.r&at=30",
-        "title": "Thread typography specs",
-        "type": "sketch",
-        "locked": true,
-        "fixedWidth": 1440
-      },
-      {
-        "aspect": "16 / 9",
-        "bg": "#faf3dc",
-        "noHint": true,
-        "src": "thread-brand-guidelines-sketch.html#open=badges&to=.demo&at=400",
-        "title": "Thread badges",
-        "type": "sketch",
-        "locked": true,
-        "fixedWidth": 1440
-      },
-      {
-        "aspect": "16 / 9",
-        "bg": "#faf3dc",
-        "noHint": true,
-        "src": "thread-brand-guidelines-sketch.html#open=motion&to=.demo&at=60",
-        "title": "Thread motion",
-        "type": "sketch",
-        "locked": true,
-        "fixedWidth": 1440
+        "type": "pair",
+        "images": [
+          {
+            "src": "thread-guidelines-badges.webp",
+            "alt": "Thread badges"
+          },
+          {
+            "src": "thread-guidelines-motion.webp",
+            "alt": "Thread motion"
+          }
+        ]
       },
       {
         "aspect": "16 / 9",
@@ -2067,7 +2053,7 @@
         "body": [
           "Every attendee leaves Thread with a personalized film of their own conference: the booths they visited, the talks they heard, the people they met. Built from location and engagement data and the conference content. Branded, personal and made to be shared.",
           "A conference is over in days, so the film is where the conversation continues. It brings experience, data, the attendee journey, creative and technology together, then re-cuts the story for every stage of the year and builds on the one before it. The conference becomes the start of a year-round loop: it builds the audience, turns that audience into customers and keeps the community growing.",
-          "The more someone engages at the event, the more personal their film becomes. Personalization depends on the booths they visited, the talks they attended, the networking sessions they joined and the after parties they went to. Delivering nearly 80,000 videos in a matter of days is unheard of in normal video production. With an AI engine built on location data and the conference content, it becomes possible: over 70,000 unique films in the 48 hours after the conference ended, and more than 80% of viewers watched to the end."
+          "The more someone engages at the event, the more personal their film becomes. Personalization depends on the booths they visited, the talks they attended, the networking sessions they joined and the after parties they went to. Delivering nearly 8,000 videos in a matter of days is unheard of in normal video production. With an AI engine built on location data and the conference content, it becomes possible: over 7,000 unique films in the 48 hours after the conference ended, and more than 80% of viewers watched to the end."
         ]
       },
       {
