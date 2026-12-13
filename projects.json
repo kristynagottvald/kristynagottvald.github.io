@@ -1932,7 +1932,7 @@
       },
       {
         "type": "text",
-        "heading": "An identity rooted in craft.",
+        "heading": "Thread SMS Conference, presented by Attentive",
         "body": [
           "Thread is the SMS marketing conference from Attentive, the text-message marketing platform: three days of talks, workshops and good company in New York, with every keynote streamed live to anyone online. It needed a landing page that could sell the program, give people online the same front-row seat, and make registering effortless.",
           "I gave the conference an identity of its own, built on one idea, craft, in a category where everything looks the same. The page is designed to convert: a live countdown creates urgency, the dates and registration sit in one place, and four tracks (Growth, Lifecycle, Messaging and Compliance) let each audience find the talks made for them."
@@ -2016,8 +2016,15 @@
         "title": "Thread always-on personal film",
         "type": "sketch",
         "locked": true,
-        "fixedWidth": 1440,
-        "caption": "One film per attendee, built from what they did at the conference and re-cut for every stage of the year. Change the person or the phase and the reel is re-assembled."
+        "fixedWidth": 1440
+      },
+      {
+        "type": "text",
+        "body": [
+          "Every attendee leaves Thread with a personalized film of their own conference: the booths they visited, the talks they heard, the people they met. Built from location and engagement data and the conference content. Branded, personal and made to be shared.",
+          "A conference is over in days, so the film is where the conversation continues. It brings experience, data, the attendee journey, creative and technology together, then re-cuts the story for every stage of the year and builds on the one before it. A flywheel for 365 days: build the audience, convert it, grow the community.",
+          "The more someone engages at the event, the more personal their film becomes. Personalization depends on the booths they visited, the talks they attended, the networking sessions they joined and the after parties they went to. Delivering nearly 80,000 videos in a matter of days is unheard of in normal video production. With an AI engine built on location data and the conference content, it becomes possible: over 70,000 unique films in the 48 hours after the conference ended, and more than 80% of viewers watched to the end."
+        ]
       },
       {
         "type": "text",
