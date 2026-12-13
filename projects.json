@@ -1960,6 +1960,11 @@
         "type": "image",
         "src": "brickana-logos.webp",
         "alt": "The Brickana logo on navy, coral, brown and light blue"
+      },
+      {
+        "type": "image",
+        "src": "brickana-pattern.webp",
+        "alt": "Brickana pattern built from the mark, coral on navy"
       }
     ],
     "category": "Brand identity",
