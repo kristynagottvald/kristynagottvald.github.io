@@ -4,9 +4,11 @@
 <style>
 html,body{margin:0;scrollbar-width:none;background:#161836}html::-webkit-scrollbar{display:none}
 body{font-family:"Inter","Helvetica Neue",Arial,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
-.see{background:#3F32E8;height:864px;position:relative;text-align:center}
+.see{background:#3F32E8;height:920px;position:relative;text-align:center}
 .see h2{margin:0;padding-top:114px;font:400 45px/1.15 "Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
-.panel{position:absolute;left:50%;top:229px;width:1024px;height:511px;transform:translateX(-50%);background:#312A9A}
+.panel{position:absolute;left:50%;top:229px;width:1024px;height:576px;transform:translateX(-50%);background:#161836 url(nocode-video.webp) center/cover no-repeat;overflow:hidden}
+.play{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;background:#fff;box-shadow:0 8px 30px rgba(10,10,40,.35)}
+.play::after{content:"";position:absolute;left:50%;top:50%;margin:-22px 0 0 -14px;border-style:solid;border-width:22px 0 22px 38px;border-color:transparent transparent transparent #161836}
 .cta{background:#161836;height:726px;position:relative}
 .cta .in{position:absolute;left:161px;right:161px;top:0}
 .cta h3{margin:0;padding-top:118px;max-width:880px;font:400 45px/1.14 "Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
@@ -14,7 +16,7 @@ body{font-family:"Inter","Helvetica Neue",Arial,sans-serif;color:#fff;-webkit-fo
 .rule{position:absolute;left:161px;right:161px;top:438px;height:1px;background:#8B72F0}
 .cta img{position:absolute;left:167px;top:518px;width:104px;height:auto}
 </style></head><body>
-<section class="see"><h2>See No-Code in action</h2><div class="panel" role="img" aria-label="Video placeholder"></div></section>
+<section class="see"><h2>See No-Code in action</h2><div class="panel" role="img" aria-label="No-Code Design Suite video"><span class="play"></span></div></section>
 <section class="cta"><div class="in"><h3>Ready to mail at digital speeds with fewer handoffs and zero developer support?</h3><span class="btn">Book a demo</span></div><div class="rule"></div><img src="nocode-logo.png" alt="Lob"></section>
 <script>
 /* demo: the page scrolls itself through the four sections and back, so it plays as a walkthrough */
