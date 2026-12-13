@@ -1239,19 +1239,6 @@
         ]
       },
       {
-        "type": "pair",
-        "images": [
-          {
-            "src": "thread-guidelines-badges.webp",
-            "alt": "Thread badges"
-          },
-          {
-            "src": "thread-guidelines-motion.webp",
-            "alt": "Thread motion"
-          }
-        ]
-      },
-      {
         "aspect": "16 / 9",
         "bg": "#faf3dc",
         "noHint": true,
