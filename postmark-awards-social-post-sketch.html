@@ -64,6 +64,7 @@ main{padding:24px 12px 12px;display:flex;justify-content:center}
 .s4 .tk{position:absolute;left:50%;top:50%;width:300cqw;transform:translate(-50%,-50%) rotate(-32deg);transform-origin:50% 50%;display:flex;flex-direction:column;gap:0;pointer-events:none}
 /* same metrics as the Mail that sticks ticker: line height .91 of the type size, +.045em tracking, -.09em word space, star .85em with .3em either side */
 .s4 .row{display:flex;align-items:center;white-space:nowrap;width:max-content;font:400 8cqw/.909 var(--black);height:.909em;letter-spacing:.045em;word-spacing:-.09em;text-transform:uppercase;animation:tk 70s linear infinite}
+.s4 .row,.s4 .row i svg{animation-play-state:paused!important} /* the end slide is a still */
 .s4 .row:nth-child(4n+1){animation-delay:-9s}.s4 .row:nth-child(4n+3){animation-delay:-27s}.s4 .row:nth-child(4n+2){animation-delay:-15s}.s4 .row:nth-child(4n){animation-delay:-40s}
 .s4 .row:nth-child(even){animation-direction:reverse;color:transparent;-webkit-text-stroke:.03em #fff}
 .s4 .row span{padding-right:0}.s4 .row:nth-child(even) span{padding-right:.2em}
@@ -103,6 +104,7 @@ body.clip .react,body.clip .cap{display:none}body.clip main{padding-top:14px}bod
    <section class="slide s3" aria-label="Mail for Good Award">
     <div class="award-t">Mail for<br>Good Award</div>
     <div class="sp perf"><div class="lgc">LetsGetChecked</div></div>
+    <p class="desc">Recognizing mail that puts its reach to work for good.</p>
     <canvas class="logoc" id="cLogo3" role="img" aria-label="Postmark Awards 2026 logotype"></canvas>
    </section>
    <section class="slide s4" aria-label="Get to know the 2026 winners">
