@@ -524,6 +524,7 @@
     stackEl.querySelectorAll('.embed[data-vimeo]').forEach((box) => (embedObserver ? embedObserver.observe(box) : loadEmbed(box)));
     // A locked sketch (a demo that plays by itself) is laid out at a fixed desktop width and scaled to fit, so it looks the same at every screen size.
     stackEl.querySelectorAll('.embed.locked[data-fw]').forEach((box) => {
+      box.style.setProperty('--fw', +box.dataset.fw);   // the frame is laid out at its own fixed width, then scaled to fit
       const fit = () => box.style.setProperty('--sc', box.clientWidth / +box.dataset.fw);
       fit();
       if ('ResizeObserver' in window) new ResizeObserver(fit).observe(box); else addEventListener('resize', fit);
