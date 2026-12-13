@@ -101,7 +101,7 @@
     const ratio = (a) => { const m = String(a || '').match(/([\d.]+)\s*\/\s*([\d.]+)/); return m ? m[1] / m[2] : 16 / 9; };
     (p.caseStudyContent || []).forEach((b) => {
       if (b.type === 'image' && b.src && !seen.has(b.src) && !/placeholder/.test(b.src)) { seen.add(b.src); items.push({ t: 'img', src: b.src, dwell: PV_DWELL }); }
-      else if (b.type === 'sketch' && b.src && !b.noPreview) items.push({ t: 'sketch', src: b.src, ar: ratio(b.aspect), bg: b.bg, dwell: PV_DWELL_LIVE });
+      else if (b.type === 'sketch' && b.src && !b.noPreview) items.push({ t: 'sketch', src: b.src, ar: ratio(b.aspect), bg: b.bg, fw: b.locked ? (+b.fixedWidth || 1440) : 0, dwell: PV_DWELL_LIVE });
       else if (b.type === 'vimeo' && b.id) items.push({ t: 'vimeo', id: String(b.id).replace(/\D/g, ''), hash: b.hash, dwell: PV_DWELL_LIVE });
     });
     return items;
@@ -134,6 +134,15 @@
     m.forEach((el) => el.remove());
     pvPre.delete(card);
   }
+  // A desktop design (locked, fixed width) previews at its full desktop width, scaled down to cover the card, instead of reflowing to the card's narrow width.
+  function pvFit(el, media) {
+    const f = el.firstChild;
+    if (!f || !f.dataset || !f.dataset.fw) return;
+    const fw = +f.dataset.fw, ar = parseFloat(f.style.getPropertyValue('--ar')) || 16 / 9, w = media.clientWidth, h = media.clientHeight;
+    if (!w || !h) return;
+    f.style.width = fw + 'px'; f.style.height = (fw / ar) + 'px';
+    f.style.transform = `translate(-50%, -50%) scale(${Math.max(w / fw, h / (fw / ar))})`;
+  }
   function pvLayer(it) {
     let el;
     if (it.t === 'img') { el = document.createElement('img'); el.alt = ''; el.src = it.src; }
@@ -142,7 +151,7 @@
       el.style.background = it.bg || '#1e1e1e';
       const f = document.createElement('iframe');
       f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
-      if (it.t === 'sketch') { f.style.setProperty('--ar', it.ar); f.className = 'pv-sketch'; f.src = it.src + (it.src.includes('?') ? '&' : '?') + 'preview=1'; }   // ?preview=1: sketches with sound stay silent here
+      if (it.t === 'sketch') { f.style.setProperty('--ar', it.ar); f.className = 'pv-sketch'; if (it.fw) { f.dataset.fw = it.fw; f.classList.add('pv-fw'); } f.src = it.src + (it.src.includes('?') ? '&' : '?') + 'preview=1'; }   // ?preview=1: sketches with sound stay silent here
       else { f.className = 'pv-vimeo'; f.allow = 'autoplay'; f.src = `https://player.vimeo.com/video/${it.id}?background=1&autoplay=1&muted=1&loop=1&autopause=0&dnt=1${it.hash ? '&h=' + it.hash : ''}`; }
       el.appendChild(f);
     }
@@ -171,13 +180,13 @@
     const show = () => {
       if (pv.card !== card || el.dataset.shown) return;
       el.dataset.shown = '1';
-      media.appendChild(el);
+      media.appendChild(el); pvFit(el, media);
       requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-on')));
       setTimeout(() => pvClearBefore(el), 60);
       pv.timer = setTimeout(() => pvStep(card, items), it.dwell);
     };
     if (it.t === 'img') { el.onload = show; el.onerror = () => { pv.timer = setTimeout(() => pvStep(card, items), 0); }; }
-    else { if (!pre) media.appendChild(el); el.dataset.shown = '1'; const f = el.firstChild; let done = false; const go = () => { if (done) return; done = true; if (pv.card !== card) return; requestAnimationFrame(() => el.classList.add('is-on')); setTimeout(() => pvClearBefore(el), 60); pv.timer = setTimeout(() => pvStep(card, items), it.dwell); }; if (pre && el.dataset.ready) setTimeout(go, 0); else { f.addEventListener('load', () => setTimeout(go, 400)); setTimeout(go, 2500); } }
+    else { if (!pre) { media.appendChild(el); pvFit(el, media); } el.dataset.shown = '1'; const f = el.firstChild; let done = false; const go = () => { if (done) return; done = true; if (pv.card !== card) return; requestAnimationFrame(() => el.classList.add('is-on')); setTimeout(() => pvClearBefore(el), 60); pv.timer = setTimeout(() => pvStep(card, items), it.dwell); }; if (pre && el.dataset.ready) setTimeout(go, 0); else { f.addEventListener('load', () => setTimeout(go, 400)); setTimeout(go, 2500); } }
   }
   function pvStop() {
     clearTimeout(pv.timer); clearTimeout(pv.start);

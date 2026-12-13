@@ -396,6 +396,7 @@ a.next:hover .hint-arrow { transform: translate(2px, -2px); }
 .pv-layer iframe { border: 0; pointer-events: none; max-width: none; }
 .pv-sketch { aspect-ratio: var(--ar); width: max(100cqw, calc(100cqh * var(--ar))); }   /* cover: crop to the card instead of letterboxing */
 .pv-layer iframe { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }   /* centered on the card even when taller or wider than it */
+.pv-sketch.pv-fw { aspect-ratio: auto; transform-origin: 50% 50%; }   /* sized and scaled by pvFit() to the card */
 .pv-vimeo { width: max(100cqw, 177.78cqh); height: max(56.25cqw, 100cqh); }
 
 /* "Selected Work" at the foot of a project: the same two-column layout as the home page */
