@@ -2114,16 +2114,16 @@
     "mediaType": "image",
     "noLine": true,
     "summary": "",
-    "thumbnail": "nocode-cover.webp",
+    "thumbnail": "nocode-cover2.webp",
     "title": "No-Code Design Suite",
     "year": 2025,
-    "squareThumbnail": "nocode-square.webp",
+    "squareThumbnail": "nocode-square2.webp",
     "clientName": "Lob",
     "pageTitle": "Lob No-Code Design Suite",
     "caseStudyContent": [
       {
         "type": "image",
-        "src": "nocode-cover.webp",
+        "src": "nocode-cover2.webp",
         "alt": "Lob No-Code Design Suite"
       },
       {
