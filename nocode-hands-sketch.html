@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No-Code Design Suite: dithered hands</title>
+<style>html,body{margin:0;height:100%;background:#141735;overflow:hidden}canvas{display:block}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+</head><body>
+<script>
+// Procedurally generated dithered 'Creation of Adam' hands
+const bgNavy = "#141735";
+const c_pink = "#D768EB", c_yellow = "#E6EB99", c_blue = "#4131F1", c_lightBlue = "#A48EFF";
+const bayerMatrix = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+const gridCols = 16, gridRows = 10;
+let sqSize, pixelRes, startX, startY;
+let allBlocks = [], animState = 'DOWN', blockIdx = 0, timer = 0;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function setup() { createCanvas(windowWidth, windowHeight); frameRate(30); initBlocks(); if (reduced) { blockIdx = allBlocks.length; animState = 'PAUSE_BOTTOM'; timer = -1e9; } }
+
+function initBlocks() {
+  allBlocks = [];
+  const recordBlock = (col, row, type, col1, col2, dir, flipX = false, size = 1) => allBlocks.push({ col, row, type, col1, col2, dir, flipX, size, order: col + row });
+  const recordHandCluster = (c, r) => {
+    recordBlock(c + 0, r + 0, 'dither', c_yellow, c_pink, 'LR'); recordBlock(c + 1, r + 0, 'dither', c_yellow, c_pink, 'LR', true);
+    recordBlock(c + 2, r + 0, 'dither', c_yellow, c_pink, 'LR'); recordBlock(c + 3, r + 0, 'dither', c_yellow, c_pink, 'LR', true);
+    recordBlock(c + 4, r + 0, 'solid', c_pink); recordBlock(c + 5, r + 0, 'solid', c_pink); recordBlock(c + 6, r + 0, 'solid', c_pink);
+    recordBlock(c + 0, r + 1, 'solid', c_yellow); recordBlock(c + 1, r + 1, 'solid', c_pink); recordBlock(c + 2, r + 1, 'solid', c_pink);
+    recordBlock(c + 3, r + 1, 'solid', c_pink); recordBlock(c + 4, r + 1, 'solid', c_pink);
+    recordBlock(c + 5, r + 1, 'dither', c_blue, c_pink, 'LR'); recordBlock(c + 6, r + 1, 'dither', c_blue, c_pink, 'LR', true);
+    recordBlock(c + 0, r + 2, 'solid', c_yellow); recordBlock(c + 1, r + 2, 'solid', c_pink); recordBlock(c + 2, r + 2, 'solid', c_pink);
+    recordBlock(c + 3, r + 2, 'solid', c_pink); recordBlock(c + 4, r + 2, 'solid', c_pink); recordBlock(c + 5, r + 2, 'solid', c_blue); recordBlock(c + 6, r + 2, 'solid', c_blue);
+    recordBlock(c + 0, r + 3, 'solid', c_pink); recordBlock(c + 1, r + 3, 'solid', c_pink); recordBlock(c + 2, r + 3, 'dither', c_blue, c_pink, 'LR', true);
+    recordBlock(c + 3, r + 3, 'solid', c_pink); recordBlock(c + 4, r + 3, 'solid', c_pink); recordBlock(c + 5, r + 3, 'solid', c_blue);
+    recordBlock(c + 6, r + 3, 'dither', c_pink, c_blue, 'LR', true);
+  };
+  recordHandCluster(0, 0);
+  recordBlock(7.0, 3.5, 'solid', c_blue, null, null, false, 0.5); recordBlock(7.5, 3.5, 'solid', c_pink, null, null, false, 0.5);
+  recordBlock(7.0, 4.0, 'solid', c_blue, null, null, false, 0.5); recordBlock(7.5, 4.0, 'solid', c_lightBlue, null, null, false, 0.5);
+  recordBlock(8.0, 4.0, 'solid', c_blue, null, null, false, 0.5); recordBlock(8.5, 4.0, 'dither', c_blue, c_pink, 'LR', false, 0.5);
+  recordBlock(9.0, 4.0, 'solid', c_pink, null, null, false, 0.5);
+  recordBlock(7.0, 4.5, 'dither', c_blue, c_pink, 'LR', false, 0.5); recordBlock(7.5, 4.5, 'solid', c_yellow, null, null, false, 0.5);
+  recordBlock(8.5, 4.5, 'solid', c_pink, null, null, false, 0.5);
+  recordBlock(7.5, 5.0, 'solid', c_pink, null, null, false, 0.5); recordBlock(8.5, 5.5, 'solid', c_yellow, null, null, false, 0.5);
+  recordHandCluster(9, 6);
+  allBlocks.sort((a, b) => a.order - b.order);
+}
+
+function draw() {
+  background(bgNavy);
+  let rawSqSize = Math.min(windowWidth / gridCols, windowHeight / gridRows);
+  sqSize = Math.max(10, Math.floor(rawSqSize / 10) * 10); pixelRes = sqSize / 10;
+  startX = (width - gridCols * sqSize) / 2; startY = (height - gridRows * sqSize) / 2;
+  switch (animState) {
+    case 'DOWN': blockIdx += 0.8; if (blockIdx >= allBlocks.length) { blockIdx = allBlocks.length; animState = 'PAUSE_BOTTOM'; timer = 0; } break;
+    case 'PAUSE_BOTTOM': timer++; if (timer > 30) animState = 'UP'; break;
+    case 'UP': blockIdx -= 1.5; if (blockIdx <= 0) { blockIdx = 0; animState = 'PAUSE_TOP'; timer = 0; } break;
+    case 'PAUSE_TOP': timer++; if (timer > 30) animState = 'DOWN'; break;
+  }
+  for (let i = 0; i < Math.floor(blockIdx); i++) renderStoredBlock(allBlocks[i]);
+}
+
+function renderStoredBlock(b) {
+  const x = startX + b.col * sqSize, y = startY + b.row * sqSize, w = sqSize * b.size, h = sqSize * b.size;
+  noStroke();
+  if (b.type === 'solid') { fill(b.col1); rect(x, y, w, h); }
+  else { fill(b.col2); rect(x, y, w, h); drawDitherGradient(x, y, w, h, b.col1, b.dir, pixelRes, b.flipX, false); }
+}
+
+function drawDitherGradient(x, y, w, h, dotColor, direction, res, flipX, flipY) {
+  fill(dotColor); noStroke();
+  for (let dy = 0; dy < h; dy += res) for (let dx = 0; dx < w; dx += res) {
+    const mx = Math.floor(flipX ? (w - dx - res) / res : dx / res), my = Math.floor(flipY ? (h - dy - res) / res : dy / res);
+    const threshold = bayerMatrix[my % 4][mx % 4] / 16.0;
+    let fade = (direction === 'LR') ? 1.0 - (dx / w) : dx / w;
+    if (flipX) fade = 1.0 - fade;
+    if (fade > threshold) rect(x + dx, y + dy, res, res);
+  }
+}
+
+function windowResized() { resizeCanvas(windowWidth, windowHeight); }
+</script>
+</body></html>

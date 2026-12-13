@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lob's No-Code Design Suite</title>
+<style>html,body{scrollbar-width:none}html::-webkit-scrollbar{display:none}</style>
+</head><body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+<script>
+// ==========================================
+// 0. DITHER OVERLAYS (drawn in code, replace the exported PNG textures)
+// ==========================================
+const BAYER4 = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+function makeOverlays(p) {
+  // key: [dot colour, pixel size, direction]
+  const spec = {
+    lightpurp: ['#A48EFF', 5, 'LR'], limeLrg: ['#E6EB99', 8, 'LR'], limeMed: ['#E6EB99', 6, 'RL'], limeSmall: ['#E6EB99', 4, 'LR'],
+    purpLrg: ['#4131F1', 8, 'RL'], purpMed: ['#4131F1', 6, 'LR'], purpMed2: ['#4131F1', 6, 'TB'], purpSmall: ['#4131F1', 4, 'RL'], redMed: ['#FF6F5C', 6, 'LR']
+  };
+  const out = {};
+  for (const key in spec) {
+    const [col, res, dir] = spec[key], S = 120, g = p.createGraphics(S, S);
+    g.pixelDensity(1); g.noStroke(); g.fill(col);
+    for (let y = 0; y < S; y += res) for (let x = 0; x < S; x += res) {
+      const t = BAYER4[(y / res) % 4][(x / res) % 4] / 16;
+      const u = dir === 'LR' ? 1 - x / S : dir === 'RL' ? x / S : y / S;
+      if (u > t + 0.05) g.rect(x, y, res, res);
+    }
+    out[key] = g;
+  }
+  return out;
+}
+
+function initApp() {
+  document.title = "Lob's No-Code Design Suite";
+  const style = document.createElement('style');
+  style.innerHTML = `
+    body, html { margin:0; padding:0; width:100%; overflow-x:hidden; font-family:'Inter',-apple-system,'Helvetica Neue',Arial,sans-serif; background-color:#141735; color:white; display:flex; flex-direction:column; }
+    .hero-section { position:relative; width:100%; height:100vh; min-height:700px; flex:0 0 auto; overflow:hidden; }
+    .interactive-grid-section { position:relative; width:100%; height:100vh; min-height:700px; flex:0 0 auto; background-color:#141735; overflow:hidden; }
+    .library-section { position:relative; width:100%; height:100vh; min-height:700px; flex:0 0 auto; background-color:#141735; display:flex; align-items:center; padding:0 100px; box-sizing:border-box; overflow:hidden; }
+    .connector-section { position:relative; width:100%; height:100vh; min-height:700px; flex:0 0 auto; overflow:hidden; background-color:#23264A; display:flex; align-items:center; justify-content:flex-end; padding:0 100px; box-sizing:border-box; }
+    #canvas-container, #canvas-two-container { position:absolute; top:0; left:0; width:100%; height:100%; z-index:1; }
+    #canvas-three-container { position:absolute; right:0; top:0; width:65%; height:100%; z-index:1; }
+    #canvas-four-container { position:absolute; left:0; top:0; width:60%; height:100%; z-index:1; }
+    canvas { display:block; }
+    #ui-layer { position:relative; z-index:2; display:flex; flex-direction:column; height:100%; pointer-events:none; }
+    .banner { background-color:#6C4BFF; text-align:center; padding:14px; font-size:14px; pointer-events:auto; position:relative; z-index:10; }
+    .banner a { color:white; text-decoration:underline; font-weight:600; }
+    nav { display:flex; justify-content:space-between; align-items:center; padding:20px 80px; pointer-events:auto; background-color:transparent; position:relative; z-index:10; }
+    .nav-left, .nav-right { display:flex; align-items:center; font-size:13px; font-weight:500; }
+    .nav-right { gap:35px; }
+    .cta-buttons { display:flex; gap:15px; align-items:center; }
+    .logo-container { margin-right:55px; display:flex; align-items:center; }
+    .logo { width:60px; height:auto; display:block; }
+    .nav-links { display:flex; gap:35px; }
+    .nav-links span, .nav-right span { cursor:pointer; letter-spacing:0.2px; }
+    .nav-links span { color:#E8E8E8; }
+    .cyan-text { color:#CBF8FF !important; }
+    .btn-outline { border:1px solid rgba(255,255,255,0.4); padding:10px 20px; border-radius:0; color:white !important; cursor:pointer; }
+    .btn-solid { background-color:#E6EB99; color:#141735 !important; padding:10px 20px; border-radius:0; font-weight:600; cursor:pointer; }
+    .hero { flex-grow:1; display:flex; align-items:center; padding:0 60px; pointer-events:auto; }
+    .hero-content { max-width:550px; margin-top:-25px; margin-left:135px; }
+    .intro { color:#d7e8c3; font-size:13px; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:25px; font-weight:500; }
+    h1 { font-size:78px; font-weight:300; line-height:1.1; color:#d7e8c3; margin:0 0 30px 0; letter-spacing:-1px; }
+    p.desc { font-size:19px; line-height:1.5; color:rgba(255,255,255,0.9); font-weight:400; }
+    .grid-overlay-box { position:absolute; z-index:2; background-color:transparent; color:#141735; text-align:center; pointer-events:none; }
+    .grid-overlay-box h2 { font-size:54px; font-weight:300; margin:0 0 25px 0; letter-spacing:-1px; line-height:1.1; }
+    .grid-overlay-box p { font-size:20px; line-height:1.5; margin:0; font-weight:400; }
+    .library-content { flex:0 0 35%; max-width:450px; z-index:2; margin-left:65px; }
+    .library-content h2 { font-size:50px; font-weight:500; margin:0 0 25px 0; letter-spacing:-1px; color:#FFFFFF; }
+    .library-content p { font-size:19px; line-height:1.6; margin:0; color:rgba(255,255,255,0.9); font-weight:400; }
+    .connector-content { flex:0 0 40%; max-width:450px; z-index:2; margin-right:65px; }
+    .connector-content h2 { font-size:50px; font-weight:500; margin:0 0 25px 0; letter-spacing:-1px; color:#FFFFFF; line-height:1.1; }
+    .connector-content p { font-size:19px; line-height:1.6; margin:0; color:rgba(255,255,255,0.9); font-weight:400; }
+  `;
+  document.head.appendChild(style);
+
+  document.body.innerHTML = `
+    <section class="hero-section">
+      <div id="canvas-container"></div>
+      <div id="ui-layer">
+        <div class="banner"><span style="color:#FF85D8;margin-right:3px;font-size:20px;vertical-align:middle;"></span> No-Code Design Suite just released! <a href="#">Try it out</a></div>
+        <nav>
+          <div class="nav-left">
+            <div class="logo-container"><img src="nocode-logo.png" alt="Lob" class="logo"></div>
+            <div class="nav-links"><span>Product</span><span>Solutions</span><span>Resources</span><span>Pricing</span></div>
+          </div>
+          <div class="nav-right">
+            <span class="cyan-text">CONTACT</span><span class="cyan-text">LOGIN</span>
+            <div class="cta-buttons"><span class="btn-outline">Get started for free</span><span class="btn-solid">Book a demo</span></div>
+          </div>
+        </nav>
+        <div class="hero"><div class="hero-content">
+          <div class="intro">Introducing</div>
+          <h1>Lob's No-Code<br>Design Suite</h1>
+          <p class="desc">What if sending dynamic, data-driven mail was an easy choice? Now, your personalized mail campaigns can go from idea to design to production faster &ndash; with fewer handoffs and zero developer support.</p>
+        </div></div>
+      </div>
+    </section>
+    <section class="interactive-grid-section">
+      <div id="canvas-two-container"></div>
+      <div class="grid-overlay-box">
+        <h2>Bring your creative to life<br>without code.</h2>
+        <p>Move from approved concept to completion all in one<br>workflow with no developers, and no HTML.</p>
+      </div>
+    </section>
+    <section class="library-section">
+      <div class="library-content">
+        <h2>Design Library</h2>
+        <p>Store approved images and fonts in one place to give yourself a head start on your next campaign and easy access to assets to pull into your new and existing templates.</p>
+      </div>
+      <div id="canvas-three-container"></div>
+    </section>
+    <section class="connector-section">
+      <div id="canvas-four-container"></div>
+      <div class="connector-content">
+        <h2>InDesign + Figma<br>Connectors</h2>
+        <p>Pick a connector that matches how you already create, then convert your designs into Lob templates at the press of a button, without ever touching code.</p>
+      </div>
+    </section>
+  `;
+
+  const heroSketch = (p) => {
+    let baseCellSize = 80;
+    let cols, rows, cellSize, offsetX, offsetY;
+    let gridMap = [];
+    let overlayImages = {};
+    let activeMimics = [], scheduledMimics = 0, mimicTimeouts = [], userDragging = null;
+    let lastCompositionTime = 0, isTransitioning = false, transitionStartTime = 0, transitionDuration = 700;
+    const validColors = ["#E6EB99", "#A48EFF", "#D768EB", "#4131F1"];
+    const navHeightOffset = 130, rightColSpan = 8;
+
+    p.setup = () => {
+      overlayImages = makeOverlays(p);
+      let exactCanvasHeight = document.querySelector('.hero-section').offsetHeight;
+      let canvas = p.createCanvas(p.windowWidth, exactCanvasHeight);
+      canvas.parent('canvas-container');
+      p.textAlign(p.CENTER, p.CENTER);
+      updateGridDimensions(false);
+    };
+
+    function generateInitialGridMap() {
+      let mapData = [];
+      let imgKeys = Object.keys(overlayImages);
+      let minGridCol = p.max(0, cols - rightColSpan);
+      for (let j = 0; j < rows; j++) {
+        let rowMap = [];
+        let rNorm = rows > 1 ? j / (rows - 1) : 1;
+        for (let i = 0; i < cols; i++) {
+          let cellData = "#141735", targetColor = cellData, pattern = null, isEmpty = true;
+          if (i >= minGridCol) {
+            let localSpan = cols - minGridCol;
+            let cNorm = localSpan > 1 ? (i - minGridCol) / (localSpan - 1) : 1;
+            let fillProbability = p.pow(cNorm, 2.5) * 0.7 + p.pow(rNorm, 2.5) * 0.4;
+            if (p.random() < fillProbability) { cellData = p.random(validColors); isEmpty = false; }
+            targetColor = cellData;
+            if (!isEmpty && p.random() < 0.6 && imgKeys.length > 0) {
+              let pKey = p.random(imgKeys);
+              while (targetColor === "#D768EB" && pKey === "redMed") pKey = p.random(imgKeys);
+              pattern = { key: pKey, flipX: p.random() < 0.5, flipY: p.random() < 0.5, dynamicOrientation: p.random() < 0.40, lastOrientationChange: p.millis(), orientationInterval: p.random(2000, 5000) };
+            }
+          }
+          rowMap.push({ color: targetColor, state: isEmpty ? 'empty' : 'color', pattern: pattern, covered: false, targetColor: targetColor, targetState: isEmpty ? 'empty' : 'color', targetPattern: pattern, hasRandomized: false });
+        }
+        mapData.push(rowMap);
+      }
+      return mapData;
+    }
+
+    function updateGridDimensions(recreateCanvas = true) {
+      mimicTimeouts.forEach(clearTimeout); mimicTimeouts = [];
+      let approxCols = p.windowWidth / baseCellSize;
+      cols = p.round(approxCols);
+      cellSize = p.windowWidth / cols;
+      let exactCanvasHeight = document.querySelector('.hero-section').offsetHeight;
+      rows = p.floor((exactCanvasHeight - navHeightOffset) / cellSize);
+      if (recreateCanvas) p.resizeCanvas(p.windowWidth, exactCanvasHeight);
+      offsetX = 0; offsetY = navHeightOffset;
+      gridMap = generateInitialGridMap();
+      lastCompositionTime = p.millis(); isTransitioning = false; activeMimics = []; scheduledMimics = 0; userDragging = null;
+      let initTimeout = setTimeout(() => {
+        if (activeMimics.length === 0 && scheduledMimics === 0) {
+          for (let n = 0; n < 3; n++) {
+            scheduledMimics++;
+            let st = setTimeout(() => { startMimic({ color: p.random(validColors), pattern: null }); scheduledMimics--; }, n * 200);
+            mimicTimeouts.push(st);
+          }
+        }
+      }, 1500);
+      mimicTimeouts.push(initTimeout);
+    }
+
+    function drawSelector(size) {
+      let half = size / 2, nodeSize = 10;
+      p.noFill(); p.stroke("#141735"); p.strokeWeight(2); p.strokeJoin(p.MITER);
+      p.rect(-half, -half, size, size);
+      p.fill(255); p.stroke("#141735"); p.strokeWeight(2);
+      p.rect(-half - nodeSize / 2, -half - nodeSize / 2, nodeSize, nodeSize);
+      p.rect(half - nodeSize / 2, -half - nodeSize / 2, nodeSize, nodeSize);
+      p.rect(-half - nodeSize / 2, half - nodeSize / 2, nodeSize, nodeSize);
+      p.rect(half - nodeSize / 2, half - nodeSize / 2, nodeSize, nodeSize);
+    }
+
+    function drawCellContent(cell, currentSize) {
+      if (!cell || cell.state === 'empty') return;
+      p.noStroke(); p.fill(cell.color);
+      p.rect(-currentSize / 2, -currentSize / 2, currentSize, currentSize);
+      if (cell.pattern && overlayImages[cell.pattern.key]) {
+        p.push(); p.scale(cell.pattern.flipX ? -1 : 1, cell.pattern.flipY ? -1 : 1);
+        p.image(overlayImages[cell.pattern.key], -currentSize / 2, -currentSize / 2, currentSize, currentSize);
+        p.pop();
+      }
+    }
+
+    p.draw = () => {
+      let now = p.millis();
+      let minGridCol = p.max(0, cols - rightColSpan);
+      if (now - lastCompositionTime >= 9000 && !isTransitioning) {
+        isTransitioning = true; transitionStartTime = now;
+        for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) if (gridMap[j][i]) gridMap[j][i].hasRandomized = false;
+      }
+      let totalWindow = transitionDuration + ((rows + cols - 2) * 35);
+      if (isTransitioning && (now - transitionStartTime > totalWindow + 100)) {
+        for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+          let cell = gridMap[j][i];
+          if (cell && cell.hasRandomized) { cell.color = cell.targetColor; cell.state = cell.targetState; cell.pattern = cell.targetPattern; cell.hasRandomized = false; }
+        }
+        isTransitioning = false; lastCompositionTime = p.millis();
+      }
+      let fallbackData = { color: p.random(validColors), pattern: null };
+      for (let i = activeMimics.length - 1; i >= 0; i--) {
+        let mimic = activeMimics[i];
+        let tP = (now - mimic.startTime) / mimic.duration;
+        if (tP >= 1.0) { applyMimicPlacement(mimic); fallbackData = mimic.selectionData; activeMimics.splice(i, 1); }
+      }
+      let targetConcurrent = 3;
+      let needed = targetConcurrent - (activeMimics.length + scheduledMimics);
+      for (let n = 0; n < needed; n++) {
+        scheduledMimics++;
+        let t = setTimeout(() => { startMimic(fallbackData); scheduledMimics--; mimicTimeouts = mimicTimeouts.filter(id => id !== t); }, 1000 + p.random(0, 1500));
+        mimicTimeouts.push(t);
+      }
+      p.clear();
+      let imgKeys = Object.keys(overlayImages);
+      for (let j = 0; j < rows; j++) {
+        for (let i = 0; i < cols; i++) {
+          let cell = gridMap[j] ? gridMap[j][i] : null;
+          if (!cell || cell.covered) continue;
+          p.push();
+          p.translate(offsetX + (i * cellSize) + cellSize / 2, offsetY + (j * cellSize) + cellSize / 2);
+          let progress = isTransitioning ? p.constrain((now - transitionStartTime - ((j + i) * 35)) / transitionDuration, 0, 1) : 0;
+          if (isTransitioning && progress > 0 && progress < 1.0) {
+            let angle = progress * p.PI;
+            if (angle >= p.PI / 2 && !cell.hasRandomized) {
+              if (i < minGridCol) { cell.targetColor = "#141735"; cell.targetState = 'empty'; cell.targetPattern = null; cell.hasRandomized = true; }
+              else {
+                let rNorm = rows > 1 ? j / (rows - 1) : 1;
+                let localSpan = cols - minGridCol;
+                let cNorm = localSpan > 1 ? (i - minGridCol) / (localSpan - 1) : 1;
+                let cellData = p.random() < (p.pow(cNorm, 2.5) * 0.7 + p.pow(rNorm, 2.5) * 0.4) ? p.random(validColors) : "#141735";
+                let pattern = null;
+                if (cellData !== "#141735" && p.random() < 0.6 && imgKeys.length > 0) {
+                  let pKey = p.random(imgKeys);
+                  while (cellData === "#D768EB" && pKey === "redMed") pKey = p.random(imgKeys);
+                  pattern = { key: pKey, flipX: p.random() < 0.5, flipY: p.random() < 0.5, dynamicOrientation: p.random() < 0.40, lastOrientationChange: p.millis(), orientationInterval: p.random(2000, 5000) };
+                }
+                cell.targetColor = cellData; cell.targetState = cellData === "#141735" ? 'empty' : 'color'; cell.targetPattern = pattern; cell.hasRandomized = true;
+              }
+            }
+            p.scale(1, p.cos(angle));
+            if (angle >= p.PI / 2) p.scale(1, -1);
+            drawCellContent((angle < p.PI / 2) ? cell : { color: cell.targetColor, state: cell.targetState, pattern: cell.targetPattern }, cellSize);
+          } else {
+            if (isTransitioning && progress >= 1.0 && cell.hasRandomized) { cell.color = cell.targetColor; cell.state = cell.targetState; cell.pattern = cell.targetPattern; cell.hasRandomized = false; }
+            if (cell.state !== 'empty') drawCellContent(cell, cellSize);
+          }
+          p.pop();
+        }
+      }
+      let hoverCol = p.floor((p.mouseX - offsetX) / cellSize);
+      let hoverRow = p.floor((p.mouseY - offsetY) / cellSize);
+      if (!userDragging && hoverCol >= minGridCol && hoverCol < cols && hoverRow >= 0 && hoverRow < rows) {
+        let cell = gridMap[hoverRow] ? gridMap[hoverRow][hoverCol] : null;
+        if (cell && cell.state !== 'empty' && !cell.covered) {
+          p.push(); p.translate(offsetX + hoverCol * cellSize + cellSize / 2, offsetY + hoverRow * cellSize + cellSize / 2); drawSelector(cellSize); p.pop();
+        }
+      }
+      for (let mimic of activeMimics) {
+        let tP = p.min((now - mimic.startTime) / mimic.duration, 1.0);
+        let currentX = tP < 0.2 ? mimic.startX : tP < 0.8 ? p.lerp(mimic.startX, mimic.targetX, Math.pow((tP - 0.2) / 0.6, 2) * (3 - 2 * ((tP - 0.2) / 0.6))) : mimic.targetX;
+        let currentY = tP < 0.2 ? mimic.startY : tP < 0.8 ? p.lerp(mimic.startY, mimic.targetY, Math.pow((tP - 0.2) / 0.6, 2) * (3 - 2 * ((tP - 0.2) / 0.6))) : mimic.targetY;
+        if (tP >= 0.2) {
+          p.push(); p.translate(currentX, currentY);
+          p.fill(mimic.selectionData.color); p.noStroke(); p.rect(-cellSize / 2, -cellSize / 2, cellSize, cellSize);
+          if (mimic.selectionData.pattern && overlayImages[mimic.selectionData.pattern.key]) {
+            let pat = mimic.selectionData.pattern;
+            p.push(); p.scale(pat.flipX ? -1 : 1, pat.flipY ? -1 : 1); p.image(overlayImages[pat.key], -cellSize / 2, -cellSize / 2, cellSize, cellSize); p.pop();
+          }
+          drawSelector(cellSize); p.pop();
+        }
+      }
+      if (userDragging) {
+        p.push(); p.translate(p.mouseX, p.mouseY);
+        p.fill(userDragging.selectionData.color); p.noStroke(); p.rect(-cellSize / 2, -cellSize / 2, cellSize, cellSize);
+        if (userDragging.selectionData.pattern && overlayImages[userDragging.selectionData.pattern.key]) {
+          let pat = userDragging.selectionData.pattern;
+          p.push(); p.scale(pat.flipX ? -1 : 1, pat.flipY ? -1 : 1); p.image(overlayImages[pat.key], -cellSize / 2, -cellSize / 2, cellSize, cellSize); p.pop();
+        }
+        drawSelector(cellSize); p.pop();
+      }
+    };
+
+    p.mousePressed = () => {
+      let c = p.floor((p.mouseX - offsetX) / cellSize);
+      let r = p.floor((p.mouseY - offsetY) / cellSize);
+      if (r >= 0 && r < rows && c >= 0 && c < cols) {
+        let cell = gridMap[r] ? gridMap[r][c] : null;
+        if (!userDragging && cell && cell.state !== 'empty') {
+          userDragging = { selectionData: { color: cell.color, pattern: cell.pattern ? { ...cell.pattern } : null } };
+          cell.state = 'empty'; cell.color = "#141735"; cell.pattern = null;
+        } else if (userDragging && cell) {
+          cell.state = 'color'; cell.color = userDragging.selectionData.color; cell.pattern = userDragging.selectionData.pattern ? { ...userDragging.selectionData.pattern } : null;
+          cell.targetColor = cell.color; cell.targetState = 'color'; cell.targetPattern = cell.pattern;
+          userDragging = null;
+        }
+      }
+    };
+
+    function startMimic(userDataFallback) {
+      let minGridCol = p.max(0, cols - rightColSpan);
+      let sRow, sCol, sCell, attempts = 0;
+      do {
+        sRow = p.floor(p.random(rows)); sCol = p.floor(p.random(minGridCol, cols));
+        sCell = gridMap[sRow] ? gridMap[sRow][sCol] : null; attempts++;
+      } while ((!sCell || sCell.state === 'empty') && attempts < 100);
+      if (!sCell) return;
+      activeMimics.push({
+        targetRow: p.floor(p.random(rows)), targetCol: p.floor(p.random(minGridCol, cols)),
+        selectionData: { color: sCell.color || p.random(validColors), pattern: sCell.pattern ? { ...sCell.pattern } : null },
+        startTime: p.millis(), duration: p.random(1200, 1800),
+        startX: offsetX + (sCol * cellSize) + cellSize / 2, startY: offsetY + (sRow * cellSize) + cellSize / 2,
+        targetX: offsetX + (p.floor(p.random(minGridCol, cols)) * cellSize) + cellSize / 2, targetY: offsetY + (p.floor(p.random(rows)) * cellSize) + cellSize / 2
+      });
+    }
+
+    function applyMimicPlacement(state) {
+      if (!gridMap[state.targetRow] || !gridMap[state.targetRow][state.targetCol]) return;
+      let cell = gridMap[state.targetRow][state.targetCol];
+      cell.state = 'color'; cell.color = state.selectionData.color; cell.pattern = state.selectionData.pattern ? { ...state.selectionData.pattern } : null;
+      cell.targetColor = cell.color; cell.targetState = 'color'; cell.targetPattern = cell.pattern;
+    }
+
+    p.windowResized = () => updateGridDimensions(true);
+  };
+
+  const interactiveGridSketch = (p) => {
+    let baseCellSize = 80, cols, rows, cellSize, offsetX = 0, offsetY = 0;
+    let gridMap = [], overlayImages = {};
+    let coreBoxX = 0, coreBoxY = 0, coreBoxW = 0, coreBoxH = 0;
+    const layout = [
+      ["#D768EB", "#D768EB", "#E6EB99", "#A48EFF", "#141735", "#D768EB", "#E6EB99", "#E6EB99", "#141735", "#E6EB99", "#FECA4F", "#C0CE00"],
+      ["#D768EB", "#D768EB", "#FF6F5C", "#D768EB", "#141735", "0", "#C0CE00", "#141735", "#C0CE00", "#E6EB99", "0", "0"],
+      ["#FECA4F", "#D768EB", "#FF6F5C", "#E6EB99", "#4131F1", "#141735", "#141735", "#A48EFF", "0", "#D768EB", "0", "1"],
+      ["#A48EFF", "#A48EFF", "#141735", "#C0CE00", "#C0CE00", "#A48EFF", "#FF6F5C", "#D768EB", "#D768EB", "0", "#D768EB", "#141735"],
+      ["#FECA4F", "#E6EB99", "#E6EB99", "#E6EB99", "#141735", "1", "#141735", "#4131F1", "0", "#141735", "#141735", "1"],
+      ["#E6EB99", "#A48EFF", "#A48EFF", "#A48EFF", "#D768EB", "#FF6F5C", "1", "#D768EB", "#D768EB", "#E6EB99", "#C0CE00", "0"],
+      ["#D768EB", "#D768EB", "#FECA4F", "#D768EB", "#D768EB", "#141735", "#E6EB99", "#4131F1", "#A48EFF", "#A48EFF", "#4131F1", "#FECA4F"]
+    ];
+    const validColors = [...new Set(layout.flat().filter(item => item.startsWith("#") && item !== "#141735"))];
+
+    p.setup = () => {
+      overlayImages = makeOverlays(p);
+      let exactCanvasHeight = document.querySelector('.interactive-grid-section').offsetHeight;
+      let canvas = p.createCanvas(p.windowWidth, exactCanvasHeight);
+      canvas.parent('canvas-two-container');
+      p.textAlign(p.CENTER, p.CENTER); p.textStyle(p.NORMAL); p.textFont('Arial');
+      updateGridDimensions();
+    };
+
+    function updateGridDimensions() {
+      cols = p.round(p.width / baseCellSize);
+      cellSize = p.width / cols;
+      rows = p.ceil(p.height / cellSize);
+      let imgKeys = Object.keys(overlayImages);
+      gridMap = [];
+      let sweep = p.map(p.mouseX, 0, p.width, 0, p.width + p.height);
+      for (let j = 0; j < rows; j++) {
+        let rowMap = [];
+        for (let i = 0; i < cols; i++) {
+          let cellData = layout[j % layout.length][i % layout[0].length];
+          let targetColor = (cellData.startsWith("#") && cellData !== "#141735") ? cellData : p.random(validColors);
+          let pattern = (p.random() < 0.6 && imgKeys.length > 0) ? { key: p.random(imgKeys), flipX: p.random() < 0.5, flipY: p.random() < 0.5, dynamicOrientation: p.random() < 0.40, lastOrientationChange: p.millis(), orientationInterval: p.random(2000, 5000) } : null;
+          rowMap.push({
+            color: targetColor,
+            flipAngle: p.random() < 0.2 ? p.PI : ((offsetX + (i * cellSize) + (cellSize / 2) + offsetY + (j * cellSize) + (cellSize / 2)) < sweep ? p.PI : 0),
+            textValue: (cellData === "0" || cellData === "1") ? cellData : (p.random() < 0.5 ? "0" : "1"),
+            pattern: pattern, dynamicColor: p.random() < 0.30, isStaticColor: p.random() < 0.2, dynamicText: p.random() < 0.20
+          });
+        }
+        gridMap.push(rowMap);
+      }
+      let coreBoxCols = p.min(10, p.max(1, cols - 2));
+      let coreBoxRows = p.min(5, p.max(1, rows - 4));
+      let startCol = p.floor((cols - coreBoxCols) / 2);
+      let startRow = p.floor((rows - coreBoxRows) / 2);
+      coreBoxX = offsetX + (startCol * cellSize); coreBoxY = offsetY + (startRow * cellSize);
+      coreBoxW = (coreBoxCols + 1) * cellSize; coreBoxH = (coreBoxRows + 1) * cellSize;
+      let overlay = document.querySelector('.grid-overlay-box');
+      if (overlay) {
+        overlay.style.left = coreBoxX + 'px'; overlay.style.top = coreBoxY + 'px';
+        overlay.style.width = coreBoxW + 'px'; overlay.style.height = coreBoxH + 'px';
+        overlay.style.display = 'flex'; overlay.style.flexDirection = 'column';
+        overlay.style.justifyContent = 'center'; overlay.style.alignItems = 'center';
+      }
+    }
+
+    p.draw = () => {
+      p.clear();
+      let sweep = p.map(p.mouseX, 0, p.width, 0, p.width + p.height);
+      for (let j = 0; j < rows; j++) {
+        for (let i = 0; i < cols; i++) {
+          let cellCenterX = offsetX + (i * cellSize) + cellSize / 2;
+          let cellCenterY = offsetY + (j * cellSize) + cellSize / 2;
+          let cell = gridMap[j][i];
+          let targetAngle = cell.isStaticColor ? p.PI : ((cellCenterX + cellCenterY) < sweep ? p.PI : 0);
+          if (cell.flipAngle < targetAngle) cell.flipAngle = p.min(cell.flipAngle + 0.15, p.PI);
+          else if (cell.flipAngle > targetAngle) cell.flipAngle = p.max(cell.flipAngle - 0.15, 0);
+          p.push(); p.translate(cellCenterX, cellCenterY); p.scale(1, p.abs(p.cos(cell.flipAngle))); p.noStroke();
+          if (cell.flipAngle < p.HALF_PI) {
+            p.fill("#141735"); p.rect(-cellSize / 2, -cellSize / 2, cellSize, cellSize);
+            if (cell.textValue !== "") {
+              if (cell.dynamicText && p.random() < 0.02) cell.textValue = cell.textValue === "0" ? "1" : "0";
+              p.fill("#E6EB99"); p.textSize(cellSize * 0.7); p.text(cell.textValue, 0, cellSize * 0.05);
+            }
+          } else {
+            let colorChanged = false;
+            if (cell.dynamicColor && p.random() < 0.003) { cell.color = p.random(validColors); colorChanged = true; }
+            p.fill(cell.color); p.rect(-cellSize / 2, -cellSize / 2, cellSize, cellSize);
+            if (cell.pattern && overlayImages[cell.pattern.key]) {
+              if (cell.pattern.dynamicOrientation && !colorChanged && p.millis() - cell.pattern.lastOrientationChange > cell.pattern.orientationInterval) {
+                if (p.random() < 0.5) cell.pattern.flipX = !cell.pattern.flipX; else cell.pattern.flipY = !cell.pattern.flipY;
+                cell.pattern.lastOrientationChange = p.millis(); cell.pattern.orientationInterval = p.random(2000, 5000);
+              }
+              p.push(); p.scale(cell.pattern.flipX ? -1 : 1, cell.pattern.flipY ? -1 : 1); p.image(overlayImages[cell.pattern.key], -cellSize / 2, -cellSize / 2, cellSize, cellSize); p.pop();
+            }
+          }
+          p.pop();
+        }
+      }
+      p.push(); p.noStroke(); p.fill("#E6EB99"); p.rect(coreBoxX, coreBoxY, coreBoxW, coreBoxH); p.pop();
+    };
+
+    p.windowResized = () => {
+      let exactCanvasHeight = document.querySelector('.interactive-grid-section').offsetHeight;
+      p.resizeCanvas(p.windowWidth, exactCanvasHeight);
+      updateGridDimensions();
+    };
+  };
+
+  const librarySketch = (p) => {
+    const panelBg = "#23264A";
+    const palettes = [["#FF6F5C", "#4131F1"], ["#E6EB99", "#D768EB"], ["#A48EFF", "#4131F1"], ["#E6EB99", "#C0CE00"], ["#FF6F5C", "#FECA4F"], ["#E6EB99", "#A48EFF"]];
+    const bayerMatrix = BAYER4;
+    p.setup = () => {
+      let container = document.getElementById('canvas-three-container');
+      let canvas = p.createCanvas(container.offsetWidth, container.offsetHeight);
+      canvas.parent('canvas-three-container');
+      p.frameRate(2);
+    };
+    p.draw = () => {
+      p.clear();
+      let sqSize = 102, pixelRes = 6, gap = 34, margin = 42.5, gridCols = 3, gridRows = 2;
+      let panelW = (sqSize * gridCols) + (gap * (gridCols - 1)) + (margin * 2);
+      let panelH = (sqSize * gridRows) + (gap * (gridRows - 1)) + (margin * 2);
+      let pcSqSize = 120, pcW = pcSqSize * 5, pcH = pcSqSize * 3;
+      let overlapX = 140, overlapY = 160;
+      let totalW = panelW + pcW - overlapX, totalH = panelH + pcH - overlapY;
+      let scaleFactor = 0.70, padding = 160;
+      if (p.width < totalW + padding) scaleFactor = (p.width / (totalW + padding)) * 0.85;
+      p.push();
+      let startX = ((p.width - (totalW * scaleFactor)) / 2) + 50;
+      let startY = (p.height - (totalH * scaleFactor)) / 2;
+      p.translate(startX, startY); p.scale(scaleFactor);
+      let panelX = 0, panelY = 0, pcX = panelX + panelW - overlapX, pcY = panelY + overlapY;
+      let activeLibraryIndex = p.floor(p.random(palettes.length));
+      p.fill("#FECA4F"); p.noStroke(); p.rect(pcX, pcY, pcW, pcH);
+      let cropGap = 6, cropLen = 14;
+      p.stroke("#4B47CC"); p.strokeWeight(1.5);
+      p.line(pcX - cropGap, pcY, pcX - cropGap - cropLen, pcY); p.line(pcX, pcY - cropGap, pcX, pcY - cropGap - cropLen);
+      p.line(pcX + pcW + cropGap, pcY, pcX + pcW + cropGap + cropLen, pcY); p.line(pcX + pcW, pcY - cropGap, pcX + pcW, pcY - cropGap - cropLen);
+      p.line(pcX - cropGap, pcY + pcH, pcX - cropGap - cropLen, pcY + pcH); p.line(pcX, pcY + pcH + cropGap, pcX, pcY + pcH + cropGap + cropLen);
+      p.line(pcX + pcW + cropGap, pcY + pcH, pcX + pcW + cropGap + cropLen, pcY + pcH); p.line(pcX + pcW, pcY + pcH + cropGap, pcX + pcW, pcY + pcH + cropGap + cropLen);
+      p.noStroke();
+      let pinkColor = "#FF6F5C", blueColor = "#4131F1";
+      drawDitherGradient(pcX + (0 * pcSqSize), pcY + (0 * pcSqSize), pcSqSize, pcSqSize, pinkColor, 'RL', pixelRes);
+      drawDitherGradient(pcX + (1 * pcSqSize), pcY + (0 * pcSqSize), pcSqSize, pcSqSize, pinkColor, 'LR', pixelRes);
+      drawDitherGradient(pcX + (2 * pcSqSize), pcY + (0 * pcSqSize), pcSqSize, pcSqSize, pinkColor, 'LR', pixelRes);
+      p.fill(pinkColor); p.rect(pcX + (0 * pcSqSize), pcY + (1 * pcSqSize), pcSqSize, pcSqSize);
+      drawDitherGradient(pcX + (3 * pcSqSize), pcY + (1 * pcSqSize), pcSqSize, pcSqSize, blueColor, 'LR', pixelRes);
+      drawDitherGradient(pcX + (4 * pcSqSize), pcY + (1 * pcSqSize), pcSqSize, pcSqSize, blueColor, 'LR', pixelRes);
+      drawDitherGradient(pcX + (2 * pcSqSize), pcY + (2 * pcSqSize), pcSqSize, pcSqSize, blueColor, 'RL', pixelRes);
+      p.fill(blueColor); p.rect(pcX + (3 * pcSqSize), pcY + (2 * pcSqSize), pcSqSize, pcSqSize);
+      drawDitherGradient(pcX + (4 * pcSqSize), pcY + (2 * pcSqSize), pcSqSize, pcSqSize, blueColor, 'LR', pixelRes);
+      let blX = pcX + 30, blY = pcY + pcH - pcSqSize - 30;
+      drawSmartBlock(activeLibraryIndex, blX, blY, pcSqSize, pcSqSize, 'LR', pixelRes, false, false);
+      drawSelector(blX, blY, pcSqSize, pcSqSize);
+      p.fill(panelBg); p.noStroke(); p.rect(panelX, panelY, panelW, panelH);
+      let gridStartX = panelX + margin, gridStartY = panelY + margin;
+      for (let i = 0; i < palettes.length; i++) {
+        let colIdx = i % gridCols, rowIdx = Math.floor(i / gridCols);
+        let x = gridStartX + colIdx * (sqSize + gap), y = gridStartY + rowIdx * (sqSize + gap);
+        let flipX = (x * 1.3 + y * 2.7) % 2 > 1, flipY = (x * 3.1 + y * 1.9) % 2 > 1;
+        drawSmartBlock(i, x, y, sqSize, sqSize, 'LR', pixelRes, flipX, flipY);
+        if (i === activeLibraryIndex) drawSelector(x, y, sqSize, sqSize);
+      }
+      p.pop();
+    };
+    p.windowResized = () => { let c = document.getElementById('canvas-three-container'); p.resizeCanvas(c.offsetWidth, c.offsetHeight); };
+    function drawSelector(x, y, w, h) {
+      let nodeSize = 10;
+      p.noFill(); p.stroke("#D768EB"); p.strokeWeight(2); p.rect(x, y, w, h);
+      p.fill(255); p.stroke("#D768EB"); p.strokeWeight(2); p.rectMode(p.CENTER);
+      p.rect(x, y, nodeSize, nodeSize); p.rect(x + w, y, nodeSize, nodeSize); p.rect(x, y + h, nodeSize, nodeSize); p.rect(x + w, y + h, nodeSize, nodeSize);
+      p.rectMode(p.CORNER);
+    }
+    function drawSmartBlock(paletteIndex, x, y, w, h, direction, pixelRes, flipX, flipY) {
+      p.fill(palettes[paletteIndex][1]); p.noStroke(); p.rect(x, y, w, h);
+      drawDitherGradient(x, y, w, h, palettes[paletteIndex][0], direction, pixelRes, flipX, flipY);
+    }
+    function drawDitherGradient(x, y, w, h, dotColor, direction, pixelRes, flipX = false, flipY = false) {
+      p.fill(dotColor); p.noStroke();
+      for (let dy = 0; dy < h; dy += pixelRes) for (let dx = 0; dx < w; dx += pixelRes) {
+        let matrixX = Math.floor(flipX ? (w - dx - pixelRes) / pixelRes : dx / pixelRes);
+        let matrixY = Math.floor(flipY ? (h - dy - pixelRes) / pixelRes : dy / pixelRes);
+        let threshold = bayerMatrix[matrixY % 4][matrixX % 4] / 16.0;
+        let fade = (direction === 'LR') ? 1.0 - (dx / w) : dx / w;
+        if (flipX) fade = 1.0 - fade;
+        if (fade > threshold) p.rect(x + dx, y + dy, pixelRes, pixelRes);
+      }
+    }
+  };
+
+  const connectorSketch = (p) => {
+    const bgNavy = "#23264A", c_pink = "#D768EB", c_yellow = "#E6EB99", c_blue = "#4131F1", c_lightBlue = "#A48EFF";
+    const bayerMatrix = BAYER4, gridCols = 16, gridRows = 10;
+    let sqSize, pixelRes, startX, startY, allBlocks = [], animState = 'DOWN', blockIdx = 0, timer = 0;
+    p.setup = () => {
+      let container = document.getElementById('canvas-four-container');
+      let canvas = p.createCanvas(container.offsetWidth, container.offsetHeight);
+      canvas.parent('canvas-four-container'); p.frameRate(30); initBlocks();
+    };
+    function initBlocks() {
+      allBlocks = [];
+      const recordBlock = (col, row, type, col1, col2, dir, flipX = false, size = 1) => allBlocks.push({ col, row, type, col1, col2, dir, flipX, size, order: col + row });
+      const recordHandCluster = (c, r) => {
+        recordBlock(c + 0, r + 0, 'dither', c_yellow, c_pink, 'LR'); recordBlock(c + 1, r + 0, 'dither', c_yellow, c_pink, 'LR', true);
+        recordBlock(c + 2, r + 0, 'dither', c_yellow, c_pink, 'LR'); recordBlock(c + 3, r + 0, 'dither', c_yellow, c_pink, 'LR', true);
+        recordBlock(c + 4, r + 0, 'solid', c_pink); recordBlock(c + 5, r + 0, 'solid', c_pink); recordBlock(c + 6, r + 0, 'solid', c_pink);
+        recordBlock(c + 0, r + 1, 'solid', c_yellow); recordBlock(c + 1, r + 1, 'solid', c_pink); recordBlock(c + 2, r + 1, 'solid', c_pink);
+        recordBlock(c + 3, r + 1, 'solid', c_pink); recordBlock(c + 4, r + 1, 'solid', c_pink);
+        recordBlock(c + 5, r + 1, 'dither', c_blue, c_pink, 'LR'); recordBlock(c + 6, r + 1, 'dither', c_blue, c_pink, 'LR', true);
+        recordBlock(c + 0, r + 2, 'solid', c_yellow); recordBlock(c + 1, r + 2, 'solid', c_pink); recordBlock(c + 2, r + 2, 'solid', c_pink);
+        recordBlock(c + 3, r + 2, 'solid', c_pink); recordBlock(c + 4, r + 2, 'solid', c_pink); recordBlock(c + 5, r + 2, 'solid', c_blue); recordBlock(c + 6, r + 2, 'solid', c_blue);
+        recordBlock(c + 0, r + 3, 'solid', c_pink); recordBlock(c + 1, r + 3, 'solid', c_pink); recordBlock(c + 2, r + 3, 'dither', c_blue, c_pink, 'LR', true);
+        recordBlock(c + 3, r + 3, 'solid', c_pink); recordBlock(c + 4, r + 3, 'solid', c_pink); recordBlock(c + 5, r + 3, 'solid', c_blue);
+        recordBlock(c + 6, r + 3, 'dither', c_pink, c_blue, 'LR', true);
+      };
+      recordHandCluster(0, 0);
+      recordBlock(7.0, 3.5, 'solid', c_blue, null, null, false, 0.5); recordBlock(7.5, 3.5, 'solid', c_pink, null, null, false, 0.5);
+      recordBlock(7.0, 4.0, 'solid', c_blue, null, null, false, 0.5); recordBlock(7.5, 4.0, 'solid', c_lightBlue, null, null, false, 0.5);
+      recordBlock(8.0, 4.0, 'solid', c_blue, null, null, false, 0.5); recordBlock(8.5, 4.0, 'dither', c_blue, c_pink, 'LR', false, 0.5);
+      recordBlock(9.0, 4.0, 'solid', c_pink, null, null, false, 0.5);
+      recordBlock(7.0, 4.5, 'dither', c_blue, c_pink, 'LR', false, 0.5); recordBlock(7.5, 4.5, 'solid', c_yellow, null, null, false, 0.5);
+      recordBlock(8.5, 4.5, 'solid', c_pink, null, null, false, 0.5);
+      recordBlock(7.5, 5.0, 'solid', c_pink, null, null, false, 0.5); recordBlock(8.5, 5.5, 'solid', c_yellow, null, null, false, 0.5);
+      recordHandCluster(9, 6);
+      allBlocks.sort((a, b) => a.order - b.order);
+    }
+    p.draw = () => {
+      p.background(bgNavy);
+      let rawSqSize = Math.min(p.width / gridCols, p.height / gridRows);
+      sqSize = Math.max(10, Math.floor(rawSqSize / 10) * 10); pixelRes = sqSize / 10;
+      startX = (p.width - gridCols * sqSize) / 2; startY = (p.height - gridRows * sqSize) / 2;
+      switch (animState) {
+        case 'DOWN': blockIdx += 0.8; if (blockIdx >= allBlocks.length) { blockIdx = allBlocks.length; animState = 'PAUSE_BOTTOM'; timer = 0; } break;
+        case 'PAUSE_BOTTOM': timer++; if (timer > 30) animState = 'UP'; break;
+        case 'UP': blockIdx -= 1.5; if (blockIdx <= 0) { blockIdx = 0; animState = 'PAUSE_TOP'; timer = 0; } break;
+        case 'PAUSE_TOP': timer++; if (timer > 30) animState = 'DOWN'; break;
+      }
+      for (let i = 0; i < Math.floor(blockIdx); i++) renderStoredBlock(allBlocks[i]);
+    };
+    function renderStoredBlock(b) {
+      let x = startX + b.col * sqSize, y = startY + b.row * sqSize, w = sqSize * b.size, h = sqSize * b.size;
+      p.noStroke();
+      if (b.type === 'solid') { p.fill(b.col1); p.rect(x, y, w, h); }
+      else { p.fill(b.col2); p.rect(x, y, w, h); drawDitherGradient(x, y, w, h, b.col1, b.dir, pixelRes, b.flipX, false); }
+    }
+    function drawDitherGradient(x, y, w, h, dotColor, direction, res, flipX, flipY) {
+      p.fill(dotColor); p.noStroke();
+      for (let dy = 0; dy < h; dy += res) for (let dx = 0; dx < w; dx += res) {
+        let matrixX = Math.floor(flipX ? (w - dx - res) / res : dx / res);
+        let matrixY = Math.floor(flipY ? (h - dy - res) / res : dy / res);
+        let threshold = bayerMatrix[matrixY % 4][matrixX % 4] / 16.0;
+        let fade = (direction === 'LR') ? 1.0 - (dx / w) : dx / w;
+        if (flipX) fade = 1.0 - fade;
+        if (fade > threshold) p.rect(x + dx, y + dy, res, res);
+      }
+    }
+    p.windowResized = () => { let c = document.getElementById('canvas-four-container'); p.resizeCanvas(c.offsetWidth, c.offsetHeight); };
+  };
+
+  new p5(heroSketch);
+  new p5(interactiveGridSketch);
+  new p5(librarySketch);
+  new p5(connectorSketch);
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp); else initApp();
+
+/* demo: the page scrolls itself through the four sections and back, so it plays as a walkthrough */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let pausedUntil = 0, t0 = 0, run = false;
+  ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { pausedUntil = performance.now() + 6000; }, { passive: true }));
+  const stops = () => [...document.querySelectorAll('section')].map(s => s.offsetTop);
+  let idx = 0, state = 'hold', since = performance.now();
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  let from = 0, to = 0, dur = 1400;
+  function go(next) { from = scrollY; to = next; since = performance.now(); state = 'move'; }
+  function tick(now) {
+    if (now >= pausedUntil) {
+      const s = stops();
+      if (state === 'hold' && now - since > 3600) { idx = (idx + 1) % s.length; go(s[idx]); dur = idx === 0 ? 2200 : 1400; }
+      else if (state === 'move') { const k = Math.min(1, (now - since) / dur); scrollTo(0, from + (to - from) * ease(k)); if (k >= 1) { state = 'hold'; since = now; } }
+    } else { since = now; if (state === 'move') state = 'hold'; }
+    requestAnimationFrame(tick);
+  }
+  addEventListener('load', () => setTimeout(() => requestAnimationFrame(tick), 800));
+})();
+</script>
+</body></html>

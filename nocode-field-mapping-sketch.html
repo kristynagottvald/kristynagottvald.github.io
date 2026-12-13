@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No-Code Design Suite: Dynamic Field Mapping</title>
+<style>html,body{margin:0;height:100%;background:#3F30F2;overflow:hidden}main{height:100%;display:flex;align-items:center;justify-content:center}canvas{display:block;width:min(100vw,100vh)!important;height:min(100vw,100vh)!important}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+</head><body><main></main>
+<script>
+const REF = 1293;
+const CELL = 213;
+
+const C = { coral: "#FF6F5B", pink: "#E85DF4", yellow: "#E6EA9C", lavender: "#A18BFF", blue: "#3F30F2", navy: "#3F30F2", ink: "#1B1670", white: "#FFFFFF" };
+const bayer = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+
+const T_HOLD = 1500, T_EXIT_SPREAD = 3200, T_EXIT_DUR = 2400, T_FLIP_START = 7100, T_PAUSE_START = 7100, T_FLIP_STAGGER = 200, T_FLIP_DUR = 950, T_CYCLE = 12400;
+
+let overlays = [], statics = [], flips = [];
+
+function setup() {
+  const cv = createCanvas(800, 800);
+  cv.parent(document.querySelector('main'));
+  pixelDensity(2);
+  let seed = 7;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+
+  const specs = [
+    { x: 0, y: 0, bg: C.coral, fg: C.blue, text: "{{{}}}", font: "Georgia", style: "italic", weight: "normal", fs: 0.78 },
+    { x: 213, y: 0, bg: C.pink, fg: C.yellow, text: "{{}}", font: "Arial", style: "normal", weight: "bold", fs: 0.8 },
+    { x: 213, y: 213, bg: C.lavender, fg: C.blue, text: "{{}}", font: "Georgia", style: "italic", weight: "normal", fs: 0.95 },
+    { x: 1065, y: 426, bg: C.yellow, fg: C.blue, text: "{{}}", font: "Georgia", style: "italic", weight: "normal", fs: 0.78 },
+    { x: 0, y: 1065, bg: C.pink, fg: C.blue, text: "{{}}", font: "Arial", style: "normal", weight: "bold", fs: 0.95 }
+  ];
+  for (let i = 0; i < specs.length; i++) {
+    const a = rnd() * TWO_PI;
+    overlays.push({ spec: specs[i], dx: cos(a), dy: sin(a), rot: (rnd() - 0.5) * 0.22, delay: (i / (specs.length - 1)) * 0 + rnd() * T_EXIT_SPREAD, rdelay: 0 });
+  }
+
+  statics = [
+    { t: "dither", x: 426, y: 0, w: 213, h: 213, bg: C.lavender, fg: C.yellow, dir: "L", top: 0, res: 13.3 },
+    { t: "rect", x: 958, y: 0, w: 107, h: 108, bg: C.pink },
+    { t: "rect", x: 852, y: 108, w: 213, h: 105, bg: C.pink },
+    { t: "dither", x: 0, y: 240, w: 213, h: 186, bg: C.navy, fg: C.lavender, dir: "BL", top: 0, res: 13.3 },
+    { t: "rect", x: 213, y: 213, w: 107, h: 426, bg: C.pink },
+    { t: "rect", x: 320, y: 426, w: 106, h: 107, bg: C.coral },
+    { t: "rect", x: 426, y: 213, w: 213, h: 213, bg: C.yellow },
+    { t: "dither", x: 639, y: 213, w: 213, h: 213, bg: C.coral, fg: C.blue, dir: "L", top: 0.19, res: 13.3 },
+    { t: "rect", x: 533, y: 426, w: 106, h: 107, bg: C.coral },
+    { t: "rect", x: 639, y: 533, w: 107, h: 106, bg: C.pink },
+    { t: "dither", x: 1065, y: 213, w: 107, h: 107, bg: C.coral, fg: C.yellow, dir: "L", top: 0, res: 13.3 },
+    { t: "rect", x: 1065, y: 746, w: 107, h: 107, bg: C.lavender },
+    { t: "rect", x: 1172, y: 639, w: 107, h: 107, bg: C.yellow },
+    { t: "dither", x: 108, y: 970, w: 106, h: 106, bg: C.lavender, fg: C.blue, dir: "L", top: 0, res: 13.3 },
+    { t: "rect", x: 213, y: 1171, w: 107, h: 107, bg: C.yellow }
+  ];
+
+  flips = [
+    { x: 0, y: 426, s: CELL, ov: -1, delay: 0,
+      a: { bg: C.lavender, fg: C.blue, text: "Aa", font: "Arial", style: "normal", weight: "bold", fs: 0.95, align: "left" },
+      b: { bg: C.coral, fg: C.yellow, text: "{{}}", font: "Georgia", style: "italic", weight: "normal", fs: 0.8 } },
+    { x: 852, y: 426, s: CELL, ov: -1, delay: 0,
+      a: { bg: C.yellow, fg: C.blue, text: "Aa", font: "Georgia", style: "italic", weight: "normal", fs: 0.72 },
+      b: { bg: C.pink, fg: C.blue, text: "{{}}", font: "Arial", style: "normal", weight: "bold", fs: 0.85 } },
+    { x: 0, y: 0, s: CELL,
+      a: { bg: C.yellow, fg: C.blue, text: "Aa", font: "Georgia", style: "italic", weight: "normal", fs: 0.72 },
+      b: { bg: C.lavender, fg: C.blue, text: "{{}}", font: "Georgia", style: "italic", weight: "normal", fs: 0.8 } },
+    { x: 213, y: 0, s: CELL,
+      a: { bg: C.lavender, fg: C.blue, text: "Aa", font: "Arial", style: "normal", weight: "bold", fs: 0.75 },
+      b: { bg: C.yellow, fg: C.blue, text: "{{{}}}", font: "Arial", style: "normal", weight: "bold", fs: 0.8 } },
+    { x: 213, y: 213, s: CELL,
+      a: { bg: C.coral, fg: C.yellow, text: "Aa", font: "Georgia", style: "italic", weight: "normal", fs: 0.72 },
+      b: { bg: C.pink, fg: C.blue, text: "{{}}", font: "Georgia", style: "italic", weight: "normal", fs: 0.9 } },
+    { x: 1065, y: 426, s: CELL,
+      a: { bg: C.pink, fg: C.blue, text: "Aa", font: "Arial", style: "normal", weight: "bold", fs: 0.75 },
+      b: { bg: C.lavender, fg: C.yellow, text: "{{}}", font: "Arial", style: "normal", weight: "bold", fs: 0.85 } },
+    { x: 0, y: 1065, s: CELL,
+      a: { bg: C.yellow, fg: C.blue, text: "Aa", font: "Georgia", style: "italic", weight: "normal", fs: 0.72 },
+      b: { bg: C.coral, fg: C.blue, text: "{{{}}}", font: "Georgia", style: "italic", weight: "normal", fs: 0.78 } }
+  ];
+  for (let i = 0; i < flips.length; i++) {
+    flips[i].order = i;
+    flips[i].back = i < 2;
+    flips[i].start = i >= 2 ? T_HOLD + overlays[i - 2].delay + T_EXIT_DUR * 0.7 : 0;
+    flips[i].target = i === 3 ? "Gg" : "Aa";
+    flips[i].types = i === 3 || i === 5 || i === 6;
+    if (i >= 2) flips[i].b = Object.assign({}, overlays[i - 2].spec);
+    flips[i].b.sel = true;
+  }
+  const idx = [0, 1, 2, 3, 4, 5, 6];
+  for (let i = idx.length - 1; i > 0; i--) { const j = floor(rnd() * (i + 1)); const tmp = idx[i]; idx[i] = idx[j]; idx[j] = tmp; }
+  for (let i = 0; i < flips.length; i++) flips[i].order = idx[i];
+}
+
+function ease(t) { t = constrain(t, 0, 1); return -(cos(PI * t) - 1) / 2; }
+
+function draw() {
+  background(C.navy);
+  const S = width / REF;
+  scale(S);
+  const t = millis() % T_CYCLE;
+  for (const s of statics) {
+    if (s.t === "rect") { noStroke(); fill(s.bg); rect(s.x, s.y, s.w, s.h); } else drawDither(s);
+  }
+  drawTitle();
+  for (const layer of [0, 1]) {
+    for (let i = 0; i < flips.length; i++) {
+      if (flipLayer(i) === layer) { setAaText(flips[i], t); flips[i].mix = 0; drawFlip(flips[i], flipProgress(flips[i], t)); }
+    }
+    for (let i = 0; i < overlays.length; i++) if (flipLayer(i + 2) === layer) drawOverlay(overlays[i], t);
+  }
+}
+
+function setAaText(f, t) {
+  const u = t - f.start, tgt = f.target, seq = ["Aa", "A", "", "", tgt[0], tgt], step = 150;
+  let text = "Aa", caret = false;
+  if (!f.types) text = "Aa";
+  else if (u >= 0 && t < T_FLIP_START) { const k = min(floor(u / step), seq.length - 1); text = seq[k]; caret = u < seq.length * step + 700 && floor(t / 260) % 2 === 0; }
+  else if (t >= T_FLIP_START) text = tgt;
+  f.a.text = text; f.a.caret = caret;
+}
+
+function flipLayer(i) { return i === 0 || i === 1 || i === 2 || i === 3 ? 0 : 1; }
+
+function drawOverlay(o, t) {
+  const off = overlayOffset(o, t);
+  if (off < 1) {
+    const travel = 1900, px = o.spec.x + o.dx * travel * off, py = o.spec.y + o.dy * travel * off;
+    push(); translate(px + CELL / 2, py + CELL / 2); rotate(o.rot * off); translate(-(px + CELL / 2), -(py + CELL / 2));
+    drawTile(o.spec, px, py, CELL); drawSelector(px, py, CELL); pop();
+  }
+}
+
+function drawTitle() {
+  const ctx = drawingContext;
+  ctx.save();
+  ctx.fillStyle = C.white; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  ctx.font = "300 123px 'Helvetica Neue', Helvetica, Arial, sans-serif";
+  ctx.fillText("Dynamic", 368, 940); ctx.fillText("Field Mapping", 368, 1076);
+  ctx.font = "500 29px 'Helvetica Neue', Helvetica, Arial, sans-serif";
+  if ("letterSpacing" in ctx) ctx.letterSpacing = "3px";
+  ctx.fillText("NO-CODE DESIGN SUITE", 680, 1178);
+  ctx.restore();
+  drawDither({ x: 638, y: 1155, w: 24, h: 24, bg: C.pink, fg: C.yellow, dir: "BL", top: 0, res: 4 });
+}
+
+function overlayOffset(o, t) { return ease((t - T_HOLD - o.delay) / T_EXIT_DUR); }
+function flipProgress(f, t) { if (f.back) return 0; return ease((t - T_FLIP_START - f.order * T_FLIP_STAGGER) / T_FLIP_DUR); }
+
+function drawFlip(f, p) {
+  const x = f.x, y = f.y, s = f.s, from = f.a, to = f.b;
+  if (p <= 0) { drawFace(from, x, y, s); return; }
+  if (p >= 1) {
+    drawFace(to, x, y, s);
+    if (f.mix > 0) { drawingContext.globalAlpha = f.mix; drawFace(from, x, y, s); drawingContext.globalAlpha = 1; }
+    return;
+  }
+  noStroke(); fill(C.navy); rect(x, y, s, s);
+  const k = max(abs(1 - 2 * p), 0.001), spec = p < 0.5 ? from : to;
+  push(); translate(x, y + s / 2); scale(1, k); translate(-x, -(y + s / 2));
+  drawFace(spec, x, y, s); noStroke(); fill(0, 0, 0, 80 * (1 - k)); rect(x, y, s, s); pop();
+}
+
+function drawFace(spec, x, y, s) { drawTile(spec, x, y, s); if (spec.sel) drawSelector(x, y, s); }
+
+function drawTile(spec, x, y, s) {
+  noStroke(); fill(spec.bg); rect(x, y, s, s);
+  const ctx = drawingContext;
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, s, s); ctx.clip();
+  const family = spec.font === "Georgia" ? "Georgia, 'Times New Roman', serif" : "Arial, Helvetica, sans-serif";
+  ctx.font = spec.style + " " + spec.weight + " " + s * spec.fs + "px " + family;
+  ctx.fillStyle = spec.fg; ctx.textBaseline = "alphabetic";
+  let tx = x + s / 2; ctx.textAlign = "center";
+  if (spec.align === "left") { ctx.textAlign = "left"; tx = x + 4; }
+  const isBrace = spec.text.indexOf("{") >= 0;
+  if (spec.caret) {
+    const w = ctx.measureText(spec.text).width;
+    const cx = spec.align === "left" ? tx + w + 6 : x + s / 2 + w / 2 + 6;
+    const capH = s * spec.fs * 0.72, baseY = y + s * 0.5 + s * spec.fs * 0.35;
+    ctx.fillRect(cx, baseY - capH, 5, capH);
+  }
+  const ty = isBrace ? y + s * 0.5 + s * spec.fs * 0.3 : y + s * 0.5 + s * spec.fs * 0.35;
+  ctx.fillText(spec.text, tx, ty);
+  ctx.restore();
+}
+
+function drawDither(s) {
+  noStroke(); fill(s.bg); rect(s.x, s.y, s.w, s.h); fill(s.fg);
+  const res = s.res, cols = ceil(s.w / res), rows = ceil(s.h / res);
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const u = c / cols, v = r / rows;
+    if (v < s.top) continue;
+    let fade;
+    if (s.dir === "L") fade = 1.0 - u * 1.05; else if (s.dir === "BL") fade = (1.0 - u) * 0.55 + v * 0.55; else fade = (u + v) / 2;
+    const th = bayer[r % 4][c % 4] / 16;
+    if (fade > th + 0.04) { const px = s.x + c * res, py = s.y + r * res; rect(px, py, min(res, s.x + s.w - px), min(res, s.y + s.h - py)); }
+  }
+}
+
+function drawSelector(x, y, s) {
+  const n = 14;
+  noFill(); stroke(C.ink); strokeWeight(2); strokeJoin(MITER); rect(x, y, s, s);
+  fill(C.white); stroke(C.ink); strokeWeight(2);
+  rect(x - n / 2, y - n / 2, n, n); rect(x + s - n / 2, y - n / 2, n, n); rect(x - n / 2, y + s - n / 2, n, n); rect(x + s - n / 2, y + s - n / 2, n, n);
+}
+</script></body></html>
