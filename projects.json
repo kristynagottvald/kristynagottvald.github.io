@@ -472,14 +472,6 @@
         "type": "sketch"
       },
       {
-        "aspect": "10 / 7",
-        "bg": "#ffffff",
-        "noHint": true,
-        "src": "postmark-awards-glitch-sketch.html",
-        "title": "Postmark Awards mascot glitch",
-        "type": "sketch"
-      },
-      {
         "type": "pair",
         "images": [
           {
