@@ -130,6 +130,8 @@ html body nav.back>div{margin-left:auto}
 @media (min-width:641px){html body nav.back>b{display:block}}
 @media (max-width:640px){html body nav.back{padding:0 20px}}
 html body nav.back,html body nav.back.sb-panel{display:none!important}
+
+html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 </style>
 </head>
 <body>
@@ -147,7 +149,7 @@ html body nav.back,html body nav.back.sb-panel{display:none!important}
 <article class="mail" aria-label="Thread 2026 follow-up email">
 
   <header class="top">
-    <div class="brand"><svg class="lkp"></svg><span class="cap">May 12–14 · New York</span></div>
+    <div class="brand"><svg class="wm" viewBox="673 5 2485 918" role="img" aria-label="Thread 2026"></svg><span class="cap">May 12–14 · New York</span></div>
     <svg class="tabs" viewBox="0 0 390 76" aria-hidden="true">
       <path d="M190 76 Q213 74 222 58 L236 24 Q240 14 252 14 L322 14 Q333 14 338 23 L356 58 Q364 74 384 75 L392 75" fill="#faf4de" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/>
       <path d="M24 78 L24 76 L38 38 Q42 28 53 28 L168 28 Q179 28 185 37 Q199 60 222 70 L232 76 L232 78Z" fill="#141414"/>
@@ -249,6 +251,24 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEac
  pics.forEach((p,k)=>setTimeout(()=>setInterval(()=>swap(k),3600),1500+k*1200));
 })();
 document.querySelectorAll('.rv,.pic').forEach(el=>io?io.observe(el):el.classList.add('in'));
+
+/* demo: the email scrolls itself, top to bottom and back, so it can be watched hands-free. Wheel, touch or key presses pause it for a few seconds. */
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var idle=0,dir=1,hold=0,y=0,last=0;
+ ['wheel','touchstart','keydown','pointerdown'].forEach(function(t){addEventListener(t,function(){idle=Date.now()+6000},{passive:true})});
+ function max(){return Math.max(0,document.documentElement.scrollHeight-innerHeight)}
+ function step(now){
+  var dt=Math.min(.05,(now-last)/1000);last=now;
+  if(Date.now()<idle){y=scrollY;requestAnimationFrame(step);return}
+  if(hold>0){hold-=dt;requestAnimationFrame(step);return}
+  var m=max();if(m<=0){requestAnimationFrame(step);return}
+  y+=dir*Math.max(70,m/16)*dt;
+  if(y>=m){y=m;dir=-1;hold=2.4}else if(y<=0){y=0;dir=1;hold=2.2}
+  scrollTo(0,y);requestAnimationFrame(step);
+ }
+ setTimeout(function(){last=performance.now();hold=1.8;requestAnimationFrame(step)},800);
+})();
 </script>
 </body>
 </html>
