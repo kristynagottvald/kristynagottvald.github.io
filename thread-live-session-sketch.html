@@ -374,11 +374,11 @@ function sIntro(ctx, c) {
   let y = top + lh + 56;
   if (S.introTag) { tag(ctx, S.introTag.toUpperCase(), W / 2, y, 58, 22, th.fg, { center: true, pad: 30, ls: 5 }); y += 58 + 34; }
   if (S.introSub) serifText(ctx, S.introSub, W / 2, y + 48, 68, th.fg, { it: true, align: 'center' });
-  // HOSTED BY  NAME x NAME, each name with a pen underline
+  // HOSTED BY  NAME x NAME
   const fs = 32, ls = 4.5, by = GY1 - 66, hb = 'HOSTED BY', n1 = (S.host1 || '').toUpperCase(), n2 = (S.host2 || '').toUpperCase();
   const parts = [[hb, 500, 0]]; if (n1) parts.push([n1, 700, 1]); if (n1 && n2) parts.push(['X', 500, 0]); if (n2) parts.push([n2, 700, 2]);
   const sp = 26, ws = parts.map((p) => sansW(ctx, p[0], fs, p[1], ls)), total = ws.reduce((a, b) => a + b, 0) + sp * (parts.length - 1); let x = W / 2 - total / 2;
-  parts.forEach((p, i) => { sansText(ctx, p[0], x, by, fs, th.fg, { wt: p[1], ls }); if (p[2]) underline(ctx, x, by + 10, ws[i], th.fg, t, still, 3 + p[2] * 2); x += ws[i] + sp; });
+  parts.forEach((p, i) => { sansText(ctx, p[0], x, by, fs, th.fg, { wt: p[1], ls }); x += ws[i] + sp; });
 }
 
 /* ===== 3. an audience question over the live view ===== */
