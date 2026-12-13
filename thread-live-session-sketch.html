@@ -84,6 +84,8 @@ html body nav.back>div{margin-left:auto}
 @media (min-width:641px){html body nav.back>b{display:block}}
 @media (max-width:640px){html body nav.back{padding:0 20px}}
 html body nav.back,html body nav.back.sb-panel{display:none!important}
+/* #only: just the screen, full bleed, no panel (used when a single screen style is embedded in a page) */
+html.only .app{display:block;height:100vh;height:100dvh}html.only .panel,html.only .meta{display:none}html.only .stage{padding:0;height:100%}html.only #box{height:100%}
 </style>
 </head>
 <body>
@@ -540,6 +542,7 @@ $('#rec').addEventListener('click', () => {
 });
 
 /* hash: #layout=intro&theme=ink&t=3 (handy for stills) */
+if (/(^|&)only\b/.test(location.hash.slice(1))) document.documentElement.classList.add('only');
 new URLSearchParams(location.hash.slice(1)).forEach((v, k) => {
   if (k === 'layout' && SCENES[v]) S.layout = v; else if (k === 'theme' && THEMES[v]) S.themes[S.layout] = v; else if (k === 't') frozenT = +v; else if (k === 'anim') S.anim = v !== '0';
 });

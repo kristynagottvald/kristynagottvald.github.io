@@ -1956,16 +1956,6 @@
         "fixedWidth": 1440
       },
       {
-        "aspect": "16 / 9",
-        "bg": "#0f0f12",
-        "noHint": true,
-        "src": "thread-live-session-sketch.html",
-        "title": "Thread live session generator",
-        "type": "sketch",
-        "locked": true,
-        "fixedWidth": 1440
-      },
-      {
         "type": "text",
         "body": [
           "Thread’s keynotes and sessions stream live on LinkedIn, so every frame on screen carries the brand. Rather than design a set of one-off screens, I built a live-session generator that runs in the browser: producers set up a session in seconds, a run-of-show mode plays the full session in order, and every screen is ready for the stream."
@@ -1975,12 +1965,16 @@
         "type": "pair",
         "images": [
           {
-            "src": "thread-live-intro.webp",
-            "alt": "Thread intro live screen"
+            "sketch": "thread-live-session-sketch.html#layout=soon&only",
+            "title": "Thread starting soon screen",
+            "aspect": "16 / 9",
+            "bg": "#fff17a"
           },
           {
-            "src": "thread-live-session.webp",
-            "alt": "Thread session title live screen"
+            "sketch": "thread-live-session-sketch.html#layout=intro&only",
+            "title": "Thread intro title screen",
+            "aspect": "16 / 9",
+            "bg": "#141414"
           }
         ]
       },
@@ -1988,14 +1982,26 @@
         "type": "pair",
         "images": [
           {
-            "src": "thread-live-live.webp",
-            "alt": "Thread live screen with audience question"
+            "sketch": "thread-live-session-sketch.html#layout=live&only",
+            "title": "Thread audience question screen",
+            "aspect": "16 / 9",
+            "bg": "#fff17a"
           },
           {
-            "src": "thread-live-statement.webp",
-            "alt": "Thread statement live screen"
+            "sketch": "thread-live-session-sketch.html#layout=session&only",
+            "title": "Thread session title screen",
+            "aspect": "16 / 9",
+            "bg": "#faf3dc"
           }
         ]
+      },
+      {
+        "aspect": "16 / 9",
+        "bg": "#faf3dc",
+        "noHint": true,
+        "src": "thread-live-session-sketch.html#layout=statement&only",
+        "title": "Thread statement screen",
+        "type": "sketch"
       },
       {
         "aspect": "16 / 9",
