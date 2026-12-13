@@ -35,7 +35,7 @@ html body nav.back>div{margin-left:auto}
 <body>
 <main><canvas id="c" role="img" aria-label="A flat black porcupine with bare quills, buried under thick purple and red perforated bands that sweep fast in different directions, with whip zooms into the eye, the quills and the feet"></canvas></main>
 <script>
-const TAU = Math.PI * 2, PERIOD = 6, STEPS = 18; // bands re-aim 3 times a second; the camera whips twice per 6 s loop
+const TAU = Math.PI * 2, PERIOD = 4, STEPS = 12; // bands re-aim 3 times a second; the camera goes quill, out, eye, out, then back to the quill every 4 s
 const PURPLE = '#7A4BFF', RED = '#F2442E', BLACK = '#0B0B0B', WHITE = '#FFFFFF';
 const cl = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, m) => a + (b - a) * m;
@@ -108,9 +108,9 @@ function paintBands(ctx, W, H, t, gain, open) {
   }
 }
 
-/* ===== the camera: wide, whip in on a section, hold a beat, whip out, repeat on the other section (2 s cycle, three per loop: eye, quills, belly; the whips take 0.12 s) ===== */
+/* ===== the camera: wide, whip in on a section, hold a beat, whip out, repeat on the other section (2 s cycle, two per loop: quills, eye; the whips take 0.12 s) ===== */
 const CYC = 2, ZMAX = 2.6, eio = (u) => { u = cl(u, 0, 1); return u < 0.5 ? 16 * u ** 5 : 1 - Math.pow(-2 * u + 2, 5) / 2; };
-const FOCI = [[647.8, 691.9, 0.13], [434, 330, 0.13], [505, 735, 0.2]]; // the eye, a fan of quills, then the belly: x, y (porcupine coordinates), radius of the opening (share of the short side)
+const FOCI = [[434, 330, 0.13], [647.8, 691.9, 0.13]]; // a fan of quills, then the eye: x, y (porcupine coordinates), radius of the opening (share of the short side)
 function cam(t) {
   t = ((t % PERIOD) + PERIOD) % PERIOD; const c = Math.floor(t / CYC), u = t % CYC; let p = 0, whip = false;
   if (u >= 0.55 && u < 0.67) { p = eio((u - 0.55) / 0.12); whip = true; } else if (u >= 0.67 && u < 1.5) p = 1; else if (u >= 1.5 && u < 1.62) { p = 1 - eio((u - 1.5) / 0.12); whip = true; }
