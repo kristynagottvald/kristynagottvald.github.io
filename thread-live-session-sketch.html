@@ -382,7 +382,7 @@ function sIntro(ctx, c) {
 }
 
 /* ===== 3. an audience question over the live view ===== */
-const PH = ['p1', 'p2', 'p3'].map((n) => { const im = new Image(); im.onload = () => { dirty = true; }; im.src = 'thread-photos/' + n + '.jpg'; return im; });
+const PH = ['zoom1', 'zoom2', 'zoom3'].map((n) => { const im = new Image(); im.onload = () => { dirty = true; }; im.src = 'thread-photos/' + n + '.jpg'; return im; });
 let dirty = true;
 function tile(ctx, i, cx, cy, w, h, th, label, t, still) {
   const mat = 18, ol = 3, oy = still ? 0 : 3 * sway(t, i * 1.7); cy += oy;
@@ -391,7 +391,7 @@ function tile(ctx, i, cx, cy, w, h, th, label, t, still) {
   ctx.strokeStyle = DARK; ctx.lineWidth = ol; ctx.lineJoin = 'miter'; ctx.strokeRect(cx - w / 2 - mat, cy - h / 2 - mat, w + 2 * mat, h + 2 * mat);
   ctx.beginPath(); ctx.rect(cx - w / 2, cy - h / 2, w, h); ctx.clip();
   const im = PH[i];
-  if (im.complete && im.naturalWidth) { const s = Math.max(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * s, dh = im.naturalHeight * s; ctx.drawImage(im, cx - dw / 2, cy - h / 2 - (dh - h) * ([0.5, 0.72, 0.5][i]), dw, dh); }
+  if (im.complete && im.naturalWidth) { const s = Math.max(w / im.naturalWidth, h / im.naturalHeight), dw = im.naturalWidth * s, dh = im.naturalHeight * s; ctx.drawImage(im, cx - dw / 2, cy - h / 2 - (dh - h) * ([0.5, 0.5, 0.5][i]), dw, dh); }
   else { ctx.fillStyle = '#d9d2b4'; ctx.fillRect(cx - w / 2, cy - h / 2, w, h); }
   ctx.restore();
   if (label) { const lw = sansW(ctx, label.toUpperCase(), 17, 700, 3) + 28; ctx.fillStyle = DARK; ctx.fillRect(cx - w / 2, cy + h / 2 - 38, lw, 38); sansText(ctx, label.toUpperCase(), cx - w / 2 + 14, cy + h / 2 - 13, 17, '#faf4de', { wt: 700, ls: 3 }); }
