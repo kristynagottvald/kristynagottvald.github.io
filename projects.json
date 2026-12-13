@@ -2129,7 +2129,7 @@
       {
         "type": "text",
         "body": [
-          "Lob’s No-Code Design Suite takes dynamic, data-driven mail from idea to design to production with fewer handoffs and zero developer support. The launch work covers the landing page and its animated sections, a “see it in action” close, social posts, and two working tools: a banner template generator and a brand audit engine."
+          "Lob’s No-Code Design Suite takes dynamic, data-driven mail from idea to design to production with fewer handoffs and zero developer support. The launch work covers the landing page and its animated sections, a “see it in action” close, social posts, and two working tools I built: a banner template studio and a brand audit engine."
         ]
       },
       {
@@ -2175,7 +2175,7 @@
       {
         "type": "text",
         "body": [
-          "Banner Template Studio is an AI-built banner creator that helps teams outside Brand Design produce visuals faster. Typography, grid, and layout rules stay locked into the template, so everyone moves quickly while design keeps control of quality."
+          "I built Banner Template Studio specifically for the No-Code Design Suite launch. It is an AI-built banner creator that helps teams outside Brand Design produce visuals faster. Typography, grid, and layout rules stay locked into the template, so everyone moves quickly while design keeps control of quality."
         ]
       },
       {
@@ -2199,7 +2199,7 @@
       {
         "type": "text",
         "body": [
-          "Brand Audit Engine is an asset library that audits campaign creative against your brand rules. Watch each asset get scanned and flagged as approved, needs review or changes, and see the time saved per asset. Built in Claude, it helps asset production designers get edits faster and keep everything in one place instead of living in a messy Excel spreadsheet."
+          "I built Brand Audit Engine for the team. It is an asset library that audits campaign creative against your brand rules. Watch each asset get scanned and flagged as approved, needs review or changes, and see the time saved per asset. Built in Claude, it helps asset production designers get edits faster and keep everything in one place instead of living in a messy Excel spreadsheet."
         ]
       }
     ]
