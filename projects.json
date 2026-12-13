@@ -2201,6 +2201,12 @@
         "body": [
           "I built Brand Audit Engine for the team. It is an asset library that audits campaign creative against your brand rules. Watch each asset get scanned and flagged as approved, needs review or changes, and see the time saved per asset. Built in Claude, it helps asset production designers get edits faster and keep everything in one place instead of living in a messy Excel spreadsheet."
         ]
+      },
+      {
+        "type": "text",
+        "body": [
+          "Role: Art direction, web design, creative coding, motion design, social creative, product design, AI tooling"
+        ]
       }
     ]
   }
