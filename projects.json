@@ -1450,6 +1450,11 @@
     "summary": "",
     "caseStudyContent": [
       {
+        "type": "image",
+        "src": "brickana-cover.webp",
+        "alt": "Brickana logo"
+      },
+      {
         "aspect": "1440 / 714",
         "bg": "#1d1c4d",
         "noHint": true,
@@ -1513,7 +1518,7 @@
     "thumbnail": "brickana-cover.webp",
     "title": "Brickana",
     "year": 2025,
-    "squareThumbnail": "brickana-enterprise-square.webp",
+    "squareThumbnail": "brickana-square.webp",
     "clientName": "Brickana",
     "archived": true
   },
