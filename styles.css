@@ -118,7 +118,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .br-m { display: inline; }
 }
 .ptr-svg { overflow: visible; position: relative; top: 2px; }
-.reel-hint .play-svg { top: -.5px; width: 18px; height: 18px; }
+.reel-hint .play-svg { top: 0; transform: translateY(-.5px); width: 18px; height: 18px; }
 .ptr-svg .ptr { transform-box: view-box; transform-origin: 7.2px 6.4px; animation: ptr-click 2.6s ease-in-out infinite; }
 .ptr-svg .ripple { transform-box: view-box; transform-origin: 7.2px 6.4px; opacity: 0; animation: ripple 2.6s ease-out infinite; }
 @keyframes ptr-click { 0%, 50%, 100% { transform: translate(0,0) scale(1); } 58% { transform: translate(1.8px,1.8px) scale(.5); } 68% { transform: translate(-.8px,-.8px) scale(1.2); } 80% { transform: translate(0,0) scale(1); } }
