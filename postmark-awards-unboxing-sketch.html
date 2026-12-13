@@ -17,7 +17,7 @@ nav.back{box-sizing:border-box;display:flex;align-items:center;gap:8px;height:49
 nav.back a{color:#8d8d8d;text-decoration:none}
 nav.back span{color:#6e6e6e}
 nav.back b{font-weight:500;color:#fff;overflow:hidden;text-overflow:ellipsis}
-#stage{position:relative;flex:1;min-height:0;overflow:hidden;cursor:grab;touch-action:none;background:#2A1568}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden;cursor:grab;touch-action:none;background:#3E32E8}
 #stage.drag{cursor:grabbing}
 #stage canvas{display:block;width:100%!important;height:100%!important}
 #cap{position:absolute;left:clamp(14px,2.4vw,34px);bottom:clamp(14px,2.4vw,30px);display:flex;align-items:stretch;gap:0;pointer-events:none;font:700 clamp(11px,1vw,14px)/1.2 "Archivo","Inter",Helvetica,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
@@ -350,7 +350,7 @@ function buildTextures() {
   { const g = G(128, 128), c = g.drawingContext, gr = c.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.12, 'rgba(255,255,255,.55)'); gr.addColorStop(0.55, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, 128, 128);
     /* the star sits well inside the texture so no tip or glow is cut off at its edge */
     c.fillStyle = '#fff'; c.beginPath(); c.moveTo(64, 10); c.quadraticCurveTo(67, 61, 118, 64); c.quadraticCurveTo(67, 67, 64, 118); c.quadraticCurveTo(61, 67, 10, 64); c.quadraticCurveTo(61, 61, 64, 10); c.fill(); T.spark = g; }
-  { const g = G(512, 512), c = g.drawingContext, gr = c.createRadialGradient(256, 256, 0, 256, 256, 256); gr.addColorStop(0, 'rgb(42,21,104)'); gr.addColorStop(1, 'rgb(42,21,104)'); /* flat deep brand purple, no spotlight */ c.fillStyle = gr; c.fillRect(0, 0, 512, 512); T.floor = g; }
+  { const g = G(512, 512), c = g.drawingContext, gr = c.createRadialGradient(256, 256, 0, 256, 256, 256); gr.addColorStop(0, 'rgb(62,50,232)'); gr.addColorStop(1, 'rgb(62,50,232)'); /* flat brand purple, no spotlight */ c.fillStyle = gr; c.fillRect(0, 0, 512, 512); T.floor = g; }
   for (const k in T) { const g = T[k]; T[k] = g.get(); g.remove(); } // static images: p5 uploads a Graphics to the GPU every frame, an image only once
   texReady = true;
 }
@@ -545,7 +545,7 @@ function ovDraw(list, additive) {
 let soloVisible = true;
 function draw() {
   if (SOLO && !soloVisible) return; /* #award: idle while scrolled out of view */
-  if (SOLO) clear(); else background(42, 21, 104); // deep brand purple #2A1568
+  if (SOLO) clear(); else background(62, 50, 232); // brand purple #3E32E8
   if (!texReady) return;
   const dt = Math.min(0.1, deltaTime / 1000);
   if (CLIP) clock = (window.__clock != null ? window.__clock : clock + dt); else if (!reduce) clock += dt;
