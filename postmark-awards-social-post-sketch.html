@@ -45,7 +45,7 @@ main{padding:24px 12px 12px;display:flex;justify-content:center}
 .bar{position:absolute;left:6cqw;width:.7cqw;background:var(--purple)}
 .s1 .logoc{left:7.7cqw;top:9cqw;width:32cqw;aspect-ratio:1000/620}
 /* hero award: the landing hero's glass porcupine, sitting high on the right */
-.s1 .award{position:absolute;right:-24cqw;top:-9cqw;width:92cqw;transform:scaleX(-1);aspect-ratio:4/3;border:0;background:transparent;color-scheme:normal;pointer-events:none}
+.s1 .award{position:absolute;right:-30cqw;top:-9cqw;width:92cqw;aspect-ratio:4/3;border:0;background:transparent;color-scheme:normal;pointer-events:none}
 .s1 h2{position:absolute;left:8cqw;bottom:21cqw;width:84cqw;font:400 8.6cqw/.92 var(--black);letter-spacing:-.04em;text-transform:uppercase}
 .s1 .bar{bottom:15.4cqw;height:34cqw;display:none}
 .swipe{position:absolute;left:8cqw;bottom:8cqw;font:700 2.7cqw/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;display:flex;gap:2cqw;align-items:center}
@@ -296,6 +296,16 @@ prev.onclick = () => go(cur - 1); next.onclick = () => go(cur + 1);
 trk.addEventListener('scroll', () => { const i = Math.round(trk.scrollLeft / (slides[1].offsetLeft - slides[0].offsetLeft)); if (i !== cur) { cur = i; ui(); } }, { passive: true });
 if (location.hash.includes('clip')) document.body.classList.add('clip');
 window.__sp = { go };
+/* demo: plays through the slides by itself (cover, categories, winners link), then loops back; a viewer's touch, drag or click pauses it for a while */
+if (!reduce && !location.hash.includes('clip')) {
+  let hold = 0;
+  ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach((t) => addEventListener(t, () => { hold = Date.now() + 9000; }, { passive: true }));
+  (function tick() {
+    const last = cur === slides.length - 1;
+    setTimeout(() => { if (Date.now() >= hold) go(last ? 0 : cur + 1); tick(); }, last ? 3600 : 3200);
+  })();
+}
+
 </script>
 </body>
 </html>

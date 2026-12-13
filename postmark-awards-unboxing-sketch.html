@@ -297,8 +297,8 @@ function buildTextures() {
     c.globalAlpha = 0.82; c.drawImage(ink, 0, 0); c.globalAlpha = 1;
     T.mailerLidOut = g;
   }
-  { // mailer lid, inside: plain darker kraft
-    const g = kraftTex(1024, 1024, KRAFT_D, 31, 0), c = g.drawingContext; // printed white in the sleeve's spaced caps
+  { // mailer lid, inside: flat darker kraft
+    const g = G(1024, 1024), c = g.drawingContext; c.fillStyle = 'rgb(' + KRAFT_D + ')'; c.fillRect(0, 0, 1024, 1024); // flat colour, no blotches or fibres; printed white in the sleeve's spaced caps
     c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '600 34px ' + SANS; c.letterSpacing = '18px'; c.fillText('CONGRATULATIONS', 512 + 9, 512);
     T.mailerLidIn = g;
   }
@@ -388,7 +388,7 @@ function drawScene(P, t) {
   const o = pose(P), BM = TR(o.bx, o.by, o.bz);
   FLAT = []; TEXQ = []; OVF = []; OVG = []; GLS = []; GLT = [];
   const awardCenter = xf(chain(BM, TR(0, CRAD_TOP - POCKET + AT / 2 + 270 * o.up, 0)), [0, 0, 0]);
-  GLOW = { p: [awardCenter[0], awardCenter[1], awardCenter[2]], k: 0.9 * o.up * (0.88 + 0.12 * Math.sin(t * 2)) };
+  GLOW = { p: [awardCenter[0], awardCenter[1], awardCenter[2]], k: 0 }; /* no spotlight: nothing lights the scene from the award */
 
   /* ----- floor shadows and glow pools ----- */
   OV(OVF, T.shRect, floorQuad(26, -26, 1080, 1080), 120, [255, 255, 255]);
@@ -400,7 +400,6 @@ function drawScene(P, t) {
   { const lh = 49 + o.ly - 49 * 0 + (o.by - SL_T); if (o.lx > 5) OV(OVF, T.shRect, floorQuad(o.bx + o.lx + 12, o.bz - 12, 720 + o.ly * 0.4, 720 + o.ly * 0.4, 0.8), 140 / (1 + Math.max(0, o.ly + 49) / 150), [255, 255, 255]); }
   if (o.up > 0.01) OV(OVF, T.shRad, floorQuad(awardCenter[0] + 20, awardCenter[2] - 10, 380, 380, 0.9), 150 / (1 + awardCenter[1] / 140) * o.up, [255, 255, 255]);
   const pulse = 0.5 + 0.5 * Math.sin(t * 2.1);
-  OV(OVG, T.halo, floorQuad(o.bx, o.bz, 1100, 1100, 1.1), (30 + 36 * pulse) * ph(P, 0.46, 0.6) + 18 * ph(P, 0.1, 0.16) * (1 - ph(P, 0.16, 0.3)), [150, 100, 255]);
 
   /* ----- mailer ----- */
   const M0 = ID, wall = (x0, z0, x1, z1, face, inner, ou, iu) => {
@@ -502,8 +501,6 @@ function drawScene(P, t) {
   /* sparkles and the award's own light, after the solid scene */
   if (o.up > 0.05) {
     const dirC = nrm(sub(CAM, awardCenter)), behind = [awardCenter[0] - dirC[0] * 90, awardCenter[1] - dirC[1] * 90, awardCenter[2] - dirC[2] * 90];
-    OV(OVG, T.halo, bill(behind, (330 + 50 * pulse) * (SOLO ? 0.6 : 1)), (30 + 20 * pulse) * o.up, [170, 120, 255]);
-    OV(OVG, T.haloW, bill(behind, 150), 26 * o.up, [255, 255, 255]);
     const r = rng(77); for (let i = 0; i < (SOLO && HP.has('nospark') ? 0 : 14); i++) { const a = r() * TAU, d = (150 + r() * 190) * (SOLO ? 0.42 : 1), hgt2 = (r() - 0.5) * 300, tw = 0.5 + 0.5 * Math.sin(t * (1.6 + r() * 2) + r() * 6), s = (10 + r() * 20) * (0.4 + tw);
       OV(OVG, T.spark, bill([awardCenter[0] + Math.cos(a + t * 0.2) * d * RIGHT[0] + Math.sin(a + t * 0.2) * d * 0.3, awardCenter[1] + hgt2, awardCenter[2] + Math.cos(a + t * 0.2) * d * RIGHT[2] + 20], s), 230 * tw * o.hold * (1 - (i % 3 === 0 ? 0 : 0.2)) + 40 * o.up, i % 4 === 0 ? [255, 120, 100] : i % 4 === 1 ? [180, 150, 255] : [255, 255, 255]); }
   }

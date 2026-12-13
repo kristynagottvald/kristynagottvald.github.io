@@ -472,14 +472,6 @@
         "type": "sketch"
       },
       {
-        "aspect": "10 / 7",
-        "bg": "#ffffff",
-        "noHint": true,
-        "src": "postmark-awards-glitch-sketch.html",
-        "title": "Postmark Awards mascot glitch",
-        "type": "sketch"
-      },
-      {
         "type": "pair",
         "images": [
           {
@@ -546,6 +538,17 @@
           "Role: Creative strategy, copywriting, art direction, brand identity, mascot illustration, motion design, web design, 3D design, social creative, creative coding"
         ],
         "type": "text"
+      },
+      {
+        "aspect": "16 / 9",
+        "bg": "#0B0B0B",
+        "fixedWidth": 1440,
+        "hintLabel": "Ebook landing page",
+        "locked": true,
+        "noPreview": true,
+        "src": "postmark-awards-ebook-sketch.html",
+        "title": "Postmark Awards ebook landing page",
+        "type": "sketch"
       }
     ],
     "category": "Art direction",
@@ -1853,11 +1856,6 @@
             "type": "image"
           }
         ]
-      },
-      {
-        "alt": "Wave feed ad",
-        "src": "wave-07.webp",
-        "type": "image"
       }
     ],
     "category": "Campaign",
@@ -1917,6 +1915,11 @@
   {
     "caseStudyContent": [
       {
+        "alt": "Thread 2026 follow-up email",
+        "src": "thread-cover.webp",
+        "type": "image"
+      },
+      {
         "aspect": "16 / 9",
         "bg": "#faf3dc",
         "noHint": false,
@@ -1959,7 +1962,7 @@
         "aspect": "16 / 9",
         "bg": "#0f0f12",
         "noHint": true,
-        "src": "thread-live-session-sketch.html",
+        "src": "thread-live-session-sketch.html#demo",
         "title": "Thread live session generator",
         "type": "sketch",
         "locked": true,
@@ -2004,6 +2007,17 @@
         "src": "thread-follow-up-email-sketch.html",
         "title": "Thread 2026 follow-up email",
         "type": "sketch"
+      },
+      {
+        "aspect": "16 / 9",
+        "bg": "#0e0e0e",
+        "noHint": true,
+        "src": "thread-always-on-sketch.html#ph=after&dr=after&d=2&n=Dana&y=3&tr=12&se=035&tp=9&q=3&sg=1111",
+        "title": "Thread always-on personal film",
+        "type": "sketch",
+        "locked": true,
+        "fixedWidth": 1440,
+        "caption": "One film per attendee, built from what they did at the conference and re-cut for every stage of the year. Change the person or the phase and the reel is re-assembled."
       },
       {
         "type": "text",
