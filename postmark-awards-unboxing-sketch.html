@@ -562,7 +562,8 @@ function draw() {
     if (o.zoomIn > 0) { // close in on the GROWTH AWARD / RAMP etching on the back
       const AMc = chain(TR(o.bx, o.by, o.bz), TR(0, CRAD_TOP - POCKET + AT / 2 + 270 * o.up, 0), RY(o.spin), RX(o.tilt)), eg = xf(AMc, [-22, -AT / 2, 50]);
       tx = lerp(tx, eg[0], o.zoomIn); ty = lerp(ty, eg[1], o.zoomIn); tz = lerp(tz, eg[2], o.zoomIn); } }
-  let dist = lerp(lerp(1650, 1580, k1) - 330 * k2 - 60 * k3, 430, zoomK) + userZoom, elev = cl(0.4 + userElev - 0.05 * k2, 0.1, 1.2);
+  ty += 100 * (1 - zoomK); /* aim a little higher so the open lid stays in frame at the closer zoom */
+  let dist = lerp(0.88 * (lerp(1650, 1580, k1) - 330 * k2 - 60 * k3), 430, zoomK) + userZoom, elev = cl(0.4 + userElev - 0.05 * k2, 0.1, 1.2);
   if (HP.has('d')) dist = +HP.get('d'); if (HP.has('e')) elev = +HP.get('e'); if (HP.has('tx')) { tx = +HP.get('tx'); ty = +HP.get('ty'); tz = +HP.get('tz'); }
   dist *= cl(Math.pow(1.7 / (width / height), 0.75), 1, 2.2);
   if (SOLO) dist *= 0.82;
