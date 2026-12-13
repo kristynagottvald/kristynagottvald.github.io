@@ -52,7 +52,7 @@ main{padding:24px 12px 12px;display:flex;justify-content:center}
 .swipe b{display:inline-block;background:var(--red);color:var(--ink);padding:2.4cqw 3cqw}
 .award-t{position:absolute;left:8cqw;right:8cqw;top:11cqw;font:400 7.6cqw/.92 var(--black);letter-spacing:-.04em;text-transform:uppercase}
 .perf{position:relative}
-.perf::after{content:"";position:absolute;inset:-1px;pointer-events:none;background:radial-gradient(circle 1.1cqw at 50% 0,var(--pc) 98%,#0000) 0 0/3.4cqw 2.2cqw repeat-x,radial-gradient(circle 1.1cqw at 50% 100%,var(--pc) 98%,#0000) 0 100%/3.4cqw 2.2cqw repeat-x,radial-gradient(circle 1.1cqw at 0 50%,var(--pc) 98%,#0000) 0 0/2.2cqw 3.4cqw repeat-y,radial-gradient(circle 1.1cqw at 100% 50%,var(--pc) 98%,#0000) 100% 0/2.2cqw 3.4cqw repeat-y}
+.perf::after{content:"";position:absolute;inset:-1px;pointer-events:none;background:radial-gradient(circle 1.1cqw at 50% 0,var(--pc) 98%,#0000) 0 0/3.4cqw 2.2cqw round no-repeat,radial-gradient(circle 1.1cqw at 50% 100%,var(--pc) 98%,#0000) 0 100%/3.4cqw 2.2cqw round no-repeat,radial-gradient(circle 1.1cqw at 0 50%,var(--pc) 98%,#0000) 0 0/2.2cqw 3.4cqw no-repeat round,radial-gradient(circle 1.1cqw at 100% 50%,var(--pc) 98%,#0000) 100% 0/2.2cqw 3.4cqw no-repeat round}
 .sp{--pc:var(--ink);position:absolute;left:8cqw;right:8cqw;top:38cqw;height:19cqw;background:var(--paper);color:var(--ink);display:grid;place-items:center;text-align:center}
 .occ{font:500 6.4cqw/1 Georgia,"Times New Roman",serif;letter-spacing:-.01em}.occ small{display:block;font:500 2.4cqw/1.4 Georgia,serif;letter-spacing:.14em;margin-top:.8cqw}
 .lgc{font:800 6.6cqw/.9 var(--sans);letter-spacing:-.05em;color:#2a8f9e}
@@ -90,7 +90,7 @@ body.clip .react,body.clip .cap{display:none}body.clip main{padding-top:14px}bod
   <div class="trk" id="trk">
    <section class="slide s1" aria-label="Cover">
     <iframe class="award" title="The Postmark Awards glass porcupine award, held still" src="postmark-awards-unboxing-sketch.html#award&nospark&still" scrolling="no" tabindex="-1"></iframe>
-    <canvas class="logoc" id="cLogo" role="img" aria-label="Postmark Awards 2026 logotype in white with a red stamp O and purple 2026"></canvas>
+    <canvas class="logoc" id="cLogo" role="img" aria-label="Postmark Awards 2026 logotype in white with a red stamp O"></canvas>
     <h2>Celebrating the mail programs setting the standard</h2>
     <div class="swipe"><b>Swipe to see the categories &rarr;</b></div>
    </section>
@@ -285,7 +285,7 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 document.fonts.load('700 100px "Archivo"'); document.fonts.load('600 100px "Archivo"'); document.fonts.load('400 100px "Archivo Black"');
-const LG = (c, W, H, t) => drawLogo(c, W, H, t, { ink: WHITE, bg: false, rows: 3, frac: 0.97, x0f: 0.01, year: PURPLE, stamp: RED, still: STILL_O });
+const LG = (c, W, H, t) => drawLogo(c, W, H, t, { ink: WHITE, bg: false, rows: 3, frac: 0.97, x0f: 0.01, year: WHITE, stamp: RED, still: STILL_O });
 surface(document.getElementById('cLogo'), 1000, 620, LG);
 ['cLogo2', 'cLogo3'].forEach((id) => surface(document.getElementById(id), 1000, 90, drawLogoInline));
 requestAnimationFrame(loop);
