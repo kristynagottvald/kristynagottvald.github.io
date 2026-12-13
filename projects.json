@@ -1939,19 +1939,32 @@
         "type": "image"
       },
       {
-        "type": "image",
-        "src": "brickana-memory.webp",
-        "alt": "Brickana project memory: everything your team knows, in one place"
-      },
-      {
-        "type": "image",
-        "src": "brickana-trust.webp",
-        "alt": "Brickana: your data stays yours"
+        "type": "pair",
+        "images": [
+          {
+            "src": "brickana-memory.webp",
+            "alt": "Brickana project memory: everything your team knows, in one place"
+          },
+          {
+            "src": "brickana-trust.webp",
+            "alt": "Brickana: your data stays yours"
+          }
+        ]
       },
       {
         "type": "image",
         "src": "brickana-cost.webp",
         "alt": "Brickana: you cant run a big project on lost knowledge"
+      },
+      {
+        "type": "image",
+        "src": "brickana-logos.webp",
+        "alt": "The Brickana logo on navy, coral, brown and light blue"
+      },
+      {
+        "type": "image",
+        "src": "brickana-pattern.webp",
+        "alt": "Brickana pattern built from the mark, coral on navy"
       }
     ],
     "category": "Brand identity",
@@ -1959,7 +1972,7 @@
     "cardTitle": "Brickana",
     "cardSub": "A project record for construction",
     "pageTitle": "Brickana",
-    "thumbnail": "brickana-enterprise-02.webp",
+    "thumbnail": "brickana-cover.webp",
     "title": "Brickana",
     "year": 2025,
     "squareThumbnail": "brickana-enterprise-square.webp",
