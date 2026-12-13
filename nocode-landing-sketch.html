@@ -594,7 +594,7 @@ function initApp() {
       p.background(bgNavy);
       let rawSqSize = Math.min(p.width / gridCols, p.height / gridRows);
       sqSize = Math.max(10, Math.floor(rawSqSize / 10) * 10); pixelRes = sqSize / 10;
-      startX = (p.width - gridCols * sqSize) / 2; startY = (p.height - gridRows * sqSize) / 2;
+      startX = -1.5 * sqSize; startY = (p.height - gridRows * sqSize) / 2;
       switch (animState) {
         case 'DOWN': blockIdx += 0.8; if (blockIdx >= allBlocks.length) { blockIdx = allBlocks.length; animState = 'PAUSE_BOTTOM'; timer = 0; } break;
         case 'PAUSE_BOTTOM': timer++; if (timer > 30) animState = 'UP'; break;

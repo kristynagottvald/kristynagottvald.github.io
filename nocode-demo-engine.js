@@ -25,6 +25,13 @@
     HTMLElement.prototype.focus = function () {};
     window.focus = function () {};
   }
+  // In any frame (the project page included) the scripted demo must not move the page that holds it: scrollIntoView and a plain
+  // focus() inside a frame also scroll the parent, which read as a jarring jump down to the demo.
+  if (window.top !== window) {
+    Element.prototype.scrollIntoView = function () {};
+    const nativeFocus = HTMLElement.prototype.focus;
+    HTMLElement.prototype.focus = function (o) { return nativeFocus.call(this, Object.assign({}, o, { preventScroll: true })); };
+  }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* ---------- sound: off until the visitor switches it on with the toggle next to the Demo label ---------- */
   const audio = { muted: true, ctxs: [], resume: null };
