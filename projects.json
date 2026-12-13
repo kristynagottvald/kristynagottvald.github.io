@@ -500,10 +500,11 @@
       {
         "aspect": "16 / 9",
         "bg": "#2A1568",
-        "noHint": true,
+        "noHint": false,
         "src": "postmark-awards-unboxing-sketch.html",
         "title": "Postmark Awards unboxing",
-        "type": "sketch"
+        "type": "sketch",
+        "hintLabel": "Unboxing video"
       },
       {
         "type": "pair",
