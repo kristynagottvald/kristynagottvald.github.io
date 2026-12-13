@@ -519,7 +519,7 @@
       {
         "body": [
           "Planned for every touchpoint from day one, from the landing page and ebook to social, video and the physical award. Winners get a moment of their own, an unboxing film that aligns the team and the vendor on the glass award.",
-          "Role: Creative strategy, naming and copywriting, art direction, brand identity, mascot illustration, motion design, web design, 3D design, social creative, creative coding"
+          "Role: Creative strategy, copywriting, art direction, brand identity, mascot illustration, motion design, web design, 3D design, social creative, creative coding"
         ],
         "type": "text"
       }
@@ -1786,6 +1786,14 @@
         ],
         "heading": "File your taxes without fear.",
         "type": "text"
+      },
+      {
+        "aspect": "16 / 9",
+        "bg": "#0f0f12",
+        "noHint": true,
+        "src": "wave-weave-demo/index.html",
+        "title": "Wave Weave flow",
+        "type": "sketch"
       },
       {
         "type": "pair",
