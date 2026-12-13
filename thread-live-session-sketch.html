@@ -84,6 +84,8 @@ html body nav.back>div{margin-left:auto}
 @media (min-width:641px){html body nav.back>b{display:block}}
 @media (max-width:640px){html body nav.back{padding:0 20px}}
 html body nav.back,html body nav.back.sb-panel{display:none!important}
+/* #demo: plays the run of show by itself, nothing in the page can be clicked, typed into or dragged */
+html.demo,html.demo *{pointer-events:none!important;user-select:none!important}
 </style>
 </head>
 <body>
@@ -540,9 +542,11 @@ $('#rec').addEventListener('click', () => {
 });
 
 /* hash: #layout=intro&theme=ink&t=3 (handy for stills) */
+const DEMO = /(^|&)demo\b/.test(location.hash.slice(1));
 new URLSearchParams(location.hash.slice(1)).forEach((v, k) => {
   if (k === 'layout' && SCENES[v]) S.layout = v; else if (k === 'theme' && THEMES[v]) S.themes[S.layout] = v; else if (k === 't') frozenT = +v; else if (k === 'anim') S.anim = v !== '0';
 });
+if (DEMO) { document.documentElement.classList.add('demo'); S.auto = true; S.anim = true; document.querySelector('.app').setAttribute('inert', ''); }
 addEventListener('resize', fit);
 Promise.all([document.fonts.load("172px 'Instrument Serif'"), document.fonts.load("italic 60px 'Instrument Serif'"), document.fonts.load('500 40px Inter'), document.fonts.load('700 40px Inter')]).catch(() => {}).then(() => { dirty = true; });
 syncUI(); fit(); requestAnimationFrame(frame);
