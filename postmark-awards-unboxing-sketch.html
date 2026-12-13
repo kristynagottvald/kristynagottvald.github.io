@@ -297,8 +297,8 @@ function buildTextures() {
     c.globalAlpha = 0.82; c.drawImage(ink, 0, 0); c.globalAlpha = 1;
     T.mailerLidOut = g;
   }
-  { // mailer lid, inside: plain darker kraft
-    const g = kraftTex(1024, 1024, KRAFT_D, 31, 0), c = g.drawingContext; // printed white in the sleeve's spaced caps
+  { // mailer lid, inside: flat darker kraft
+    const g = G(1024, 1024), c = g.drawingContext; c.fillStyle = 'rgb(' + KRAFT_D + ')'; c.fillRect(0, 0, 1024, 1024); // flat colour, no blotches or fibres; printed white in the sleeve's spaced caps
     c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '600 34px ' + SANS; c.letterSpacing = '18px'; c.fillText('CONGRATULATIONS', 512 + 9, 512);
     T.mailerLidIn = g;
   }
