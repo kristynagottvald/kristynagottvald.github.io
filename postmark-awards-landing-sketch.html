@@ -135,13 +135,6 @@ h1,h1.cond{margin-top:20px;color:var(--ink);font-family:var(--black);font-weight
 .card:hover{transform:translate(-4px,-4px);box-shadow:18px 18px 0 var(--sh)}
 .card canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 
-/* ===== sponsors ===== */
-.spons{padding:12px var(--pad) 72px}
-.spons h5{font:600 15px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:rgba(11,11,11,.7);margin:0 0 26px}
-.logos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:56px}
-.logos div{height:132px;border:1px solid var(--rule);display:grid;place-items:center;font-size:21px;text-align:center;line-height:1}
-.logos.sm div{height:92px;font-size:16px}
-.w1{font:400 26px/1 var(--black);letter-spacing:-.03em}.w2{font:700 14px/1.1 var(--sans);letter-spacing:.3em;text-transform:uppercase}.w3{font:italic 600 26px/1 Georgia,"Times New Roman",serif}.w4{font:900 28px/1 var(--cond);font-stretch:66%;text-transform:uppercase}.w5{font:500 20px/1 ui-monospace,Menlo,Consolas,monospace}.w6{font:800 22px/1 var(--sans);letter-spacing:-.04em}
 
 /* ===== closing ===== */
 .close{background:var(--purple);color:var(--ink);padding:64px var(--pad) 72px}
@@ -178,9 +171,6 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
  .cats-h{padding-bottom:34px}
  .arrows{display:none}
  .track{grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 44px;padding-bottom:40px}
- .spons{padding:20px var(--pad) 110px}
- .logos{grid-template-columns:repeat(4,1fr);gap:22px}
- .logos.sm{grid-template-columns:repeat(6,1fr)}
  .close{padding:100px var(--pad) 100px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
  .close h2{font-size:84px}
  .yearc{margin:0 0 0 auto;max-width:none}
@@ -229,13 +219,6 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
  <div class="track" id="track" tabindex="0" aria-label="Award categories"></div>
 </section>
 
-<section class="spons" id="sponsors">
- <h5>Premier sponsors</h5>
- <div class="logos"><div class="w1">Northwind</div><div class="w2">Paperlane</div><div class="w3">Stampbook</div><div class="w4">Dispatch&amp;Co</div></div>
- <h5>Community partners</h5>
- <div class="logos sm"><div class="w5">kraft.studio</div><div class="w6">parcelly</div><div class="w2">Letterpress</div><div class="w3">Mailroom</div><div class="w1">Ink&amp;Ply</div><div class="w4">Sealed</div></div>
-</section>
-
 <section class="close" id="enter">
  <div>
   <h2 class="cond">Your mail deserves a medal.</h2>
@@ -246,7 +229,7 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
 
 <footer>
  <canvas class="logoc" id="cLogo2" role="img" aria-label="Postmark Awards 2026 logotype"></canvas>
- <nav class="lab"><a href="#about">About</a><a href="#categories">Categories</a><a href="#sponsors">Sponsors</a><a href="#enter">Enter</a></nav>
+ <nav class="lab"><a href="#about">About</a><a href="#categories">Categories</a><a href="#enter">Enter</a></nav>
 </footer>
 
 <script>
@@ -487,7 +470,7 @@ requestAnimationFrame(loop);
  /* demo: the page tours itself, hero first, then each section, then back to the top. Any wheel, touch or key press from the viewer pauses it for a few seconds. */
  (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(CLIP||reduce)return;
-  var idle=0,anim=null,ids=['about','categories','sponsors','enter'];
+  var idle=0,anim=null,ids=['about','categories','enter'];
   ['wheel','touchstart','keydown','pointerdown'].forEach(function(t){addEventListener(t,function(){idle=Date.now()+6000;if(anim){cancelAnimationFrame(anim);anim=null}},{passive:true})});
   function ease(u){return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2}
   function go(y,ms,done){var y0=scrollY,t0=performance.now();(function step(now){if(Date.now()<idle){return done(true)}var u=Math.min(1,(now-t0)/ms);scrollTo(0,y0+(y-y0)*ease(u));if(u<1)anim=requestAnimationFrame(step);else{anim=null;done()}})(t0)}

@@ -423,6 +423,23 @@ requestAnimationFrame(loop);
  /* hooks for the clip recorder */
  window.__pm={scroll:function(y,smooth){window.scrollTo({top:y,behavior:smooth===false?'auto':'smooth'})}};
 })();
+
+/* demo: the page tours itself, hero first, then each section, then back to the top. Any wheel, touch or key press pauses it for a few seconds. */
+(function(){
+ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||location.hash==='#clip')return;
+ var idle=0,anim=null,ids=['inside','winners','enter'];
+ ['wheel','touchstart','keydown','pointerdown'].forEach(function(t){addEventListener(t,function(){idle=Date.now()+6000;if(anim){cancelAnimationFrame(anim);anim=null}},{passive:true})});
+ function ease(u){return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2}
+ function go(y,ms,done){var y0=scrollY,t0=performance.now();(function step(now){if(Date.now()<idle){return done(true)}var u=Math.min(1,(now-t0)/ms);scrollTo(0,y0+(y-y0)*ease(u));if(u<1)anim=requestAnimationFrame(step);else{anim=null;done()}})(t0)}
+ function wait(ms,cb){setTimeout(function(){cb(Date.now()<idle)},ms)}
+ function tops(){var o=[0];ids.forEach(function(i){var e=document.getElementById(i);if(e)o.push(Math.round(e.getBoundingClientRect().top+scrollY))});return o}
+ function run(i){
+  if(Date.now()<idle){return setTimeout(function(){run(i)},500)}
+  var T=tops(),max=Math.max(0,document.documentElement.scrollHeight-innerHeight),y=Math.min(T[i%T.length],max);
+  go(y,i%T.length===0?1600:1400,function(p){if(p)return setTimeout(function(){run(i)},500);wait(i%T.length===0?3200:2800,function(q){if(q)return setTimeout(function(){run(i)},500);run(i+1)})});
+ }
+ setTimeout(function(){run(1)},3200);
+})();
 </script>
 <script>/* sandbox project bar: on phones its controls move to a panel under the visual */
 (function(){var nav=document.querySelector('nav.back'),c=nav&&nav.querySelector(':scope>div');if(!c)return;var mq=matchMedia('(max-width:640px)'),p=document.createElement('nav');p.className='back sb-panel';p.setAttribute('aria-label','Controls');nav.after(p);function put(){(mq.matches?p:nav).appendChild(c);p.style.display=mq.matches?'':'none'}put();mq.addEventListener('change',put)})();
