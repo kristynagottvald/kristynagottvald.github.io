@@ -2173,6 +2173,12 @@
         "hintLabel": "Demo • Template generator"
       },
       {
+        "type": "text",
+        "body": [
+          "Banner Template Studio is an AI-built banner creator that helps teams outside Brand Design produce visuals faster. Typography, grid, and layout rules stay locked into the template, so everyone moves quickly while design keeps control of quality."
+        ]
+      },
+      {
         "type": "sketch",
         "src": "nocode-hands-sketch.html",
         "title": "Dithered hands animation",
@@ -2189,6 +2195,12 @@
         "clip": true,
         "title": "Audit engine demo",
         "hintLabel": "Demo • Audit engine"
+      },
+      {
+        "type": "text",
+        "body": [
+          "Brand Audit Engine is an asset library that audits campaign creative against your brand rules. Watch each asset get scanned and flagged as approved, needs review or changes, and see the time saved per asset. Built in Claude, it helps asset production designers get edits faster and keep everything in one place instead of living in a messy Excel spreadsheet."
+        ]
       }
     ]
   }
