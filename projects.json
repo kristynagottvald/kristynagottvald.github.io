@@ -1172,135 +1172,167 @@
   {
     "caseStudyContent": [
       {
-        "alt": "Clearco",
-        "src": "clearco-cover.webp",
+        "alt": "Thread 2026 follow-up email",
+        "src": "thread-cover-email.webp",
         "type": "image"
       },
       {
+        "aspect": "16 / 9",
+        "bg": "#faf3dc",
+        "noHint": false,
+        "src": "thread-landing-sketch.html",
+        "title": "Thread 2026 conference landing page",
+        "type": "sketch",
+        "hintLabel": "Landing page",
+        "locked": true,
+        "fixedWidth": 1440
+      },
+      {
+        "type": "text",
+        "heading": "Thread SMS Conference, presented by Attentive",
         "body": [
-          "Clearco enables e-commerce founders to focus on the big picture, by aligning data with destiny, unlocking insights that make sense of the chaos, and empowering them to navigate their loftiest goals and greatest ambitions without giving up equity. We formalize founders’ dreams into reality."
-        ],
-        "heading": "Funding the next generation of entrepreneurs with a modern approach to venture capital",
-        "type": "text"
+          "Thread is the SMS marketing conference from Attentive, the text-message marketing platform: three days of talks, workshops and good company in New York, with every keynote streamed live to anyone online. It needed a landing page that could sell the program, give people online the same front-row seat, and make registering effortless.",
+          "I gave the conference an identity of its own, built on one idea, craft, in a category where everything looks the same. The page is designed to convert: a live countdown creates urgency, the dates and registration sit in one place, and four tracks (Growth, Lifecycle, Messaging and Compliance) let each audience find the talks made for them."
+        ]
       },
       {
-        "id": "1206675563",
-        "title": "No Dilution Ever",
-        "type": "vimeo"
+        "aspect": "16 / 9",
+        "bg": "#ffee6e",
+        "noHint": true,
+        "src": "thread-brand-visuals-sketch.html",
+        "title": "Thread brand visuals",
+        "type": "sketch",
+        "locked": true,
+        "fixedWidth": 1440
       },
       {
-        "alt": "Clearco",
-        "src": "clearco-02.webp",
-        "type": "image"
+        "aspect": "16 / 9",
+        "bg": "#fff383",
+        "noHint": true,
+        "src": "thread-follow-up-email-sketch.html",
+        "title": "Thread 2026 follow-up email",
+        "type": "sketch",
+        "locked": true,
+        "fixedWidth": 1440
       },
       {
-        "alt": "Clearco",
-        "src": "clearco-03.webp",
-        "type": "image"
+        "aspect": "16 / 9",
+        "bg": "#faf3dc",
+        "noHint": true,
+        "src": "thread-brand-guidelines-sketch.html",
+        "title": "Thread brand guidelines",
+        "type": "sketch",
+        "locked": true,
+        "fixedWidth": 1440
       },
       {
-        "alt": "Clearco",
-        "src": "clearco-04.webp",
-        "type": "image"
+        "type": "pair",
+        "images": [
+          {
+            "src": "thread-guidelines-logo.webp",
+            "alt": "Thread logo and clear space"
+          },
+          {
+            "src": "thread-guidelines-typography.webp",
+            "alt": "Thread typography specs"
+          }
+        ]
       },
       {
-        "alt": "Clearco",
-        "src": "clearco-05.webp",
-        "type": "image"
+        "type": "pair",
+        "images": [
+          {
+            "src": "thread-guidelines-badges.webp",
+            "alt": "Thread badges"
+          },
+          {
+            "src": "thread-guidelines-motion.webp",
+            "alt": "Thread motion"
+          }
+        ]
       },
       {
+        "aspect": "16 / 9",
+        "bg": "#faf3dc",
+        "noHint": true,
+        "src": "thread-live-session-sketch.html#demo",
+        "title": "Thread live session generator",
+        "type": "sketch",
+        "locked": true,
+        "fixedWidth": 1440
+      },
+      {
+        "type": "text",
         "body": [
-          "With the in-house creative team, I helped develop and launch the rebrand with a new visual identity: Starpower. Drawing inspiration from outliers, the elegance of data, that explosive “Eureka!” moment, the boundless power of ambition, and a nod to Michele Romanow, CEO of Clearco, for her trailblazing achievements in entrepreneurship, business, and TV, with particular distinction as an investor on CBC’s Dragons’ Den."
-        ],
-        "type": "text"
+          "Thread’s keynotes and sessions stream live on LinkedIn, so every frame on screen carries the brand. Rather than design a set of one-off screens, I built a live-session generator that runs in the browser: producers set up a session in seconds, a run-of-show mode plays the full session in order, and every screen is ready for the stream."
+        ]
       },
       {
-        "alt": "Clearco",
-        "src": "clearco-06.webp",
-        "type": "image"
+        "type": "pair",
+        "images": [
+          {
+            "src": "thread-live-intro.webp",
+            "alt": "Thread intro live screen"
+          },
+          {
+            "src": "thread-live-session.webp",
+            "alt": "Thread session title live screen"
+          }
+        ]
       },
       {
-        "alt": "Clearco",
-        "src": "clearco-07.webp",
-        "type": "image"
+        "type": "pair",
+        "images": [
+          {
+            "src": "thread-live-live.webp",
+            "alt": "Thread live screen with audience question"
+          },
+          {
+            "src": "thread-live-statement.webp",
+            "alt": "Thread statement live screen"
+          }
+        ]
       },
       {
-        "alt": "Clearco",
-        "src": "clearco-08.webp",
-        "type": "image"
+        "aspect": "16 / 9",
+        "bg": "#0e0e0e",
+        "noHint": true,
+        "src": "thread-always-on-sketch.html#ph=after&dr=after&d=2&n=Dana&y=3&tr=12&se=035&tp=9&q=3&sg=1111",
+        "title": "Thread always-on personal film",
+        "type": "sketch",
+        "locked": true,
+        "fixedWidth": 1440
       },
       {
-        "id": "1146250829",
-        "title": "Welcome to a new era",
-        "type": "vimeo"
-      },
-      {
+        "type": "text",
         "body": [
-          "Starpower radiates through every element. Dot-matrix patterns converge with edgy visuals to define our loud sub-brands: all engineered to deliver non-dilutive growth capital that empowers founders through the themes of ownership, fearlessness, and the future."
-        ],
-        "heading": "The Clearco Extended Universe",
-        "type": "text"
+          "Every attendee leaves Thread with a personalized film of their own conference: the booths they visited, the talks they heard, the people they met. Built from location and engagement data and the conference content. Branded, personal and made to be shared.",
+          "A conference is over in days, so the film is where the conversation continues. It brings experience, data, the attendee journey, creative and technology together, then re-cuts the story for every stage of the year and builds on the one before it. The conference becomes the start of a year-round loop: it builds the audience, turns that audience into customers and keeps the community growing.",
+          "The more someone engages at the event, the more personal their film becomes. Personalization depends on the booths they visited, the talks they attended, the networking sessions they joined and the after parties they went to. Delivering nearly 8,000 videos in a matter of days is unheard of in normal video production. With an AI engine built on location data and the conference content, it becomes possible: over 7,000 unique films in the 48 hours after the conference ended, and more than 80% of viewers watched to the end."
+        ]
       },
       {
-        "alt": "Clearco",
-        "src": "clearco-09.webp",
-        "type": "image"
-      },
-      {
-        "alt": "Clearco",
-        "src": "clearco-10.webp",
-        "type": "image"
-      },
-      {
-        "alt": "Clearco",
-        "src": "clearco-11.webp",
-        "type": "image"
-      },
-      {
-        "alt": "Clearco",
-        "src": "clearco-12.webp",
-        "type": "image"
-      },
-      {
-        "alt": "Clearco",
-        "src": "clearco-13.webp",
-        "type": "image"
-      },
-      {
-        "alt": "Clearco",
-        "src": "clearco-14.webp",
-        "type": "image"
-      },
-      {
-        "alt": "Clearco",
-        "src": "clearco-15.webp",
-        "type": "image"
-      },
-      {
+        "type": "text",
         "body": [
-          "Clearco stands as the forward-thinking pioneer of the capital industry, redefining the future of funding with unmatched vision and precision. Just as founders focus on the big picture and harness data to chart the course ahead, stars have guided humanity through uncharted territories, enabled precise prediction of the future, and turned bold visions into reality. Vibrant web colours and dynamic gradients ignite a sense of unstoppable energy and relentless progression. The black canvas base represents the infinite, ever-expanding frontier of the digital universe: a vast space where innovative entrepreneurs push boundaries and thrive.",
-          "Creative Direction: Eric Vienna",
-          "Also on the team: Saksham Sharma, Brendan Gore, Michael Chiu, Wai Yuan, Artem Patlazhan, Christia Fung, Dawn Buensuceso",
-          "Key results Designed the pitch deck that secured $100M from SoftBank, propelling Clearco to a $1B+ unicorn valuation. 25% organic traffic surge and millions of social impressions from viral marketing campaign.",
-          "Role: Art direction, creative concepts, brand guidelines, social creative, brand illustration "
-        ],
-        "type": "text"
+          "Role: Creative strategy, copywriting, art direction, web design, creative coding, motion design, broadcast graphics"
+        ]
       }
     ],
-    "category": "Art direction",
+    "category": "Brand identity",
     "client": "",
     "hideTitle": true,
-    "id": "805229001816850432",
-    "cardTitle": "Clearco",
-    "cardSub": "The next generation of venture capital",
+    "id": "821000000000000004",
+    "cardTitle": "Thread",
+    "cardSub": "The SMS marketing conference",
     "mediaType": "image",
     "noLine": true,
+    "pageTitle": "Thread",
     "summary": "",
-    "thumbnail": "clearco-cover.webp",
-    "title": "Clearco",
-    "year": 2021,
-    "squareThumbnail": "clearco-square.webp",
-    "clientName": "Clearco"
+    "thumbnail": "thread-cover-email.webp",
+    "title": "Thread",
+    "year": 2026,
+    "squareThumbnail": "thread-square.webp",
+    "clientName": "Attentive"
   },
   {
     "caseStudyContent": [
@@ -1937,166 +1969,134 @@
   {
     "caseStudyContent": [
       {
-        "alt": "Thread 2026 follow-up email",
-        "src": "thread-cover-email.webp",
+        "alt": "Clearco",
+        "src": "clearco-cover.webp",
         "type": "image"
       },
       {
-        "aspect": "16 / 9",
-        "bg": "#faf3dc",
-        "noHint": false,
-        "src": "thread-landing-sketch.html",
-        "title": "Thread 2026 conference landing page",
-        "type": "sketch",
-        "hintLabel": "Landing page",
-        "locked": true,
-        "fixedWidth": 1440
-      },
-      {
-        "type": "text",
-        "heading": "Thread SMS Conference, presented by Attentive",
         "body": [
-          "Thread is the SMS marketing conference from Attentive, the text-message marketing platform: three days of talks, workshops and good company in New York, with every keynote streamed live to anyone online. It needed a landing page that could sell the program, give people online the same front-row seat, and make registering effortless.",
-          "I gave the conference an identity of its own, built on one idea, craft, in a category where everything looks the same. The page is designed to convert: a live countdown creates urgency, the dates and registration sit in one place, and four tracks (Growth, Lifecycle, Messaging and Compliance) let each audience find the talks made for them."
-        ]
+          "Clearco enables e-commerce founders to focus on the big picture, by aligning data with destiny, unlocking insights that make sense of the chaos, and empowering them to navigate their loftiest goals and greatest ambitions without giving up equity. We formalize founders’ dreams into reality."
+        ],
+        "heading": "Funding the next generation of entrepreneurs with a modern approach to venture capital",
+        "type": "text"
       },
       {
-        "aspect": "16 / 9",
-        "bg": "#ffee6e",
-        "noHint": true,
-        "src": "thread-brand-visuals-sketch.html",
-        "title": "Thread brand visuals",
-        "type": "sketch",
-        "locked": true,
-        "fixedWidth": 1440
+        "id": "1206675563",
+        "title": "No Dilution Ever",
+        "type": "vimeo"
       },
       {
-        "aspect": "16 / 9",
-        "bg": "#fff383",
-        "noHint": true,
-        "src": "thread-follow-up-email-sketch.html",
-        "title": "Thread 2026 follow-up email",
-        "type": "sketch",
-        "locked": true,
-        "fixedWidth": 1440
+        "alt": "Clearco",
+        "src": "clearco-02.webp",
+        "type": "image"
       },
       {
-        "aspect": "16 / 9",
-        "bg": "#faf3dc",
-        "noHint": true,
-        "src": "thread-brand-guidelines-sketch.html",
-        "title": "Thread brand guidelines",
-        "type": "sketch",
-        "locked": true,
-        "fixedWidth": 1440
+        "alt": "Clearco",
+        "src": "clearco-03.webp",
+        "type": "image"
       },
       {
-        "type": "pair",
-        "images": [
-          {
-            "src": "thread-guidelines-logo.webp",
-            "alt": "Thread logo and clear space"
-          },
-          {
-            "src": "thread-guidelines-typography.webp",
-            "alt": "Thread typography specs"
-          }
-        ]
+        "alt": "Clearco",
+        "src": "clearco-04.webp",
+        "type": "image"
       },
       {
-        "type": "pair",
-        "images": [
-          {
-            "src": "thread-guidelines-badges.webp",
-            "alt": "Thread badges"
-          },
-          {
-            "src": "thread-guidelines-motion.webp",
-            "alt": "Thread motion"
-          }
-        ]
+        "alt": "Clearco",
+        "src": "clearco-05.webp",
+        "type": "image"
       },
       {
-        "aspect": "16 / 9",
-        "bg": "#faf3dc",
-        "noHint": true,
-        "src": "thread-live-session-sketch.html#demo",
-        "title": "Thread live session generator",
-        "type": "sketch",
-        "locked": true,
-        "fixedWidth": 1440
-      },
-      {
-        "type": "text",
         "body": [
-          "Thread’s keynotes and sessions stream live on LinkedIn, so every frame on screen carries the brand. Rather than design a set of one-off screens, I built a live-session generator that runs in the browser: producers set up a session in seconds, a run-of-show mode plays the full session in order, and every screen is ready for the stream."
-        ]
+          "With the in-house creative team, I helped develop and launch the rebrand with a new visual identity: Starpower. Drawing inspiration from outliers, the elegance of data, that explosive “Eureka!” moment, the boundless power of ambition, and a nod to Michele Romanow, CEO of Clearco, for her trailblazing achievements in entrepreneurship, business, and TV, with particular distinction as an investor on CBC’s Dragons’ Den."
+        ],
+        "type": "text"
       },
       {
-        "type": "pair",
-        "images": [
-          {
-            "src": "thread-live-intro.webp",
-            "alt": "Thread intro live screen"
-          },
-          {
-            "src": "thread-live-session.webp",
-            "alt": "Thread session title live screen"
-          }
-        ]
+        "alt": "Clearco",
+        "src": "clearco-06.webp",
+        "type": "image"
       },
       {
-        "type": "pair",
-        "images": [
-          {
-            "src": "thread-live-live.webp",
-            "alt": "Thread live screen with audience question"
-          },
-          {
-            "src": "thread-live-statement.webp",
-            "alt": "Thread statement live screen"
-          }
-        ]
+        "alt": "Clearco",
+        "src": "clearco-07.webp",
+        "type": "image"
       },
       {
-        "aspect": "16 / 9",
-        "bg": "#0e0e0e",
-        "noHint": true,
-        "src": "thread-always-on-sketch.html#ph=after&dr=after&d=2&n=Dana&y=3&tr=12&se=035&tp=9&q=3&sg=1111",
-        "title": "Thread always-on personal film",
-        "type": "sketch",
-        "locked": true,
-        "fixedWidth": 1440
+        "alt": "Clearco",
+        "src": "clearco-08.webp",
+        "type": "image"
       },
       {
-        "type": "text",
+        "id": "1146250829",
+        "title": "Welcome to a new era",
+        "type": "vimeo"
+      },
+      {
         "body": [
-          "Every attendee leaves Thread with a personalized film of their own conference: the booths they visited, the talks they heard, the people they met. Built from location and engagement data and the conference content. Branded, personal and made to be shared.",
-          "A conference is over in days, so the film is where the conversation continues. It brings experience, data, the attendee journey, creative and technology together, then re-cuts the story for every stage of the year and builds on the one before it. The conference becomes the start of a year-round loop: it builds the audience, turns that audience into customers and keeps the community growing.",
-          "The more someone engages at the event, the more personal their film becomes. Personalization depends on the booths they visited, the talks they attended, the networking sessions they joined and the after parties they went to. Delivering nearly 8,000 videos in a matter of days is unheard of in normal video production. With an AI engine built on location data and the conference content, it becomes possible: over 7,000 unique films in the 48 hours after the conference ended, and more than 80% of viewers watched to the end."
-        ]
+          "Starpower radiates through every element. Dot-matrix patterns converge with edgy visuals to define our loud sub-brands: all engineered to deliver non-dilutive growth capital that empowers founders through the themes of ownership, fearlessness, and the future."
+        ],
+        "heading": "The Clearco Extended Universe",
+        "type": "text"
       },
       {
-        "type": "text",
+        "alt": "Clearco",
+        "src": "clearco-09.webp",
+        "type": "image"
+      },
+      {
+        "alt": "Clearco",
+        "src": "clearco-10.webp",
+        "type": "image"
+      },
+      {
+        "alt": "Clearco",
+        "src": "clearco-11.webp",
+        "type": "image"
+      },
+      {
+        "alt": "Clearco",
+        "src": "clearco-12.webp",
+        "type": "image"
+      },
+      {
+        "alt": "Clearco",
+        "src": "clearco-13.webp",
+        "type": "image"
+      },
+      {
+        "alt": "Clearco",
+        "src": "clearco-14.webp",
+        "type": "image"
+      },
+      {
+        "alt": "Clearco",
+        "src": "clearco-15.webp",
+        "type": "image"
+      },
+      {
         "body": [
-          "Role: Creative strategy, copywriting, art direction, web design, creative coding, motion design, broadcast graphics"
-        ]
+          "Clearco stands as the forward-thinking pioneer of the capital industry, redefining the future of funding with unmatched vision and precision. Just as founders focus on the big picture and harness data to chart the course ahead, stars have guided humanity through uncharted territories, enabled precise prediction of the future, and turned bold visions into reality. Vibrant web colours and dynamic gradients ignite a sense of unstoppable energy and relentless progression. The black canvas base represents the infinite, ever-expanding frontier of the digital universe: a vast space where innovative entrepreneurs push boundaries and thrive.",
+          "Creative Direction: Eric Vienna",
+          "Also on the team: Saksham Sharma, Brendan Gore, Michael Chiu, Wai Yuan, Artem Patlazhan, Christia Fung, Dawn Buensuceso",
+          "Key results Designed the pitch deck that secured $100M from SoftBank, propelling Clearco to a $1B+ unicorn valuation. 25% organic traffic surge and millions of social impressions from viral marketing campaign.",
+          "Role: Art direction, creative concepts, brand guidelines, social creative, brand illustration "
+        ],
+        "type": "text"
       }
     ],
-    "category": "Brand identity",
+    "category": "Art direction",
     "client": "",
     "hideTitle": true,
-    "id": "821000000000000004",
-    "cardTitle": "Thread",
-    "cardSub": "The SMS marketing conference",
+    "id": "805229001816850432",
+    "cardTitle": "Clearco",
+    "cardSub": "The next generation of venture capital",
     "mediaType": "image",
     "noLine": true,
-    "pageTitle": "Thread",
     "summary": "",
-    "thumbnail": "thread-cover-email.webp",
-    "title": "Thread",
-    "year": 2026,
-    "squareThumbnail": "thread-square.webp",
-    "clientName": "Attentive"
+    "thumbnail": "clearco-cover.webp",
+    "title": "Clearco",
+    "year": 2021,
+    "squareThumbnail": "clearco-square.webp",
+    "clientName": "Clearco"
   }
 ]
