@@ -2016,8 +2016,13 @@
         "title": "Thread always-on personal film",
         "type": "sketch",
         "locked": true,
-        "fixedWidth": 1440,
-        "caption": "One film per attendee, built from what they did at the conference and re-cut for every stage of the year. Change the person or the phase and the reel is re-assembled."
+        "fixedWidth": 1440
+      },
+      {
+        "type": "text",
+        "body": [
+          "One film per attendee, built from what they did at the conference and re-cut for every stage of the year. Change the person or the phase and the reel is re-assembled."
+        ]
       },
       {
         "type": "text",
