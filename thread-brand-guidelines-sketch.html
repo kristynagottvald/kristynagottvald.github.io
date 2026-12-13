@@ -1,0 +1,1519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thread Brand Guidelines</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%23fff07a%22/%3E%3Crect x=%228%22 y=%228%22 width=%2224%22 height=%2224%22 fill=%22%23111111%22/%3E%3Crect x=%2232%22 y=%2232%22 width=%2224%22 height=%2224%22 fill=%22%23111111%22/%3E%3Crect x=%2232%22 y=%228%22 width=%2224%22 height=%2224%22 fill=%22%23ffffff%22/%3E%3Crect x=%228%22 y=%2232%22 width=%2224%22 height=%2224%22 fill=%22%23ffffff%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Pinyon+Script&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#fff383; --ink:#141414; --cream:#faf4de; --paper:#ffffff;
+  --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --script:"Pinyon Script","Instrument Serif",serif;
+  --rail:clamp(18px,6.55vw,131px);
+  --ease:cubic-bezier(.45,0,.55,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--cream);color:var(--ink);font:500 16px/1.4 var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden;display:flex;flex-direction:column;height:100vh;height:100dvh}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* ---------- Back nav (shared across all sandbox projects) ---------- */
+nav.back{box-sizing:border-box;flex:none;display:flex;align-items:center;gap:8px;height:49px;padding:0 20px;background:#000;border-bottom:1px solid #1c1c1c;font:400 13px/1.35 "Inter","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;color:#fff}
+nav.back a{color:#8d8d8d;text-decoration:none}
+nav.back a:hover,nav.back a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:3px}
+nav.back span{color:#6e6e6e}
+nav.back b{font-weight:500;color:#fff;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){nav.back{padding:0 16px}}
+
+/* ---------- Section themes: the three Thread colourways ---------- */
+.t-yellow{--bg:var(--yellow);--fg:var(--ink)}
+.t-ink{--bg:var(--ink);--fg:var(--yellow)}
+.t-cream{--bg:var(--cream);--fg:var(--ink)}
+.t-paper{--bg:var(--paper);--fg:var(--ink)}
+
+/* ---------- Site header ---------- */
+.site{position:relative;flex:none;z-index:50;display:flex;align-items:center;gap:20px;height:64px;padding:0 clamp(14px,2.4vw,32px);background:var(--cream);color:var(--ink);border-bottom:1.5px solid var(--ink)}
+.site .logo{display:flex;align-items:center;text-decoration:none;flex:none}
+.site .logo svg{height:40px;width:auto;display:block}
+.site .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.site .links::-webkit-scrollbar{display:none}
+.site .links a{flex:none;text-decoration:none;font:700 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:9px 11px;border:1.5px solid transparent;white-space:nowrap}
+.site .links a:hover{border-color:var(--ink)}
+.site .links a.on{background:var(--ink);color:var(--yellow);border-color:var(--ink)}
+.site .prog{position:absolute;left:0;bottom:-1.5px;height:3px;background:var(--ink);width:100%;transform-origin:0 0;transform:scaleX(0)}
+@media (max-width:760px){.site .logo svg{height:30px}}
+
+/* ---------- Common section scaffolding ---------- */
+.sec{position:relative;background:var(--bg);color:var(--fg);padding:clamp(84px,10vw,150px) 0 clamp(84px,10vw,140px);overflow:hidden;scroll-margin-top:56px}
+.sec>.wrap{position:relative;padding:0 clamp(18px,5vw,72px) 0 calc(var(--rail) + clamp(18px,3.2vw,46px))}
+.wrap>.in{max-width:1280px}
+.hl{position:absolute;background:var(--fg);pointer-events:none;transition:transform 1.7s var(--ease);z-index:1}
+.hl.v{top:0;bottom:0;left:var(--rail);width:1.5px;transform:scaleY(0);transform-origin:0 0}
+.hl.v2{top:0;bottom:0;right:var(--rail);width:1.5px;transform:scaleY(0);transform-origin:0 100%;transition-delay:.25s}
+.hl.h{left:0;right:0;height:1.5px;transform:scaleX(0);transform-origin:0 0}
+.hl.top{top:clamp(20px,2.25vw,45px);transition-delay:.15s}
+.hl.bot{bottom:clamp(20px,2.35vw,47px);transform-origin:100% 0;transition-delay:.35s}
+.sec.in .hl.v,.sec.in .hl.v2{transform:scaleY(1)}
+.sec.in .hl.h{transform:scaleX(1)}
+.tag{display:inline-block;border:1.5px solid currentColor;padding:9px 14px;font:700 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.display{font:400 clamp(54px,10.4vw,172px)/.88 var(--serif);letter-spacing:-.0174em}
+.slide{display:block;width:calc(100% / 1.16);transform:scaleX(1.16);transform-origin:0 0}
+.sec h2.display{margin:22px 0 clamp(22px,3vw,40px);font-size:clamp(48px,8.4vw,136px)}
+.lede{font:500 clamp(17px,1.55vw,24px)/1.38 var(--sans);max-width:36em}
+.lede+.lede{margin-top:14px}
+.sub{font:700 11px/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.muted{opacity:.7}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:clamp(22px,3vw,44px);align-items:start;margin-top:clamp(38px,5vw,64px)}
+.stage{position:relative;border:1.5px solid var(--fg);background:var(--bg)}
+.stage canvas{display:block;width:100%;height:auto}
+.ctl{display:flex;flex-direction:column;gap:22px;min-width:0}
+.ctl h4{font:700 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid currentColor;background:transparent;color:inherit;padding:9px 13px;font:700 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;border-radius:0}
+.chip:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
+.chip.on,.chip[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.chip small{font:inherit;opacity:.6;letter-spacing:.1em;margin-left:6px}
+.rng{display:grid;grid-template-columns:96px 1fr 58px;gap:10px;align-items:center;font:700 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.rng input{width:100%;accent-color:var(--fg)}
+.rng output{text-align:right;font-variant-numeric:tabular-nums}
+.field{width:100%;background:transparent;border:1.5px solid currentColor;padding:11px 12px;font:500 15px/1.2 var(--sans);border-radius:0}
+.field:focus{outline:2px solid currentColor;outline-offset:2px}
+.note{font:500 13px/1.45 var(--sans);opacity:.8}
+.rules{list-style:none;padding:0;margin-top:clamp(40px,5vw,70px);display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;border-top:1.5px solid var(--fg)}
+.rules li{padding:20px 22px 24px 0;border-bottom:1.5px solid var(--fg)}
+.rules b{display:block;font:400 clamp(34px,4vw,56px)/1 var(--serif);letter-spacing:-.0174em;margin-bottom:8px}
+.rules span{font:500 14px/1.4 var(--sans);opacity:.85;display:block}
+@media (max-width:980px){.demo{grid-template-columns:1fr}}
+
+/* ---------- Intro grid ---------- */
+.intro .gi{position:relative;display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(60px,9.4vw,140px);border-top:1.5px solid var(--fg);border-left:1.5px solid var(--fg);margin-top:clamp(30px,4vw,50px)}
+.gi>i{border-right:1.5px solid var(--fg);border-bottom:1.5px solid var(--fg);transition:background 1.4s var(--ease)}
+.gi>i:hover{background:#fff;transition-duration:0s}  /* white box under the pointer, fading out behind it as a trail */
+.gi .bgbox{grid-column:6;grid-row:1;z-index:2;display:grid;place-items:center;text-align:center;padding:0 10px;background:var(--bg);border-right:1.5px solid var(--fg);border-bottom:1.5px solid var(--fg);margin:-1.5px 0 0 -1.5px;font:700 clamp(9px,.9vw,12px)/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;pointer-events:none}
+.gi .big{grid-column:1/6;grid-row:1/4;z-index:2;background:var(--bg);padding:clamp(14px,2.2vw,30px) clamp(14px,2.4vw,34px) 0 0;pointer-events:none;border-right:1.5px solid var(--fg);border-bottom:1.5px solid var(--fg);margin:-1.5px 0 0 -1.5px}
+.gi .big .slide{font:400 clamp(30px,5.4vw,92px)/.94 var(--serif);letter-spacing:-.0174em;color:var(--fg)}
+.gi .big .slide em{font-style:italic}
+.gi .card{grid-column:3/6;grid-row:4/7;z-index:2;background:var(--yellow);color:var(--ink);border:1.5px solid var(--ink);padding:clamp(14px,2.2vw,30px);display:flex;flex-direction:column;justify-content:space-between;margin:-1.5px 0 0 -1.5px;box-shadow:10px 10px 0 var(--ink)}
+.gi .card p{font:400 clamp(18px,2.5vw,38px)/1.02 var(--serif);letter-spacing:-.0174em}
+.gi .card svg{width:clamp(50px,6vw,92px);height:auto;color:var(--ink);cursor:pointer;pointer-events:auto;transform-origin:30% 60%;animation:tpop 1.8s var(--ease) infinite;will-change:transform}
+@keyframes tpop{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+@media (prefers-reduced-motion:reduce){.gi .card svg{animation:none}}
+.gi .pt{grid-column:1/3;grid-row:5/7;z-index:2;pointer-events:none;display:flex;align-items:flex-end;padding:0 18px 18px 0}
+@media (max-width:760px){.gi .card{grid-column:2/7;grid-row:4/8;box-shadow:6px 6px 0 var(--ink)}.gi .big{grid-column:1/7}.gi .pt{display:none}}
+
+/* ---------- Mosaic ---------- */
+.home{position:absolute;inset:0;background:var(--paper);padding:clamp(6px,.8vw,12px);overflow-y:auto;overflow-x:hidden}
+.home .mg{display:grid;gap:clamp(5px,.55vw,9px);grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(9,minmax(0,1fr));height:100%;min-height:440px}
+#app{position:relative;flex:1;min-height:0;overflow:hidden}
+.panel{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;display:none;background:var(--bg);color:var(--fg)}
+.panel.open{display:block}
+.panel>.sec{min-height:100%}
+.ghost{position:absolute;inset:0;z-index:40;pointer-events:none;will-change:clip-path;transition:clip-path .85s var(--ease),opacity .3s}
+.sec .wrap .in>*{opacity:0;transform:translateY(18px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.sec.in .wrap .in>*{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.sec.in .wrap .in>*:nth-child(2){transition-delay:.08s}.sec.in .wrap .in>*:nth-child(3){transition-delay:.16s}.sec.in .wrap .in>*:nth-child(4){transition-delay:.24s}.sec.in .wrap .in>*:nth-child(5){transition-delay:.32s}.sec.in .wrap .in>*:nth-child(n+6){transition-delay:.4s}
+.intro{padding:clamp(26px,3.2vw,48px) 0 clamp(40px,5vw,72px);display:flex;flex-direction:column}
+.intro>.wrap{flex:1;display:flex;flex-direction:column;width:100%}
+.intro .in{flex:1;display:flex;flex-direction:column;max-width:none}
+.intro .tag{align-self:flex-start}
+.intro .gi{margin-top:clamp(14px,1.6vw,24px)}
+.gi .big{padding-top:0!important}
+.intro .gi{flex:1;grid-template-rows:repeat(7,minmax(0,1fr));grid-auto-rows:auto;min-height:440px}
+.gi .big .slide{font-size:clamp(26px,min(5.4vw,8.4vh),92px)}
+.gi .card{background:var(--cream)}
+.gi .card p{font-size:clamp(17px,min(2.5vw,4.2vh),38px)}
+.tile{position:relative;overflow:hidden;display:block;text-decoration:none;padding:clamp(10px,1.6vw,26px);background:var(--bg);color:var(--fg);isolation:isolate;transition:transform .5s var(--ease)}
+.tile:hover,.tile:focus-visible{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.tile h3{font:400 clamp(20px,3.5vw,56px)/.94 var(--serif);letter-spacing:-.0174em;width:calc(100%/1.16);transform:scaleX(1.16);transform-origin:0 0}
+.tile .art{position:absolute;pointer-events:none}
+.tile.t-cream{outline:1.5px solid var(--ink);outline-offset:-1.5px}
+.tile.small{display:grid;place-items:center;padding:0}
+.tile.small svg{width:54%;height:auto}
+.tile svg.sw{overflow:visible}
+.fr{grid-area:1/1/6/4}.vo{grid-area:1/4/5/9}.lg{grid-area:1/9/6/13}.ty{grid-area:1/13/5/16}
+.bd{grid-area:6/1/10/4}.co{grid-area:5/4/10/8}.sm{grid-area:5/8/6/9}.im{grid-area:6/8/10/13}.mo{grid-area:5/13/8/16}.us{grid-area:8/13/10/16}
+.tile .dr{stroke-dasharray:1;stroke-dashoffset:0}
+.tile:hover .dr,.tile:focus-visible .dr{animation:dr 1.1s var(--ease) both}
+@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.fr .art{left:8%;right:8%;bottom:8%;top:30%}
+.fr svg{width:100%;height:100%;display:block}
+.vo .q1,.vo .q2{position:absolute;font:italic 400 clamp(60px,13vw,220px)/.7 var(--serif);transition:transform .7s var(--ease)}
+.vo .q1{left:5%;top:30%}.vo .q2{right:5%;bottom:3%}
+.vo:hover .q1{transform:translate(8px,-6px)}.vo:hover .q2{transform:translate(-8px,6px)}
+.lg .art{right:9%;bottom:10%;width:62%}
+.lg svg{display:block;width:100%;height:auto;color:var(--ink)}
+.ty .aa{position:absolute;right:6%;bottom:-4%;font:400 clamp(70px,13vw,210px)/1 var(--serif);letter-spacing:-.0174em;transform:scaleX(1.16);transform-origin:100% 100%;transition:transform .6s var(--ease)}
+.ty:hover .aa{transform:scaleX(1.3)}
+.co .sqs{position:absolute;right:6%;bottom:7%;width:44%;aspect-ratio:1;}
+.co .sqs i{position:absolute;width:56%;aspect-ratio:1;border:1.5px solid var(--yellow);transition:transform .6s var(--ease)}
+.co .sqs i:nth-child(1){left:0;top:0;background:var(--yellow)}
+.co .sqs i:nth-child(2){left:44%;top:44%;background:var(--cream);border-color:var(--cream)}
+.co .sqs i:nth-child(3){left:44%;top:0;background:var(--ink)}
+.co:hover .sqs i:nth-child(1){transform:translate(-8px,-8px)}.co:hover .sqs i:nth-child(2){transform:translate(8px,8px)}.co:hover .sqs i:nth-child(3){transform:translate(8px,-8px)}
+.im .mini{position:absolute;right:7%;bottom:9%;width:34%;background:var(--cream);padding:4%;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transform:rotate(5deg);transition:transform .6s var(--ease)}
+.im:hover .mini{transform:rotate(-2deg) scale(1.04)}
+.im .mini img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.4)}
+.im .mini2{right:36%;bottom:22%;width:26%;transform:rotate(-7deg)}
+.us .rg{position:absolute;right:6%;bottom:14%;display:flex;align-items:center;gap:6%;padding:5%;background:var(--cream);width:50%;transition:transform .6s var(--ease)}
+.us .rg i{flex:1;aspect-ratio:1;border:2px solid var(--ink)}
+.us .rg i:nth-child(1){background:var(--yellow)}.us .rg i:nth-child(2){background:var(--ink)}.us .rg i:nth-child(3){background:var(--cream)}
+.us:hover .rg{transform:translateY(-4px)}
+.bd canvas,.mo canvas{position:absolute;display:block}
+.bd canvas{right:-4%;bottom:-6%;width:84%}
+.mo canvas{left:0;right:0;bottom:-30%;width:100%}   /* sits low, so the strokes start below the tile's edge */
+@media (max-width:760px){
+  .home .mg{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:190px}
+  .tile h3{font-size:30px}
+  .fr,.vo,.lg,.ty,.bd,.co,.sm,.im,.mo,.us{grid-area:auto}
+  .fr,.vo,.im,.mo,.sm{grid-column:1/3}
+  .vo .q1,.vo .q2{font-size:110px}.ty .aa{font-size:110px}
+}
+
+/* ---------- Voice ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:clamp(36px,5vw,60px)}
+.card{border:1.5px solid var(--fg);padding:22px 22px 26px;background:var(--bg);box-shadow:8px 8px 0 var(--fg)}
+.card b{display:block;font:400 clamp(30px,3.4vw,48px)/1 var(--serif);letter-spacing:-.0174em;margin-bottom:10px}
+.card span{font:500 14.5px/1.42 var(--sans);display:block}
+.dial{margin-top:clamp(38px,5vw,64px);border:1.5px solid var(--fg);padding:clamp(18px,3vw,36px);background:var(--bg);box-shadow:10px 10px 0 var(--fg)}
+.dial .ends{display:flex;justify-content:space-between;font:700 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;margin:16px 0 0}
+.dial input[type=range]{width:100%;accent-color:var(--fg);margin-top:18px}
+.say{min-height:clamp(170px,22vw,300px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.say .before{font:500 clamp(15px,1.6vw,22px)/1.35 var(--sans);max-width:32em;transition:opacity .15s}
+.say .after{font:400 clamp(40px,7vw,116px)/.92 var(--serif);letter-spacing:-.0174em;width:calc(100%/1.16);transform:scaleX(1.16);transform-origin:0 0;clip-path:inset(0 100% 0 0)}
+.say .after.i{font-style:italic}
+
+/* ---------- Logo ---------- */
+.dont{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;margin-top:clamp(36px,5vw,60px)}
+.dont figure{position:relative;border:1.5px solid var(--fg)}
+.dont canvas{display:block;width:100%;height:auto}
+.dont figcaption{padding:10px 12px;border-top:1.5px solid var(--fg);font:700 10.5px/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.dont .x{position:absolute;right:10px;top:10px;width:26px;height:26px;background:var(--ink);color:var(--yellow);display:grid;place-items:center;font:700 14px/1 var(--sans)}
+.warn{font:700 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;min-height:1.3em}
+
+/* ---------- Typography ---------- */
+.tools{display:inline-flex;gap:6px;flex-wrap:wrap;background:var(--bg);padding:6px;border:1.5px solid var(--fg)}
+.spec{margin:clamp(22px,3vw,36px) 0 0;outline:none;color:var(--fg);caret-color:var(--fg);word-break:break-word}
+.spec.f-serif{font:400 clamp(52px,9vw,150px)/.9 var(--serif)}
+.spec.f-sans{font:500 clamp(34px,5.4vw,84px)/1.05 var(--sans)}
+.spec.f-script{font:400 clamp(60px,10vw,170px)/1.05 var(--script)}
+.spec.wide{width:calc(100%/1.16);transform:scaleX(1.16);transform-origin:0 0;letter-spacing:-.0174em}
+.spec.it{font-style:italic}
+.spec.caps{text-transform:uppercase;letter-spacing:.18em}
+.spec.f-sans.caps{font-weight:700;font-size:clamp(24px,3.6vw,56px)}
+.toolrow{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.cur{display:inline-flex;align-items:center;gap:8px;color:var(--fg);padding:0;font:700 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.cur svg{width:14px;height:14px}
+.tscale{margin-top:clamp(44px,6vw,80px);border-top:1.5px solid var(--fg)}
+.tscale .r{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:baseline;padding:16px 0 14px;border-bottom:1.5px solid var(--fg)}
+.tscale .r>div:first-child{font:700 10.5px/1.5 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.tscale .r>div:first-child small{display:block;font:500 12px/1.4 var(--sans);letter-spacing:0;text-transform:none;opacity:.75}
+.tscale .samp{white-space:normal;overflow:visible;padding:.12em 0 .2em;--b:clamp(52px,8vw,124px)}
+.glyphs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,3vw,44px);margin-top:clamp(44px,6vw,80px)}
+.gtile{background:var(--yellow);color:var(--ink);border:1.5px solid var(--yellow);padding:clamp(14px,2vw,28px);display:flex;flex-wrap:wrap;gap:2px 4px;align-content:flex-start}
+.gtile span{font:400 clamp(38px,5vw,76px)/1.04 var(--serif);cursor:default;padding:0 2px;transition:background .6s var(--ease),color .6s var(--ease)}
+.gtile span:hover{background:var(--ink);color:var(--yellow);transition-duration:0s}
+.letter{border:1.5px solid var(--fg);background:var(--yellow);color:var(--ink);position:relative}
+.letter canvas{display:block;width:100%;height:auto}
+.letter label{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:8px;font:700 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.letter input{width:3.2em;text-align:center;background:var(--yellow);border:1.5px solid var(--ink);padding:7px;font:700 14px/1 var(--sans);border-radius:0;text-transform:none}
+@media (max-width:760px){.glyphs{grid-template-columns:1fr}.tscale .r{grid-template-columns:1fr;gap:6px}}
+
+/* ---------- Colour ---------- */
+.group{margin-top:clamp(34px,4vw,54px)}
+.group>.sub{margin-bottom:12px;display:block}
+.swr{display:flex;height:clamp(130px,17vw,240px);border:1.5px solid var(--fg)}
+.swr.sm{height:clamp(100px,12vw,160px)}
+.swr button{flex:1;min-width:0;border:0;border-right:1.5px solid var(--fg);cursor:pointer;text-align:left;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;transition:flex .6s var(--ease);position:relative;border-radius:0}
+.swr button:last-child{border-right:0}
+.swr button:hover,.swr button:focus-visible{flex:2.2}
+.swr button b{font:400 clamp(24px,3vw,44px)/1 var(--serif);letter-spacing:-.0174em}
+.swr button span{font:700 10.5px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.swr button small{font:500 12.5px/1.35 var(--sans);letter-spacing:0;text-transform:none;display:block;opacity:.85;max-width:20em}
+.ramp{height:clamp(64px,8vw,110px);border:1.5px solid var(--fg);background:linear-gradient(90deg,#141414,#fff383);position:relative}
+.ramp i{position:absolute;bottom:8px;font:700 10.5px/1 var(--sans);letter-spacing:.14em}
+.duo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.duo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:1.5px solid var(--fg)}
+.pair{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start;margin-top:clamp(40px,5vw,64px)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));border-top:1.5px solid var(--fg);border-left:1.5px solid var(--fg)}
+.pgrid button{border-radius:0;border:0;border-right:1.5px solid var(--fg);border-bottom:1.5px solid var(--fg);font:400 40px/1 var(--serif);cursor:pointer;position:relative;min-height:92px;padding:14px 10px 10px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}
+.pgrid button small{font:700 9.5px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.pgrid button.sel{outline:3px solid var(--fg);outline-offset:-6px}
+.pgrid button.ok::after{content:"";position:absolute;right:6px;top:6px;width:8px;height:8px;background:currentColor}
+.pview{border:1.5px solid var(--fg);padding:clamp(16px,2.4vw,30px);display:flex;flex-direction:column;gap:12px;min-height:280px;transition:background .5s var(--ease),color .5s var(--ease)}
+.pview .aa{font:400 clamp(70px,9vw,130px)/.95 var(--serif);letter-spacing:-.0174em;transform:scaleX(1.16);transform-origin:0 0;width:calc(100%/1.16)}
+.pview .meta{font:700 11px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-top:auto}
+.pview .verdict{display:inline-block;align-self:flex-start;padding:7px 10px;border:1.5px solid currentColor;font:700 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+@media (max-width:900px){.pair{grid-template-columns:1fr}.duo{grid-template-columns:1fr 1fr 1fr}}
+
+/* ---------- Imagery ---------- */
+.board{position:relative;container-type:inline-size;aspect-ratio:16/10;background:var(--cream);border:1.5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);overflow:hidden}
+.board::before{content:"";position:absolute;top:0;bottom:0;right:0;width:42%;background:var(--yellow);border-left:1.5px solid var(--ink);transition:opacity .4s}
+.board.nobar::before{opacity:0}
+.board .rail{position:absolute;top:0;bottom:0;left:6.55%;width:1.5px;background:var(--ink)}
+.board .hz{position:absolute;left:0;right:0;height:1.5px;background:var(--ink)}
+.board .cap{position:absolute;left:8%;bottom:7%;font:400 6.4cqw/.88 var(--serif);letter-spacing:-.0174em;width:calc(48%/1.16);transform:scaleX(1.16);transform-origin:0 100%;pointer-events:none}
+.print{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1cqw);padding:calc(var(--w)*.04cqw);background:var(--cream);border:max(2px,calc(var(--w)*.014cqw)) solid var(--ink);box-shadow:calc(var(--sh)*1cqw) calc(var(--sh)*1cqw) 0 var(--ink);transform:translate(-50%,-50%) rotate(calc(var(--r)*1deg));cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+.print.drag{cursor:grabbing;z-index:9}
+.print.over{outline:3px dashed var(--ink);outline-offset:6px}
+.print img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;outline:max(1px,calc(var(--w)*.008cqw)) solid var(--ink);pointer-events:none}
+.print img.f-hc{filter:grayscale(1) contrast(1.6)}
+.print img.f-duo{filter:url(#duo)}
+.ctl .btn{border:1.5px solid currentColor;background:transparent;padding:11px 14px;font:700 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;border-radius:0;text-align:left}
+.ctl .btn:hover{background:var(--fg);color:var(--bg)}
+.dd{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;margin-top:clamp(36px,5vw,60px)}
+.dd figure{border:1.5px solid var(--fg);padding:14px;background:var(--bg)}
+.dd .pic{aspect-ratio:5/3;display:grid;place-items:center;overflow:hidden;position:relative;margin-bottom:12px}
+.dd figcaption{font:700 10.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.dd figcaption small{display:block;font:500 13px/1.4 var(--sans);text-transform:none;letter-spacing:0;margin-top:4px;opacity:.85}
+.dd .mk{position:absolute;left:8px;top:8px;width:22px;height:22px;display:grid;place-items:center;font:700 12px/1 var(--sans);background:var(--ink);color:var(--yellow);z-index:3}
+.dd .pic .pp{width:34%;background:var(--cream);padding:2.4%;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transform:rotate(-4deg)}
+.dd .pic .pp img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.5)}
+.dd .pic.bad1 img{width:34%;aspect-ratio:4/5;object-fit:cover;border-radius:50%;filter:none}
+.dd .pic.bad2 img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.4)}
+
+/* ---------- Badges ---------- */
+.bshapes canvas{cursor:pointer}
+
+/* ---------- Motion ---------- */
+.tl{margin-top:clamp(30px,4vw,56px);border:1.5px solid var(--fg)}
+.tl canvas{display:block;width:100%;height:auto}
+.vis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:clamp(30px,4vw,56px)}
+.vis figure{display:block}
+.vis canvas,.vis .gx{display:block;width:100%;aspect-ratio:1;background:var(--mb,var(--ink));border:1.5px solid var(--fg)}
+.vis figcaption{margin-top:12px;font:700 11px/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.vis .gx{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(6,1fr)}
+.gx i{border-right:1.5px solid var(--mf,var(--yellow));border-bottom:1.5px solid var(--mf,var(--yellow));transition:background 1.4s var(--ease)}
+.gx i:nth-child(6n){border-right:0}.gx i:nth-last-child(-n+6){border-bottom:0}
+.gx i.lit,.gx i:hover{background:#fff;transition-duration:0s}
+@media (max-width:640px){.vis{grid-template-columns:1fr}}
+.mbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.mbar input[type=range]{flex:1;min-width:140px;accent-color:var(--fg)}
+.mbar output{font:700 11px/1 var(--sans);letter-spacing:.16em;min-width:5.5em;text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- In use ---------- */
+.ringwrap{display:flex;align-items:center;gap:clamp(18px,3vw,40px);flex-wrap:wrap;margin-bottom:clamp(30px,4vw,56px);justify-content:space-between}
+.ring{display:flex;align-items:center;gap:clamp(8px,1vw,14px);padding:clamp(12px,1.4vw,20px);background:var(--cream);flex:none}
+.ring button{width:clamp(44px,4.6vw,66px);aspect-ratio:1;border-radius:0;border:2px solid var(--ink);cursor:pointer;padding:0;transition:transform .5s var(--ease)}
+.ring button:hover{transform:translateY(-4px)}
+.ring button.on{box-shadow:0 0 0 3px var(--cream),0 0 0 5px var(--ink)}
+.surf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.8vw,26px)}
+.surf>div{background:#222;padding:clamp(10px,1.4vw,18px);display:flex;flex-direction:column;gap:14px;border:1.5px solid var(--yellow)}
+.surf .lab{font:700 11px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-align:center;padding-top:4px}
+.surf .cell{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.surf canvas{display:block;width:100%;height:auto;border:1.5px solid var(--ink)}
+.surf{--sbg:#fff383;--sfg:#141414}
+.mock{width:100%;container-type:inline-size;background:var(--cream);color:var(--ink);border:1.5px solid var(--ink);overflow:hidden;position:relative}
+.mock .bar{display:flex;gap:1.6cqw;padding:2cqw 2.6cqw;border-bottom:1.5px solid var(--ink)}
+.mock .bar i{width:2.6cqw;height:2.6cqw;border:1.5px solid var(--ink);display:block}
+.mock .nv{display:flex;justify-content:space-between;align-items:center;padding:3cqw 5cqw 0;font:700 2.5cqw/1 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.mock .nv svg{height:4.2cqw;width:auto}
+.mock .hd{padding:5cqw 5cqw 4cqw}
+.mock .hd .slide{font:400 9.5cqw/.9 var(--serif);letter-spacing:-.0174em}
+.mock .hd p{font:500 3.1cqw/1.3 var(--sans);margin:3cqw 0 4cqw}
+.mock .tb{display:inline-block;border:1.5px solid var(--ink);padding:2.2cqw 3.4cqw;font:700 2.4cqw/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;background:var(--sbg);color:var(--sfg);transition:background .6s var(--ease),color .6s var(--ease)}
+.mock .band{background:var(--sbg);color:var(--sfg);border-top:1.5px solid var(--ink);padding:5cqw;display:grid;gap:3cqw;transition:background .6s var(--ease),color .6s var(--ease)}
+.mock .band div{border:1.5px solid var(--sfg);padding:3cqw;display:flex;justify-content:space-between;align-items:baseline;font:500 2.8cqw/1.1 var(--sans);transition:border-color .6s var(--ease)}
+.mock .band div b{font:400 5cqw/1 var(--serif);letter-spacing:-.0174em}
+.mock .pin{padding:5cqw 5cqw 6cqw;display:flex;flex-direction:column;gap:4cqw}
+.mock .av{display:flex;align-items:center}
+.mock .av i{width:8cqw;height:8cqw;border:1.5px solid var(--ink);margin-left:-1.5cqw;display:grid;place-items:center;font:700 2.4cqw/1 var(--sans);background:var(--paper);font-style:normal}
+.mock .av i:first-child{margin-left:0;background:var(--sbg);color:var(--sfg);transition:background .6s var(--ease),color .6s var(--ease)}
+.mock .pc{position:relative;border:1.5px solid var(--ink);background:var(--paper);padding:5cqw 5cqw 8cqw}
+.mock .pc .ph{background:var(--cream);padding:2.4%;border:2px solid var(--ink);box-shadow:1.6cqw 1.6cqw 0 var(--ink);width:62%;transform:rotate(-3deg)}
+.mock .pc .ph img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.5)}
+.mock .cu{position:absolute;left:5cqw;bottom:2.4cqw;display:inline-flex;align-items:center;gap:1.4cqw;background:var(--sbg);color:var(--sfg);border:1.5px solid var(--ink);padding:1.8cqw 2.6cqw;font:700 2.3cqw/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;transition:background .6s var(--ease),color .6s var(--ease)}
+.mock .cu svg{width:2.6cqw;height:2.6cqw}
+.mock .pc canvas{position:absolute;right:3cqw;bottom:3cqw;width:30%;border:0}
+@media (max-width:900px){.surf{grid-template-columns:1fr;max-width:520px}}
+
+/* ---------- Footer ---------- */
+footer.end{background:var(--ink);color:var(--yellow);padding:clamp(48px,6vw,90px) calc(var(--rail) + clamp(18px,3.2vw,46px)) clamp(40px,5vw,70px);display:flex;gap:30px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;border-top:1.5px solid var(--yellow)}
+footer.end .slide{font:400 clamp(40px,6vw,96px)/.9 var(--serif);letter-spacing:-.0174em}
+footer.end p{font:500 14px/1.5 var(--sans);max-width:30em}
+footer.end .row a{text-decoration:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--ink);color:var(--yellow);border:1.5px solid var(--yellow);padding:12px 16px;font:700 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease);z-index:99}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:640px){.ctl .rng{grid-template-columns:86px 1fr 54px}}
+
+/* sandbox project bar: the home page nav's 72px height, SANDBOX / PROJECT NAME in its all-caps label style, any controls on the right */
+html body nav.back{box-sizing:border-box;flex:none;align-self:stretch;width:auto;align-items:center;gap:10px;height:72px;min-height:72px;padding:0 30px;background:#181716;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;font:400 13px/1.35 "Inter","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;white-space:nowrap;overflow:hidden}
+html body nav.back>a,html body nav.back>span,html body nav.back>b{font:400 12px/1.3 "Inter","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+html body nav.back>a{color:#989898;transition:color .2s}
+html body nav.back>a:hover,html body nav.back>a:focus-visible{color:#fff;text-decoration:none}
+html body nav.back>span{color:#6b6b6b}
+html body nav.back>b{font-weight:400;color:#fff;min-width:0;overflow:hidden;text-overflow:ellipsis}
+html body nav.back:not(:has(>div))>b{display:block}
+html body nav.back>div{margin-left:auto}
+@media (min-width:641px){html body nav.back>b{display:block}}
+@media (max-width:640px){html body nav.back{padding:0 20px}}
+html body nav.back,html body nav.back.sb-panel{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- the yellow duotone used on photos: contrast, then a ramp from Ink to Yellow -->
+    <filter id="duo" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0 0 0 1 0"/>
+      <feComponentTransfer><feFuncR type="linear" slope="1.5" intercept="-0.25"/><feFuncG type="linear" slope="1.5" intercept="-0.25"/><feFuncB type="linear" slope="1.5" intercept="-0.25"/></feComponentTransfer>
+      <feComponentTransfer><feFuncR type="table" tableValues="0.0784 1"/><feFuncG type="table" tableValues="0.0784 0.953"/><feFuncB type="table" tableValues="0.0784 0.514"/></feComponentTransfer>
+    </filter>
+  </defs>
+</svg>
+<nav class="back" aria-label="Sandbox"><a href="../">Sandbox</a><span>/</span><b>Thread Brand Guidelines</b></nav>
+
+<header class="site" id="site">
+  <a class="logo" href="#home" aria-label="Thread 2026 Brand Guidelines, back to the tiles"><svg class="wm" role="img" aria-hidden="true"></svg></a>
+  <nav class="links" id="links" aria-label="Guidelines">
+    <a href="#framework">Framework</a><a href="#voice">Voice &amp; Tone</a><a href="#logo">Logo</a><a href="#typography">Typography</a><a href="#color">Color</a><a href="#imagery">Photography</a><a href="#badges">Badges</a><a href="#motion">Motion</a><a href="#in-use">In use</a>
+  </nav>
+  <i class="prog" id="prog"></i>
+</header>
+
+<main id="app">
+<!-- ============ MOSAIC ============ -->
+<section class="home" id="home" aria-label="Thread 2026 Brand Guidelines. Pick a tile.">
+  <div class="mg">
+    <a class="tile t-ink fr" href="#framework" data-sec="framework"><h3>Framework</h3>
+      <div class="art"><svg viewBox="0 0 200 140" fill="none" stroke="currentColor" stroke-width="1.6" preserveAspectRatio="none" aria-hidden="true">
+        <path class="dr" pathLength="1" d="M26 0V140"/><path class="dr" pathLength="1" d="M0 14H200"/><path class="dr" pathLength="1" d="M0 126H200"/><path class="dr" pathLength="1" d="M122 14V126"/>
+        <rect x="122" y="14" width="78" height="112" fill="currentColor" stroke="none"/></svg></div></a>
+    <a class="tile t-yellow vo" href="#voice" data-sec="voice"><h3>Voice &amp; Tone</h3><span class="q1" aria-hidden="true">“</span><span class="q2" aria-hidden="true">”</span></a>
+    <a class="tile t-cream lg" href="#logo" data-sec="logo"><h3>Logo</h3><div class="art"><svg class="sw" role="img" aria-label="Thread swash T"></svg></div></a>
+    <a class="tile t-ink ty" href="#typography" data-sec="typography"><h3>Typography</h3><span class="aa" aria-hidden="true">Aa</span></a>
+    <a class="tile t-yellow bd" href="#badges" data-sec="badges"><h3>Badges</h3><canvas id="tBd" aria-hidden="true"></canvas></a>
+    <a class="tile t-ink co" href="#color" data-sec="color"><h3>Color</h3><div class="sqs" aria-hidden="true"><i></i><i></i><i></i></div></a>
+    <a class="tile t-yellow small sm" href="#intro" data-sec="intro" aria-label="About these guidelines"><svg class="sw" aria-hidden="true" style="color:#141414"></svg></a>
+    <a class="tile t-cream im" href="#imagery" data-sec="imagery"><h3>Photography</h3><div class="mini mini2 art" aria-hidden="true"><img src="thread-photos/p2.jpg" alt=""></div><div class="mini art" aria-hidden="true"><img src="thread-photos/p1.jpg" alt=""></div></a>
+    <a class="tile t-yellow mo" href="#motion" data-sec="motion"><h3>Motion</h3><canvas id="tMo" aria-hidden="true"></canvas></a>
+    <a class="tile t-ink us" href="#in-use" data-sec="in-use"><h3>In use</h3><div class="rg" aria-hidden="true"><i></i><i></i><i></i></div></a>
+  </div>
+</section>
+
+
+<!-- ============ INTRO ============ -->
+<section class="sec t-yellow intro" id="intro">
+  <i class="hl v"></i><i class="hl h top"></i>
+  <div class="wrap"><div class="in" style="max-width:none">
+    <div class="gi" id="gi">
+      <span class="bgbox">Brand Guidelines</span>
+      <div class="big"><span class="slide">At Thread, our <em>brand guidelines</em> help us infuse everything we make with identity.</span></div>
+      <div class="pt"><span class="note">Hover the grid. Every post is built on it.</span></div>
+      <div class="card">
+        <p>From type to illustration, logos to language, this collection is the foundation for how Thread 2026 looks, feels, and sounds.</p>
+        <svg class="sw" role="button" tabindex="0" aria-label="Back to the tiles"></svg>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ 01 FRAMEWORK ============ -->
+<section class="sec t-ink" id="framework">
+  <i class="hl v"></i><i class="hl h top"></i><i class="hl h bot"></i>
+  <div class="wrap"><div class="in">
+    <span class="tag">01 · Framework</span>
+    <h2 class="display"><span class="slide">The frame comes first.</span></h2>
+    <p class="lede">Every Thread piece sits inside the same hairline frame: a rail on the left, a line under the top edge, a line above the bottom edge. Type and logos hang off those lines, and a yellow panel takes the rest. Switch the format and the frame follows.</p>
+    <div class="demo">
+      <div class="stage"><canvas id="fwCv" role="img" aria-label="A Thread post with its frame measurements drawn on top"></canvas></div>
+      <div class="ctl">
+        <div><h4>Template</h4><div class="row" id="fwTpl"><button class="chip" data-v="headline">Headline</button><button class="chip" data-v="speaker">Speaker</button><button class="chip" data-v="badges">Badges</button><button class="chip" data-v="pattern">Pattern</button></div></div>
+        <div><h4>Format</h4><div class="row" id="fwFmt"><button class="chip" data-v="landscape">16:9</button><button class="chip" data-v="square">1:1</button><button class="chip" data-v="portrait">4:5</button><button class="chip" data-v="story">9:16</button></div></div>
+        <div><h4>Show</h4><div class="row"><button class="chip" id="fwMeasure">Measurements</button><button class="chip" id="fwLines">Hairline frame</button></div></div>
+        <p class="note" id="fwDims"></p>
+      </div>
+    </div>
+    <ul class="rules">
+      <li><b>131</b><span>The rail. A full-height hairline, 131 units in from the left on a 2000 wide canvas.</span></li>
+      <li><b>45 / 47</b><span>The top and bottom lines. Posts end on them, so the frame always reads as closed.</span></li>
+      <li><b>9.85%</b><span>The text margin. Headlines, sub lines and logos start here, never on the rail.</span></li>
+      <li><b>60.4%</b><span>On 16:9 the yellow panel starts here. On taller formats it drops to the bottom.</span></li>
+    </ul>
+  </div></div>
+</section>
+
+<!-- ============ 02 VOICE ============ -->
+<section class="sec t-yellow" id="voice">
+  <i class="hl v"></i><i class="hl h top"></i><i class="hl h bot"></i>
+  <div class="wrap"><div class="in">
+    <span class="tag">02 · Voice &amp; Tone</span>
+    <h2 class="display"><span class="slide">Say it like a text.</span></h2>
+    <p class="lede">Thread is a conference about SMS, so we write the way a good text reads: short, warm, a little bit proud. Headlines run to three short lines. Anything quiet goes in italics.</p>
+    <div class="cards">
+      <div class="card"><b>Short.</b><span>One idea per line. If the headline needs a second breath, break the line, don’t add a clause.</span></div>
+      <div class="card"><b>Warm.</b><span>Talk to one person. Say “you”, say “we”, skip “attendees will be invited to”.</span></div>
+      <div class="card"><b><i>A bit proud.</i></b><span>We’re allowed to be pleased. Put the confident bit in italics and let it sit.</span></div>
+    </div>
+    <div class="dial">
+      <div class="row" id="vxs" role="group" aria-label="Example"></div>
+      <div class="say" aria-live="polite"><div class="before" id="vBefore"></div><div class="after" id="vAfter"></div></div>
+      <input type="range" id="tone" min="0" max="100" value="0" aria-label="From corporate to Thread">
+      <div class="ends"><span>Corporate</span><span>Thread</span></div>
+    </div>
+    <ul class="rules">
+      <li><b>Sentence case</b><span>Headlines are written the way you’d say them. Capitals are for the date and the tags.</span></li>
+      <li><b>Title Case</b><span>Badge names only: one line, like “Early Bird”. Short caps such as VIP stay as typed.</span></li>
+      <li><b>*Italics*</b><span>Wrap a headline line in stars to set it in italics. One italic line, at most.</span></li>
+    </ul>
+  </div></div>
+</section>
+
+<!-- ============ 03 LOGO ============ -->
+<section class="sec t-cream" id="logo">
+  <i class="hl v"></i><i class="hl h top"></i><i class="hl h bot"></i>
+  <div class="wrap"><div class="in">
+    <span class="tag">03 · Logo</span>
+    <h2 class="display"><span class="slide">One swash, one wordmark.</span></h2>
+    <p class="lede">The Thread logo is a calligraphic swash T joined to a serif wordmark. It lives bottom left, next to the Attentive logo, and always in the ink colour of its page. Resize it, and watch the minimum.</p>
+    <div class="demo">
+      <div class="stage"><canvas id="lgCv" role="img" aria-label="The Thread logo with its clear space drawn around it"></canvas></div>
+      <div class="ctl">
+        <div><h4>Lockup</h4><div class="row" id="lgKind"><button class="chip" data-v="wordmark">Wordmark</button><button class="chip" data-v="monogram">Swash</button><button class="chip" data-v="partner">With Attentive</button></div></div>
+        <div><h4>Colour</h4><div class="row" id="lgTheme"><button class="chip" data-v="yellow">Yellow</button><button class="chip" data-v="ink">Ink</button><button class="chip" data-v="cream">Cream</button></div></div>
+        <div class="rng"><span>Width</span><input type="range" id="lgSize" min="40" max="640" step="2" value="300" aria-label="Logo width in pixels"><output id="lgSizeO"></output></div>
+        <div><div class="row"><button class="chip" id="lgClear">Clear space</button></div></div>
+        <p class="warn" id="lgWarn" role="status"></p>
+        <p class="note">Clear space is x, a quarter of the logo’s height, on every side. Nothing enters it, not type, not photos, not a hairline.</p>
+      </div>
+    </div>
+    <div class="dont" id="dont">
+      <figure><canvas width="600" height="340" data-k="stretch" aria-label="The logo stretched"></canvas><span class="x">✕</span><figcaption>Don’t stretch it</figcaption></figure>
+      <figure><canvas width="600" height="340" data-k="rotate" aria-label="The logo rotated"></canvas><span class="x">✕</span><figcaption>Don’t rotate it</figcaption></figure>
+      <figure><canvas width="600" height="340" data-k="outline" aria-label="The logo as an outline"></canvas><span class="x">✕</span><figcaption>Don’t outline it</figcaption></figure>
+      <figure><canvas width="600" height="340" data-k="color" aria-label="The logo in a pink"></canvas><span class="x">✕</span><figcaption>Don’t recolour it</figcaption></figure>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ 04 TYPOGRAPHY ============ -->
+<section class="sec t-ink" id="typography">
+  <i class="hl v"></i><i class="hl h top"></i><i class="hl h bot"></i>
+  <div class="wrap"><div class="in">
+    <span class="tag">04 · Typography</span>
+    <h2 class="display"><span class="slide">Typography</span></h2>
+    <p class="lede">Two families do the work. Instrument Serif carries the headlines, stretched 16% wide and tightened up. Inter carries everything small: sub lines, tags, dates. A script, Pinyon, is kept for the one big capital on a badge. Type your own below.</p>
+    <div style="margin-top:clamp(28px,4vw,48px)">
+      <div class="toolrow">
+      <div class="tools" role="toolbar" aria-label="Type controls">
+        <button class="chip" data-f="serif">Serif</button><button class="chip" data-f="sans">Sans</button><button class="chip" data-f="script">Script</button>
+        <button class="chip" id="tIt" aria-label="Italic"><i style="font-family:var(--serif);font-size:15px;letter-spacing:0;text-transform:none">I</i></button>
+        <button class="chip" id="tWide" aria-label="Stretch 116%">↔ 116%</button>
+        <button class="chip" id="tCaps">Caps</button>
+      </div>
+      <span class="cur"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 4.4-5 2.2-2.2 5z" fill="currentColor"/></svg>Type Designer</span>
+      </div>
+      <div class="spec f-serif wide it" id="spec" contenteditable="true" spellcheck="false" role="textbox" aria-label="Type specimen, editable">Text it out</div>
+    </div>
+    <div class="tscale" id="tscale">
+      <div class="r"><div>Headline<small>Instrument Serif · 172 · 116% wide · −3 tracking · 0.88 leading</small></div><div class="samp" style="font:400 var(--b)/1.05 var(--serif);letter-spacing:-.0174em"><span style="display:inline-block;transform:scaleX(1.16);transform-origin:0 0">Text it out</span></div></div>
+      <div class="r"><div>Talk title<small>Instrument Serif Italic · 60</small></div><div class="samp" style="font:italic 400 calc(var(--b)*.35)/1.25 var(--serif)">What texting taught us about talking to customers</div></div>
+      <div class="r"><div>Sub line<small>Inter Medium · 46</small></div><div class="samp" style="font:500 calc(var(--b)*.268)/1.3 var(--sans)">The SMS marketing conference</div></div>
+      <div class="r"><div>Role<small>Inter Semibold · 38</small></div><div class="samp" style="font:600 calc(var(--b)*.22)/1.3 var(--sans)">What texting taught us about talking to customers</div></div>
+      <div class="r"><div>Tag and date<small>Inter Bold · 22–24 · +4 tracking · capitals</small></div><div class="samp" style="font:700 calc(var(--b)*.14)/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase">May 12–14 · New York</div></div>
+    </div>
+    <div class="glyphs">
+      <div class="gtile" id="gtile" aria-label="Glyph set"></div>
+      <div class="letter"><canvas id="ltCv" role="img" aria-label="A three dimensional calligraphic capital"></canvas><label>Badge capital <input type="text" id="ltIn" maxlength="1" value="T" aria-label="Letter"></label></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ 05 COLOR ============ -->
+<section class="sec t-ink" id="color">
+  <i class="hl v"></i><i class="hl h top"></i><i class="hl h bot"></i>
+  <div class="wrap"><div class="in">
+    <span class="tag">05 · Color</span>
+    <h2 class="display"><span class="slide">Yellow, ink, and a little cream.</span></h2>
+    <p class="lede">Three colours make every post: Yellow, Ink and Cream. One is the ground, one is the type. Click a swatch to copy its hex.</p>
+    <div class="group"><span class="sub">Core colors</span>
+      <div class="swr" id="swCore"></div></div>
+    <div class="group"><span class="sub">Supporting</span>
+      <div class="swr sm" id="swSup"></div></div>
+    <div class="group"><span class="sub">Photo duotone · Ink to Yellow</span>
+      <div class="ramp"><i style="left:10px;color:#fff383">#141414</i><i style="right:10px;color:#141414">#FFF383</i></div>
+      <div class="duo"><img src="thread-photos/p1.jpg" alt="Portrait in black and white" style="filter:grayscale(1) contrast(1.6)"><img src="thread-photos/p1.jpg" alt="Portrait in the yellow duotone" style="filter:url(#duo)"><img src="thread-photos/p3.jpg" alt="Portrait in the yellow duotone" style="filter:url(#duo)"></div></div>
+    <div class="pair">
+      <div><span class="sub" style="display:block;margin-bottom:12px">Approved pairings · type on ground</span><div class="pgrid" id="pgrid"></div><p class="note" style="margin-top:12px">Only combinations that pass AA contrast (4.5:1) are listed. A square marks the three the system ships.</p></div>
+      <div class="pview" id="pview"></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ 06 IMAGERY ============ -->
+<section class="sec t-cream" id="imagery">
+  <i class="hl v"></i><i class="hl h top"></i><i class="hl h bot"></i>
+  <div class="wrap"><div class="in">
+    <span class="tag">06 · Photography</span>
+    <h2 class="display"><span class="slide">Prints, not photos.</span></h2>
+    <p class="lede">People appear as black and white prints: a cream mat, a dark outline and a hard shadow, tilted a few degrees and overlapping the yellow panel. Drag the prints, change the filter, drop in your own image.</p>
+    <div class="demo">
+      <div class="board" id="board"><div class="rail"></div><div class="hz" style="top:2.25%"></div><div class="hz" style="bottom:2.35%"></div><div class="cap" aria-hidden="true">Thread 2026<br>in under<br>10 minutes</div></div>
+      <div class="ctl">
+        <div><h4>Filter</h4><div class="row" id="imFilter"><button class="chip" data-v="f-orig">Original</button><button class="chip" data-v="f-hc">High-contrast</button><button class="chip" data-v="f-duo">Yellow duotone</button></div></div>
+        <div class="rng"><span>Prints</span><input type="range" id="imN" min="1" max="3" step="1" value="2"><output id="imNO"></output></div>
+        <div class="rng"><span>Tilt</span><input type="range" id="imR" min="0" max="2" step=".1" value="1"><output id="imRO"></output></div>
+        <div class="rng"><span>Shadow</span><input type="range" id="imS" min="0" max="1.6" step=".1" value=".5"><output id="imSO"></output></div>
+        <div><div class="row"><button class="chip on" id="imBar">Yellow bar</button><button class="btn" id="imReset" style="padding:9px 13px">Reset</button></div></div>
+        <p class="note">Drag a print to move it. Drop an image file on a print to swap it.</p>
+      </div>
+    </div>
+    <div class="dd">
+      <figure><div class="pic t-yellow" style="background:var(--yellow)"><span class="mk">✓</span><div class="pp"><img src="thread-photos/p2.jpg" alt=""></div></div><figcaption>Do<small>Mat, outline, hard shadow, a slight tilt.</small></figcaption></figure>
+      <figure><div class="pic bad1" style="background:var(--yellow)"><span class="mk">✕</span><img src="thread-photos/p3.jpg" alt=""></div><figcaption>Don’t<small>Round the corners or crop to a circle.</small></figcaption></figure>
+      <figure><div class="pic bad2"><span class="mk">✕</span><img src="thread-photos/p1.jpg" alt=""></div><figcaption>Don’t<small>Run a bare photo full bleed with no print around it.</small></figcaption></figure>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ 07 BADGES ============ -->
+<section class="sec t-yellow" id="badges">
+  <i class="hl v"></i><i class="hl h top"></i><i class="hl h bot"></i>
+  <div class="wrap"><div class="in">
+    <span class="tag">07 · Badges</span>
+    <h2 class="display"><span class="slide">A badge for every pass.</span></h2>
+    <p class="lede">Five badge shapes say what kind of ticket, talk or session something is. Each one carries a big calligraphic capital with a yellow extrusion, a divider with two stars, and its name in Title Case on a single line. Pick one, rename it, save it.</p>
+    <div class="demo">
+      <div class="stage bshapes"><canvas id="bdCv" role="img" aria-label="Five Thread badge shapes"></canvas></div>
+      <div class="ctl">
+        <div><h4>Shape</h4><div class="row" id="bdShape"><button class="chip" data-v="arch">Arch</button><button class="chip" data-v="circle">Circle</button><button class="chip" data-v="scallop">Seal</button><button class="chip" data-v="hexagon">Hexagon</button><button class="chip" data-v="shield">Shield</button></div></div>
+        <div><h4>Name · one line, Title Case</h4><input class="field" type="text" id="bdName" maxlength="22" aria-label="Badge name"></div>
+        <div><h4>Ground</h4><div class="row" id="bdTheme"><button class="chip" data-v="yellow">Yellow</button><button class="chip" data-v="ink">Ink</button><button class="chip" data-v="cream">Cream</button></div></div>
+        <div><div class="row"><button class="chip on" id="bdSave" style="background:var(--ink);color:var(--yellow)">Download PNG</button></div></div>
+      </div>
+    </div>
+    <ul class="rules">
+      <li><b>1 Outline</b><span>A two-line keyline: a heavy outer edge, a thin one just inside. Sharp corners, always.</span></li>
+      <li><b>2 Capital</b><span>The first letter of the name in Pinyon Script, stepped back into a yellow extrusion with hairline contours.</span></li>
+      <li><b>3 Divider</b><span>A hairline at two-thirds height with a small star at each end.</span></li>
+      <li><b>4 Name</b><span>Instrument Serif, Title Case, one line. It shrinks to fit, it never wraps.</span></li>
+    </ul>
+  </div></div>
+</section>
+
+<!-- ============ 08 MOTION ============ -->
+<section class="sec t-yellow" id="motion">
+  <i class="hl v"></i><i class="hl h top"></i><i class="hl h bot"></i>
+  <div class="wrap"><div class="in">
+    <span class="tag">08 · Motion</span>
+    <h2 class="display"><span class="slide">Written on, then lifted off.</span></h2>
+    <p class="lede">Motion is a pen. Calligraphy loops write themselves on, hold, and un-write from the tail, each stroke 0.55 seconds behind the last. Hairlines do the same. Everything repeats every 8 seconds, so a clip loops with no jump. Pick a style: Loops, or Tilts, where lines fanned out of the bottom edge either redraw themselves or tilt one after another. Drag the playhead.</p>
+    <div class="demo">
+      <div class="stage"><canvas id="moCv" role="img" aria-label="Animated calligraphy loops around the Thread logo"></canvas></div>
+      <div class="ctl">
+        <div><h4>Style</h4><div class="row" id="moStyle"><button class="chip" data-v="loops">Loops</button><button class="chip" data-v="tilts">Tilts</button></div></div>
+        <div id="moTiltWrap" hidden><h4>Tilts</h4><div class="row" id="moTiltMode"><button class="chip" data-v="redraw">Redraw</button><button class="chip" data-v="tilt">Tilt</button></div></div>
+        <div><h4>Playback</h4><div class="row"><button class="chip on" id="moPlay">Playing</button></div></div>
+        <div><h4>Colour</h4><div class="row" id="moTheme"><button class="chip" data-v="ink">Ink</button><button class="chip" data-v="yellow">Yellow</button><button class="chip" data-v="cream">Cream</button></div></div>
+        <div class="rng"><span>Pen weight</span><input type="range" id="moW" min="1" max="10" step="1" value="5"><output id="moWO"></output></div>
+        <div><div class="row"><button class="chip" id="moLines">Hairline frame</button></div></div>
+        <p class="note">Open the generator to make a post and record the loop as video.</p>
+        <div class="row"><a class="chip" href="../conference-post-generator/" style="text-decoration:none">Conference Post Generator →</a></div>
+      </div>
+    </div>
+    <div class="mbar"><span class="sub">Playhead</span><input type="range" id="moScrub" min="0" max="800" value="0" aria-label="Playhead, seconds"><output id="moT"></output></div>
+    <div class="vis">
+      <figure><canvas id="mvFw" role="img" aria-label="Framework illustration: the rail and the top and bottom lines draw on, the panel wipes in and re-cuts into blocks, then everything draws off"></canvas><figcaption>Framework illustration</figcaption></figure>
+      <figure><div class="gx" id="gx" role="img" aria-label="Grid illustration: a hairline grid whose cells light up in a trail"></div><figcaption>Grid illustration</figcaption></figure>
+    </div>
+    <div class="tl"><canvas id="tlCv" role="img" aria-label="Timeline of the eight strokes writing on, holding and un-writing, with the easing curve"></canvas></div>
+  </div></div>
+</section>
+
+<!-- ============ 09 IN USE ============ -->
+<section class="sec t-ink" id="in-use">
+  <i class="hl v"></i><i class="hl h top"></i><i class="hl h bot"></i>
+  <div class="wrap"><div class="in">
+    <span class="tag">09 · In use</span>
+    <div class="ringwrap" style="margin-top:22px">
+      <h2 class="display" style="margin:0;font-size:clamp(40px,6.4vw,104px);flex:1 1 420px"><span class="slide">See how we use color intentionally across surfaces</span></h2>
+      <div class="ring" id="ring" role="group" aria-label="Pick a colourway"></div>
+    </div>
+    <div class="surf" id="use" data-th="yellow">
+      <div><div class="cell"><canvas id="uMk" role="img" aria-label="Marketing: a Thread conference post"></canvas></div><div class="lab">Marketing</div></div>
+      <div><div class="cell"><div class="mock web">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="nv"><svg class="wm" aria-hidden="true"></svg><span>Agenda · Tickets</span></div>
+        <div class="hd"><span class="slide">Thread 2026<br>in under<br>10 minutes</span><p>The SMS marketing conference, May 12–14 in New York.</p><span class="tb">Register now</span></div>
+        <div class="band"><div><span>Keynote · Day 1</span><b>9:30</b></div><div><span>Workshops</span><b>11:00</b></div><div><span>Speaker panel</span><b>14:15</b></div></div>
+      </div></div><div class="lab">Web</div></div>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===== Logo artwork (from the original Thread 2026 post) ===== */
+const LOGO_WORD = 'M1911.08 428.196C1921.72 392.888 1906.25 387.084 1878.19 387.084C1874.32 387.084 1872.87 386.116 1872.87 383.214C1872.87 380.312 1874.32 379.345 1878.19 379.345C1895.12 379.345 1918.82 381.763 1934.3 381.763H1944.94C1962.84 381.763 1988.95 379.345 2008.3 379.345C2012.65 379.345 2014.11 380.312 2014.11 383.214C2014.11 386.116 2012.65 387.084 2008.79 387.084C1976.38 387.084 1951.71 392.888 1941.07 428.196L1851.11 722.272C1840.47 757.581 1858.36 763.385 1890.28 763.385C1894.64 763.385 1896.09 764.352 1896.09 767.254C1896.09 770.156 1894.64 771.123 1889.8 771.123C1870.94 771.123 1844.33 768.705 1826.92 768.705H1815.8C1800.32 768.705 1777.1 771.123 1760.17 771.123C1756.31 771.123 1754.85 770.156 1754.85 767.254C1754.85 764.352 1756.31 763.385 1759.69 763.385C1788.23 763.385 1810.48 757.581 1821.6 722.272L1863.68 583.94C1867.07 573.783 1860.78 565.077 1850.14 565.077H1722.93C1712.29 565.077 1701.17 573.783 1697.78 583.94L1655.22 722.272C1644.58 757.581 1660.05 763.385 1688.59 763.385C1691.98 763.385 1693.43 764.352 1693.43 767.254C1693.43 770.156 1691.98 771.123 1688.11 771.123C1671.18 771.123 1647.96 768.705 1632.48 768.705H1621.36C1603.95 768.705 1577.34 771.123 1558.48 771.123C1553.64 771.123 1552.19 770.156 1552.19 767.254C1552.19 764.352 1553.64 763.385 1558 763.385C1589.92 763.385 1615.07 757.581 1625.71 722.272L1715.19 428.196C1726.32 392.888 1708.42 387.084 1676.02 387.084C1672.15 387.084 1670.21 386.116 1670.21 383.214C1670.21 380.312 1672.15 379.345 1676.5 379.345C1695.36 379.345 1721.96 381.763 1739.38 381.763H1750.5C1765.98 381.763 1789.2 379.345 1806.12 379.345C1810.48 379.345 1811.93 380.312 1811.93 383.214C1811.93 386.116 1810.48 387.084 1806.61 387.084C1778.07 387.084 1755.82 392.888 1745.18 428.196L1711.32 539.926C1707.94 550.083 1714.23 558.305 1724.87 558.305H1852.07C1862.71 558.305 1873.84 550.083 1877.22 539.926L1911.08 428.196ZM1960.6 768.705C1944.64 768.705 1919.97 771.123 1902.56 771.123C1898.21 771.123 1896.76 770.156 1896.76 767.254C1896.76 764.352 1898.21 763.385 1902.08 763.385C1931.58 763.385 1954.8 757.581 1965.44 722.272L2055.4 428.196C2066.04 392.888 2050.08 387.084 2020.09 387.084C2016.71 387.084 2014.77 386.116 2014.77 383.214C2014.77 380.312 2016.71 379.345 2020.58 379.345C2038.47 379.345 2062.66 381.763 2078.62 381.763H2146.82C2207.28 381.763 2236.3 404.98 2236.3 445.125C2236.3 484.303 2209.7 555.887 2120.22 573.299C2108.61 575.234 2102.32 582.489 2106.19 592.163C2118.77 628.922 2130.37 666.649 2139.56 711.631C2146.33 745.972 2156.01 763.385 2186.48 763.385C2189.87 763.385 2190.83 763.868 2190.83 765.803C2190.83 769.189 2187.93 771.123 2183.58 771.123C2122.63 770.64 2118.77 761.934 2110.54 720.821L2083.94 594.098C2081.04 579.587 2073.3 577.169 2061.69 577.169C2043.31 577.169 2038.47 580.555 2032.67 599.902L1995.43 722.272C1984.3 757.581 2000.75 763.385 2030.25 763.385C2034.12 763.385 2035.57 764.352 2035.57 767.254C2035.57 770.156 2034.12 771.123 2029.77 771.123C2012.36 771.123 1988.17 768.705 1971.73 768.705H1960.6ZM2050.57 540.893C2045.25 557.338 2049.12 571.848 2076.69 571.848C2166.17 571.848 2204.86 493.976 2204.86 448.027C2204.86 412.718 2181.64 389.018 2134.24 389.018C2107.64 389.018 2096.03 393.371 2088.29 418.523L2050.57 540.893ZM2408.98 771.123C2399.3 771.123 2389.14 768.705 2366.9 768.705H2242.59C2226.63 768.705 2201.96 771.123 2184.55 771.123C2180.2 771.123 2178.74 770.156 2178.74 767.254C2178.74 764.352 2180.2 763.385 2184.07 763.385C2213.57 763.385 2236.79 757.581 2247.43 722.272L2337.39 428.196C2348.03 392.888 2332.07 387.084 2302.08 387.084C2298.7 387.084 2296.76 386.116 2296.76 383.214C2296.76 380.312 2298.7 379.345 2302.57 379.345C2320.46 379.345 2344.65 381.763 2360.61 381.763H2483.46C2503.78 381.763 2515.38 379.345 2524.09 379.345C2532.31 379.345 2532.8 384.182 2530.38 391.92C2526.03 407.398 2521.19 422.392 2517.8 437.386C2514.9 452.38 2512.97 467.374 2510.55 486.721C2510.06 491.558 2508.13 494.46 2505.23 494.46C2502.33 494.46 2501.84 492.042 2502.33 487.205C2510.06 407.882 2504.74 388.535 2457.34 388.535H2400.27C2385.76 388.535 2376.57 396.757 2372.7 410.3L2331.59 544.279C2328.68 554.436 2334.49 563.142 2344.65 563.142L2398.33 562.658C2434.61 563.142 2447.67 541.377 2456.86 510.421C2458.31 506.552 2459.76 505.585 2462.18 506.068C2464.6 507.036 2465.08 508.97 2464.11 513.323C2458.79 530.252 2450.09 551.05 2444.28 568.946L2446.22 563.626C2440.9 581.038 2436.06 603.771 2431.22 620.7C2429.77 625.053 2428.32 626.504 2425.42 625.537C2423 625.053 2422.52 623.118 2423.97 619.249C2433.16 588.293 2432.68 569.43 2396.4 569.43H2343.2C2332.55 569.43 2321.43 577.652 2318.53 587.326L2274.03 732.913C2267.26 755.646 2269.19 761.934 2289.51 761.934H2346.1C2388.18 761.934 2407.04 745.489 2467.98 658.91C2471.37 654.074 2474.27 651.171 2476.21 651.171C2479.11 651.171 2479.11 654.074 2476.21 658.427C2467.5 673.421 2460.73 682.611 2449.6 700.99C2433.64 726.141 2428.81 739.684 2423 758.548C2420.58 766.287 2417.2 771.123 2408.98 771.123ZM2448.32 767.254C2448.32 764.352 2449.77 763.385 2452.67 763.385C2476.37 763.385 2498.14 759.032 2518.94 728.076L2753.52 376.443C2754.49 374.992 2756.42 374.024 2757.87 374.024H2762.23C2763.68 374.024 2764.64 374.992 2764.64 376.443L2753.52 719.854C2752.55 757.097 2767.55 763.385 2790.76 763.385C2793.67 763.385 2795.12 764.352 2795.12 767.254C2795.12 770.156 2793.67 771.123 2790.28 771.123C2776.74 771.123 2757.39 768.705 2744.81 768.705H2731.75C2715.31 768.705 2690.16 771.123 2671.78 771.123C2667.43 771.123 2665.97 770.156 2665.97 767.254C2665.97 764.352 2667.43 763.385 2671.29 763.385C2702.25 763.385 2723.05 757.097 2724.02 719.854L2726.43 655.041C2726.92 644.4 2718.21 635.694 2707.57 635.694H2608.42C2597.78 635.694 2584.23 642.949 2578.43 651.655L2527.64 728.076C2506.84 759.032 2519.9 763.385 2549.41 763.385C2553.28 763.385 2554.73 764.352 2554.73 767.254C2554.73 770.156 2553.28 771.123 2548.92 771.123C2532.96 771.123 2512.65 768.705 2495.72 768.705C2482.66 768.705 2466.22 771.123 2453.16 771.123C2449.77 771.123 2448.32 770.156 2448.32 767.254ZM2604.55 612.477C2598.26 621.667 2602.13 628.922 2612.77 628.922H2707.57C2718.21 628.922 2727.4 620.216 2727.89 609.575L2733.21 439.804C2733.69 429.164 2728.85 427.712 2723.05 436.902L2604.55 612.477ZM2844.11 768.705C2828.15 768.705 2803.48 771.123 2786.07 771.123C2781.71 771.123 2780.26 770.156 2780.26 767.254C2780.26 764.352 2781.71 763.385 2785.58 763.385C2815.09 763.385 2838.3 757.581 2848.94 722.272L2938.91 428.196C2949.55 392.888 2933.59 387.084 2903.6 387.084C2900.21 387.084 2898.28 386.116 2898.28 383.214C2898.28 380.312 2900.21 379.345 2904.08 379.345C2921.98 379.345 2946.16 381.763 2962.12 381.763H3020.17C3103.36 381.763 3158.01 425.294 3158.01 506.552C3158.01 605.222 3080.63 768.705 2905.05 768.705H2844.11ZM2874.1 745.005C2874.1 759.515 2884.74 761.45 2902.63 761.45C3044.83 761.45 3125.12 614.412 3125.12 509.454C3125.12 436.902 3085.46 389.018 3018.23 389.018C2991.15 389.018 2979.54 393.371 2971.8 419.006L2877 727.592C2875.06 734.848 2874.1 740.652 2874.1 745.005Z';
+
+const LOGO_ATT = 'M1285.3 95.0 L1279.0 98.7 L1272.0 101.7 L1265.0 103.7 L1255.3 105.0 L1247.3 105.0 L1238.0 103.7 L1228.3 100.7 L1222.0 97.7 L1218.7 95.3 L1217.7 95.3 L1217.3 96.3 L1217.3 309.7 L1218.0 310.3 L1285.3 310.0ZM1304.3 94.7 L1304.0 96.0 L1322.0 139.3 L1326.0 150.3 L1329.0 156.3 L1329.0 157.7 L1335.0 171.3 L1336.0 175.0 L1338.7 180.3 L1391.0 309.7 L1391.7 310.3 L1456.7 310.3 L1461.7 299.7 L1462.7 296.0 L1463.7 294.7 L1470.7 276.3 L1478.7 258.0 L1479.7 254.3 L1501.7 201.3 L1502.7 197.7 L1505.7 191.7 L1506.0 189.7 L1544.7 95.0 L1472.3 94.7 L1471.3 95.3 L1458.0 135.0 L1456.0 139.3 L1454.0 146.7 L1450.0 157.0 L1449.0 161.3 L1443.0 177.3 L1439.0 190.3 L1427.0 223.7 L1426.0 228.0 L1424.3 230.3 L1415.7 207.0 L1415.7 205.7 L1409.7 189.7 L1408.7 185.3 L1405.7 178.3 L1404.7 174.0 L1403.7 172.7 L1402.3 167.3 L1395.7 149.7 L1394.7 145.3 L1392.7 141.0 L1377.0 95.3 L1376.3 94.7ZM1613.0 95.7 L1599.7 100.7 L1590.0 105.7 L1580.3 112.0 L1570.7 120.0 L1561.0 130.3 L1555.0 138.3 L1550.0 146.3 L1546.0 154.3 L1541.0 167.0 L1538.0 178.7 L1536.0 190.0 L1535.3 201.0 L1536.0 219.0 L1539.3 235.7 L1543.0 247.0 L1547.0 255.7 L1553.3 266.3 L1559.3 274.3 L1570.0 285.3 L1577.3 291.3 L1587.7 298.0 L1596.0 302.3 L1605.7 306.3 L1623.7 311.3 L1639.0 313.3 L1653.7 313.7 L1662.0 313.3 L1677.7 311.3 L1690.3 308.3 L1699.3 305.3 L1700.7 304.3 L1702.0 304.3 L1715.0 298.0 L1729.3 288.3 L1737.7 280.7 L1743.0 274.7 L1744.0 272.7 L1693.0 249.3 L1686.0 254.3 L1679.3 257.7 L1665.3 261.7 L1657.3 262.7 L1647.0 262.7 L1635.3 260.7 L1629.3 258.7 L1621.7 255.0 L1612.7 248.0 L1609.0 243.7 L1604.7 236.0 L1602.7 230.3 L1602.3 227.0 L1603.0 226.0 L1756.3 226.0 L1758.7 218.3 L1759.7 210.7 L1760.0 192.0 L1757.7 173.3 L1752.7 156.7 L1745.3 141.7 L1739.3 132.7 L1734.3 126.7 L1726.7 119.0 L1718.0 112.0 L1708.0 105.7 L1700.0 101.7 L1687.0 96.7 L1679.7 94.7 L1665.7 92.0 L1654.3 91.0 L1639.3 91.0 L1625.0 92.7ZM1603.0 175.7 L1606.0 166.3 L1610.0 159.0 L1612.7 155.7 L1618.7 150.0 L1626.3 145.3 L1634.3 142.3 L1642.3 141.0 L1654.3 141.0 L1663.3 142.3 L1671.7 145.3 L1678.3 149.3 L1684.0 154.3 L1688.7 160.3 L1692.0 168.0 L1693.7 176.3 L1693.7 183.0 L1692.0 183.7 L1603.7 183.7 L1602.3 182.7ZM640.0 95.7 L631.3 98.7 L619.0 104.7 L610.3 110.0 L599.3 118.7 L595.0 122.7 L586.0 133.0 L579.3 142.7 L573.0 154.7 L569.0 164.7 L565.3 177.7 L563.3 189.3 L562.7 197.3 L562.7 211.7 L564.0 224.3 L567.0 237.7 L572.0 251.0 L576.0 259.0 L581.7 268.0 L589.3 277.7 L596.3 284.7 L607.3 293.3 L615.3 298.3 L623.0 302.3 L635.7 307.3 L646.3 310.3 L663.0 313.0 L673.3 313.7 L689.0 313.3 L709.3 310.3 L720.7 307.3 L734.3 302.0 L747.7 294.7 L756.3 288.3 L767.3 278.0 L771.3 272.7 L720.3 249.3 L714.3 253.7 L708.7 256.7 L702.0 259.3 L694.3 261.3 L684.3 262.7 L674.7 262.7 L666.7 261.7 L659.3 259.7 L654.0 257.7 L646.7 253.7 L638.3 246.3 L632.7 238.0 L629.3 227.0 L630.3 226.0 L783.3 226.0 L784.3 224.7 L785.3 220.7 L787.3 205.0 L786.7 185.0 L784.7 172.3 L782.7 165.0 L776.7 149.3 L771.3 139.7 L764.7 130.3 L752.3 117.7 L744.7 111.7 L737.0 106.7 L720.0 98.7 L710.7 95.7 L697.3 92.7 L681.3 91.0 L667.3 91.0 L658.7 91.7ZM630.7 174.0 L632.7 167.3 L635.7 161.3 L641.3 154.0 L646.7 149.3 L653.3 145.3 L661.3 142.3 L669.7 141.0 L681.7 141.0 L690.3 142.3 L698.7 145.3 L704.7 148.7 L710.0 153.0 L715.0 159.0 L719.0 167.3 L721.0 177.3 L721.0 182.7 L720.3 183.3 L630.7 183.7 L629.3 182.7ZM27.0 129.3 L19.0 139.3 L14.0 147.3 L9.0 157.3 L5.0 168.0 L2.0 179.7 L0.0 194.0 L0.0 217.7 L3.0 236.7 L8.0 252.3 L15.0 266.7 L21.3 276.3 L28.0 284.3 L36.7 292.7 L44.0 298.3 L53.3 304.0 L68.7 310.3 L76.3 312.3 L88.7 314.3 L105.7 314.3 L123.3 311.3 L132.0 308.3 L139.3 305.0 L145.0 301.7 L153.0 295.7 L161.7 287.0 L165.7 281.7 L167.0 281.0 L168.0 287.3 L169.0 309.7 L169.7 310.7 L234.3 310.3 L234.3 199.0 L232.7 184.7 L230.7 175.0 L227.7 164.7 L220.7 148.7 L210.7 133.3 L204.3 126.0 L197.0 119.0 L189.0 112.7 L178.0 105.7 L167.7 100.7 L157.0 96.7 L145.7 93.7 L134.0 91.7 L125.3 91.0 L111.3 91.0 L100.0 92.0 L86.3 94.7 L73.0 98.7 L65.7 101.7 L51.7 109.0 L41.3 116.0ZM111.3 150.3 L120.0 150.0 L131.0 151.7 L142.0 156.3 L147.3 160.0 L154.3 166.3 L160.0 173.7 L165.0 183.3 L168.0 194.3 L168.3 207.3 L167.7 213.0 L164.0 224.7 L158.0 235.0 L151.0 242.7 L143.7 248.3 L135.0 252.7 L128.7 254.7 L122.7 255.7 L113.7 255.7 L103.3 253.7 L95.3 250.7 L86.0 244.7 L77.7 236.0 L72.7 227.7 L69.7 219.7 L67.7 209.7 L67.7 195.7 L68.7 189.7 L71.7 180.0 L77.7 169.7 L84.0 162.7 L92.7 156.3 L101.7 152.3ZM1000.7 110.7 L995.0 106.0 L983.0 98.7 L969.3 93.7 L960.7 91.7 L951.0 90.7 L937.7 90.7 L929.7 91.7 L914.7 96.0 L906.7 99.7 L900.0 103.7 L890.7 111.0 L882.3 119.7 L878.3 125.7 L877.0 126.7 L876.3 125.7 L874.7 96.3 L874.3 95.0 L873.7 94.7 L809.3 95.0 L809.7 310.3 L876.3 310.3 L876.7 194.3 L878.7 185.0 L880.7 179.3 L885.7 170.3 L891.7 163.3 L895.7 159.7 L902.0 155.3 L908.3 152.3 L914.7 150.3 L921.7 149.3 L929.0 149.7 L937.3 151.3 L947.0 156.3 L952.3 161.3 L956.0 166.3 L958.7 171.3 L962.0 182.0 L963.0 191.7 L963.0 310.0 L1029.7 310.0 L1030.0 182.0 L1028.7 165.0 L1025.0 149.3 L1018.7 134.0 L1011.3 122.3ZM1789.0 81.7 L1789.0 116.0 L1790.0 116.7 L1797.7 116.3 L1797.7 105.0 L1798.3 104.3 L1802.3 104.3 L1805.0 107.3 L1810.3 116.3 L1819.7 116.7 L1820.3 116.0 L1812.0 103.7 L1812.0 103.0 L1815.7 99.7 L1817.7 95.0 L1817.7 90.0 L1816.0 86.0 L1812.3 82.7 L1806.3 81.0ZM1797.3 89.0 L1798.0 88.3 L1806.0 88.3 L1809.0 91.3 L1809.0 93.3 L1808.3 94.7 L1805.0 97.3 L1798.7 97.7 L1797.3 96.7ZM1793.3 65.7 L1786.7 67.7 L1780.3 71.0 L1775.0 75.7 L1771.0 81.3 L1769.0 85.7 L1767.0 94.3 L1767.0 102.7 L1769.0 111.7 L1772.0 118.0 L1775.0 122.0 L1781.3 127.3 L1787.3 130.3 L1793.0 132.0 L1799.0 132.7 L1808.7 132.3 L1814.3 131.0 L1822.3 127.3 L1825.0 125.3 L1831.7 118.0 L1835.7 108.7 L1836.7 102.7 L1836.7 95.0 L1835.7 88.7 L1831.7 79.3 L1825.0 72.0 L1821.7 69.7 L1815.0 66.7 L1811.0 65.7 L1804.3 65.0ZM1795.0 71.3 L1805.3 70.7 L1810.0 71.3 L1816.0 73.7 L1819.3 75.7 L1824.0 80.3 L1825.7 82.7 L1829.0 90.3 L1830.0 96.0 L1830.0 101.7 L1829.0 107.0 L1827.0 112.3 L1824.3 116.7 L1821.3 120.0 L1818.0 122.7 L1812.0 125.7 L1807.7 126.7 L1799.3 127.0 L1791.7 125.7 L1784.3 121.7 L1780.0 117.3 L1775.7 109.0 L1774.7 105.0 L1774.3 97.3 L1775.7 89.3 L1777.7 84.3 L1780.7 80.0 L1785.3 75.7 L1791.3 72.3ZM1058.3 31.0 L1058.0 109.7 L1058.7 156.0 L1058.7 247.3 L1060.0 259.0 L1062.3 268.0 L1065.0 275.0 L1069.0 282.7 L1075.3 291.3 L1081.3 297.3 L1092.7 305.3 L1099.0 308.3 L1107.7 311.3 L1117.7 313.3 L1125.3 314.0 L1146.7 313.3 L1167.0 310.3 L1178.3 307.3 L1186.3 304.3 L1188.7 302.7 L1188.7 250.0 L1187.7 249.7 L1181.3 252.7 L1170.3 255.7 L1156.7 257.0 L1147.3 256.7 L1142.7 255.7 L1136.7 252.3 L1131.7 247.3 L1127.7 240.0 L1126.0 232.7 L1126.0 150.0 L1126.7 149.3 L1186.7 149.3 L1187.0 95.0 L1186.3 94.3 L1127.7 94.7 L1126.0 94.0 L1125.7 39.7 L1125.0 31.0ZM420.0 31.0 L419.7 99.3 L420.3 249.0 L422.0 261.0 L426.0 273.7 L432.3 285.3 L437.0 291.3 L443.7 298.0 L454.3 305.3 L459.7 308.0 L469.3 311.3 L479.3 313.3 L486.3 314.0 L508.0 313.3 L524.0 311.3 L536.7 308.3 L548.0 304.3 L550.0 303.0 L550.0 250.0 L549.3 249.7 L542.7 252.7 L532.0 255.7 L518.0 257.0 L508.7 256.7 L504.3 255.7 L497.7 252.0 L491.7 245.3 L489.0 239.7 L487.3 230.0 L487.3 150.7 L488.3 149.3 L548.0 149.3 L548.7 95.3 L547.3 94.3 L488.7 94.7 L487.7 94.0 L487.0 32.0 L486.3 31.0ZM263.0 31.0 L262.3 32.0 L263.0 95.3 L263.0 246.3 L265.0 261.7 L270.0 276.0 L275.0 285.0 L279.0 290.3 L287.0 298.3 L295.3 304.3 L303.3 308.3 L315.0 312.0 L329.3 314.0 L354.3 313.0 L371.3 310.3 L382.7 307.3 L390.7 304.3 L393.0 302.7 L392.7 249.7 L385.7 252.7 L375.0 255.7 L361.3 257.0 L351.7 256.7 L346.3 255.3 L341.0 252.3 L335.0 246.0 L332.0 240.0 L330.3 231.0 L330.3 150.3 L331.3 149.3 L391.0 149.3 L391.3 94.7 L331.7 94.7 L330.7 94.0 L330.0 73.0 L330.0 35.0 L329.3 31.0ZM1233.7 3.0 L1227.0 6.3 L1221.3 10.7 L1216.0 16.7 L1212.0 24.3 L1210.0 31.3 L1209.7 42.0 L1211.0 49.0 L1214.7 57.7 L1220.0 64.7 L1226.3 70.0 L1233.3 73.7 L1241.7 76.3 L1246.3 77.0 L1256.3 77.0 L1266.3 75.0 L1275.0 71.0 L1279.3 68.0 L1285.3 62.0 L1288.7 57.0 L1291.7 50.0 L1292.7 45.7 L1293.3 36.0 L1291.7 26.3 L1288.7 19.3 L1284.3 13.3 L1279.3 8.7 L1275.0 5.7 L1265.3 1.7 L1257.0 0.0 L1246.3 0.0 L1241.7 0.7Z';
+const ATT_W = 1836.7, ATT_H = 314.3;
+
+const LOGO_SWASH = 'M1297.63 203.139L1295.37 199.379C1306.9 191.357 1320.94 185.09 1337.49 180.578C1354.03 175.564 1371.83 173.058 1390.88 173.058C1421.97 173.058 1447.28 178.071 1466.84 188.098C1486.89 198.126 1501.68 211.412 1511.21 227.957C1521.24 244.502 1526.25 262.3 1526.25 281.352C1526.25 299.401 1521.74 317.7 1512.71 336.251C1503.69 354.801 1490.4 371.847 1472.85 387.389C1455.81 402.932 1434.25 415.466 1408.18 424.991C1382.61 434.016 1352.78 438.528 1318.69 438.528C1264.54 438.528 1219.42 429.754 1183.32 412.207C1147.72 394.659 1120.9 371.596 1102.85 343.019C1084.8 313.94 1075.78 283.106 1075.78 250.518C1075.78 222.442 1082.54 194.115 1096.08 165.537C1109.62 136.458 1129.92 109.886 1157 85.8209C1184.57 61.7556 1219.17 42.4532 1260.78 27.9137C1302.89 12.8729 1352.53 5.35245 1409.68 5.35245C1448.29 5.35245 1486.39 10.6168 1523.99 21.1454C1562.1 31.6739 1599.95 45.2106 1637.55 61.7556C1675.15 77.7991 1712.76 95.0961 1750.36 113.646C1788.46 132.197 1826.31 149.744 1863.92 166.289C1901.52 182.333 1939.37 195.619 1977.47 206.147C2015.58 216.676 2053.68 221.94 2091.78 221.94C2133.9 221.94 2169.75 214.42 2199.33 199.379C2228.91 184.338 2247.71 164.033 2255.73 138.464L2260.99 139.216C2252.97 166.289 2233.67 187.597 2203.09 203.139C2173 218.681 2135.65 226.453 2091.03 226.453C2053.93 226.453 2017.08 221.94 1980.48 212.916C1943.88 203.39 1907.28 191.357 1870.68 176.818C1834.59 162.278 1797.99 146.987 1760.89 130.943C1723.79 114.398 1686.18 98.8562 1648.08 84.3168C1609.98 69.7773 1571.12 57.9954 1531.51 48.9709C1491.91 39.445 1451.3 34.6821 1409.68 34.6821C1362.55 34.6821 1318.94 40.4477 1278.83 51.979C1239.22 63.009 1204.63 78.5511 1175.05 98.6056C1145.47 118.66 1122.4 142.475 1105.86 170.049C1089.81 197.123 1081.79 226.954 1081.79 259.542C1081.79 293.134 1091.82 323.215 1111.87 349.787C1132.43 375.858 1160.51 396.414 1196.1 411.455C1232.2 426.495 1273.31 434.016 1319.44 434.016C1357.04 434.016 1391.13 427.248 1421.72 413.711C1452.3 400.174 1476.61 381.874 1494.66 358.812C1512.71 335.248 1521.74 309.428 1521.74 281.352C1521.74 249.766 1509.7 224.447 1485.64 205.395C1462.07 186.344 1430.49 176.818 1390.88 176.818C1372.33 176.818 1354.78 179.074 1338.24 183.586C1322.2 188.098 1308.66 194.616 1297.63 203.139ZM1093.83 749.873C1138.45 749.873 1180.31 743.105 1219.42 729.568C1258.52 715.53 1295.37 696.729 1329.97 673.165C1364.56 649.1 1397.4 622.026 1428.48 591.944C1459.57 561.863 1489.4 530.277 1517.98 497.187C1546.55 463.596 1574.38 430.506 1601.45 397.918C1628.53 364.828 1655.1 333.994 1681.17 305.417C1698.72 286.365 1716.77 270.071 1735.32 256.534C1753.87 242.997 1770.66 231.968 1785.7 223.444H1824.06C1812.02 225.951 1797.74 231.215 1781.19 239.237C1764.65 247.259 1747.85 257.286 1730.8 269.319C1714.26 281.352 1699.22 294.888 1685.68 309.929C1660.61 337.003 1637.8 365.831 1617.25 396.414C1597.19 426.997 1577.39 458.081 1557.83 489.667C1538.78 520.751 1518.23 551.334 1496.17 581.416C1474.61 611.498 1449.79 639.824 1421.72 666.397C1380.6 705.503 1332.47 734.832 1277.32 754.385C1222.68 774.44 1165.27 784.467 1105.11 784.467C1043.94 784.467 992.801 775.443 951.69 757.394C911.079 739.345 880.496 714.778 859.941 683.694C839.385 652.108 829.107 616.762 829.107 577.656C829.107 550.081 836.126 523.007 850.164 496.435C864.202 469.863 884.257 446.049 910.327 424.991C936.899 403.433 968.736 386.387 1005.84 373.853C1042.94 360.817 1084.3 354.3 1129.92 354.3C1176.55 354.3 1214.4 360.567 1243.48 373.101C1273.06 385.635 1294.87 401.929 1308.91 421.983C1322.95 441.536 1329.97 462.593 1329.97 485.155C1329.97 504.708 1324.7 524.511 1314.17 544.566C1304.15 564.119 1289.11 582.419 1269.05 599.465C1249 616.01 1224.43 629.296 1195.35 639.323C1166.27 649.35 1133.18 654.364 1096.08 654.364C1063.99 654.364 1038.42 650.604 1019.37 643.083C1000.32 635.062 986.534 625.034 978.011 613.002C969.488 600.468 965.226 587.683 965.226 574.648C965.226 558.604 973.248 541.808 989.292 524.261C1005.34 506.713 1029.4 491.923 1061.49 479.89C1094.08 467.356 1134.69 461.089 1183.32 461.089C1224.93 461.089 1263.29 466.103 1298.38 476.13C1333.98 485.656 1364.81 499.443 1390.88 517.492C1417.45 535.541 1438.01 556.849 1452.55 581.416C1467.59 605.983 1475.11 633.056 1475.11 662.636C1475.11 689.71 1468.09 718.287 1454.05 748.369C1440.52 778.952 1418.96 807.279 1389.38 833.35C1359.8 859.922 1321.69 881.48 1275.07 898.025C1228.94 914.57 1173.54 922.843 1108.87 922.843C1044.69 922.843 986.033 914.319 932.889 897.273C879.744 880.227 833.619 856.162 794.513 825.077C755.908 793.993 726.077 757.143 705.02 714.527C683.963 671.912 673.434 625.034 673.434 573.896C673.434 522.757 684.214 475.879 705.772 433.264C726.829 390.648 756.66 353.798 795.265 322.714C834.371 291.128 880.496 266.812 933.641 249.766C986.785 232.72 1045.19 224.196 1108.87 224.196C1135.94 224.196 1163.51 226.453 1191.59 230.965C1220.17 235.477 1247.49 242.747 1273.56 252.774C1299.63 262.3 1322.7 274.583 1342.75 289.624C1362.81 304.163 1378.1 321.962 1388.63 343.019L1384.11 344.523C1373.58 323.967 1358.54 306.42 1338.99 291.88C1319.44 277.341 1296.88 265.559 1271.31 256.534C1245.74 247.008 1218.91 239.989 1190.84 235.477C1163.26 230.965 1135.94 228.709 1108.87 228.709C1045.69 228.709 987.788 237.232 935.145 254.278C882.502 270.823 836.878 294.638 798.273 325.722C760.17 356.305 730.59 392.654 709.532 434.768C688.475 476.882 677.947 523.258 677.947 573.896C677.947 624.533 688.475 670.909 709.532 713.023C730.59 755.137 760.17 791.486 798.273 822.069C836.878 852.652 882.502 876.216 935.145 892.761C987.788 909.807 1045.69 918.33 1108.87 918.33C1173.04 918.33 1227.94 910.058 1273.56 893.513C1319.19 877.469 1356.54 856.412 1385.62 830.341C1414.7 804.271 1436 776.445 1449.54 746.865C1463.58 717.285 1470.6 689.208 1470.6 662.636C1470.6 633.557 1463.33 607.236 1448.79 583.672C1434.25 559.607 1413.69 538.8 1387.12 521.253C1361.05 503.705 1330.47 490.168 1295.37 480.642C1260.78 471.117 1223.18 466.354 1182.57 466.354C1134.94 466.354 1095.33 472.37 1063.74 484.403C1032.16 495.934 1008.59 509.972 993.052 526.517C977.51 543.062 969.739 558.855 969.739 573.896C969.739 586.43 973.75 598.462 981.771 609.993C990.294 621.525 1003.83 631.051 1022.38 638.571C1040.93 646.091 1065.5 649.852 1096.08 649.852C1132.18 649.852 1164.27 644.838 1192.34 634.811C1220.92 624.784 1244.99 611.748 1264.54 595.705C1284.59 579.661 1299.63 561.863 1309.66 542.31C1320.19 522.757 1325.45 503.705 1325.45 485.155C1325.45 463.095 1318.43 442.539 1304.4 423.487C1290.86 404.436 1269.55 388.893 1240.47 376.861C1211.9 364.828 1175.05 358.812 1129.92 358.812C1084.8 358.812 1043.94 365.329 1007.34 378.365C971.243 390.899 940.158 407.694 914.088 428.752C888.017 449.809 867.962 473.373 853.924 499.443C840.388 525.013 833.619 551.084 833.619 577.656C833.619 617.765 845.15 650.604 868.213 676.173C891.777 701.742 923.112 720.544 962.218 732.576C1001.83 744.107 1045.69 749.873 1093.83 749.873Z';
+
+/* ===== helpers ===== */
+const TAU = Math.PI * 2, PERIOD = 8, STILL_T = 2.4;
+const DARK = '#141414', YEL = '#fff383';
+const $ = (s, r = document) => r.querySelector(s);
+const cl = (v, a, b) => Math.max(a, Math.min(b, v));
+const ease = (u) => 0.5 - 0.5 * Math.cos(Math.PI * cl(u, 0, 1));
+const mulberry32 = (a) => () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+const THEMES = {
+  yellow: { name: 'Yellow', bg: '#fff383', fg: '#141414', accent: '#fff383', paper: '#faf4de' },
+  ink:    { name: 'Ink',    bg: '#141414', fg: '#fff383', accent: '#fff383', paper: '#faf4de' },
+  cream:  { name: 'Cream',  bg: '#faf4de', fg: '#141414', accent: '#fff383', paper: '#ffffff' },
+};
+const FMT = {
+  landscape: [2000, 1125, '16:9 · 2000 × 1125'],
+  square:    [1600, 1600, '1:1 · 1600 × 1600'],
+  portrait:  [1600, 2000, '4:5 · 1600 × 2000'],
+  story:     [1125, 2000, '9:16 · 1125 × 2000'],
+};
+const SHAPE_DEFAULTS = { arch: 'Early Bird', circle: 'Speaker', scallop: 'Sold Out', hexagon: 'Workshop', shield: 'VIP' };
+/* badge names: always one line, Title Case (short all-caps words like VIP stay as typed) */
+const titleCase = (str) => String(str || '').replace(/\s+/g, ' ').trim().split(' ').map((w) => (w && w === w.toUpperCase() && w.length <= 4 ? w : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())).join(' ');
+const SHAPE_RATIO = { arch: 0.76, circle: 1, scallop: 1, hexagon: 1.1, shield: 0.84 };
+
+const S = {
+  tpl: 'headline', fmt: 'landscape', theme: 'yellow', seed: 7,
+  headline: 'Thread 2026\nin under\n10 minutes', sub: 'The SMS marketing conference', bHeadline: 'Tickets\non sale\nnow', bSub: 'Pick your pass for Thread 2026', date: 'May 12–14 · New York',
+  chip: 'Keynote', speaker: 'Maya Chen', role: 'VP of Growth, Brand Co.', talk: 'What texting taught us about talking to customers',
+  swashT: true, badgeShape: 'arch', badgeText: SHAPE_DEFAULTS.arch, showBadge: true, badgeCount: 4,
+  panelMode: 'photos', barOn: true, callig: false, photoFilter: 'color', photoCount: 2, weight: 5, lines: true, anim: true,
+};
+
+/* ===== logo paths ===== */
+const pAtt = new Path2D(LOGO_ATT), pSwash = new Path2D(LOGO_SWASH), pWord = new Path2D(LOGO_WORD);
+
+function fillStroke(ctx, path, color, lw) {
+  ctx.fillStyle = color; ctx.strokeStyle = color; ctx.lineJoin = 'round'; ctx.lineWidth = lw;
+  ctx.fill(path); ctx.stroke(path);
+}
+/* the swash "T": bbox 1587 x 918 at its own scale k, top-left at x,y */
+function drawSwash(ctx, x, y, k, color, rot) {
+  ctx.save();
+  const w = 1587 * k, h = 918 * k;
+  ctx.translate(x + w / 2, y + h / 2); if (rot) ctx.rotate(rot); ctx.translate(-w / 2, -h / 2);
+  ctx.scale(k, k); ctx.translate(-673, -5);
+  fillStroke(ctx, pSwash, color, 10.5);
+  ctx.restore();
+}
+/* swash + wordmark, top-left at x,y; width = 2485 k */
+function drawThreadLogo(ctx, x, y, k, color) {
+  ctx.save(); ctx.translate(x - 673 * k, y - 5 * k); ctx.scale(k, k);
+  fillStroke(ctx, pSwash, color, 10.5); fillStroke(ctx, pWord, color, 10.2);
+  ctx.restore();
+}
+function drawAttentive(ctx, x, y, w, color) {
+  const k = w / ATT_W;
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.fillStyle = color; ctx.fill(pAtt, 'evenodd'); ctx.restore();
+}
+
+/* ===== text ===== */
+const serifFont = (size, it) => (it ? 'italic ' : '') + size + "px 'Instrument Serif', Georgia, serif";
+const sansFont = (size, wt) => (wt || 600) + ' ' + size + "px Inter, 'Helvetica Neue', Arial, sans-serif";
+const setLS = (ctx, px) => { if ('letterSpacing' in ctx) ctx.letterSpacing = px + 'px'; };
+function parseLines(s) {
+  const out = s.split('\n').map((l) => l.trim()).filter(Boolean).slice(0, 5).map((l) => { const m = /^\*(.+)\*$/.exec(l); return m ? { s: m[1], it: true } : { s: l, it: false }; });
+  return out.length ? out : [{ s: ' ', it: false }];
+}
+/* the headline voice of the original post: tight tracking, stretched 16% wide */
+function measureSlide(ctx, str, size, it) {
+  ctx.save(); ctx.font = serifFont(size, it); setLS(ctx, -3 * size / 172);
+  const w = ctx.measureText(str).width * 1.16; ctx.restore(); return w;
+}
+function slide(ctx, str, x, y, size, it, color) {
+  ctx.save(); ctx.font = serifFont(size, it); ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = color;
+  setLS(ctx, -3 * size / 172); ctx.translate(x, y); ctx.scale(1.16, 1); ctx.fillText(str, 0, 0); ctx.restore();
+}
+function serifText(ctx, str, x, y, size, color, o = {}) {
+  ctx.save(); ctx.font = serifFont(size, o.it); ctx.fillStyle = color; ctx.textAlign = o.align || 'left'; ctx.textBaseline = 'alphabetic';
+  setLS(ctx, (o.ls || 0)); ctx.fillText(str, x, y); ctx.restore();
+}
+function sansText(ctx, str, x, y, size, color, o = {}) {
+  ctx.save(); ctx.font = sansFont(size, o.wt); ctx.fillStyle = color; ctx.textAlign = o.align || 'left'; ctx.textBaseline = 'alphabetic';
+  setLS(ctx, o.ls || 0); ctx.fillText(str, x, y); ctx.restore();
+}
+function wrapText(ctx, str, maxW) {
+  const out = []; let cur = '';
+  for (const w of str.split(/\s+/)) { const tt = cur ? cur + ' ' + w : w; if (ctx.measureText(tt).width > maxW && cur) { out.push(cur); cur = w; } else cur = tt; }
+  if (cur) out.push(cur); return out;
+}
+
+/* ===== calligraphy flourish =====
+   Hand-set control points, joined with a centripetal Catmull-Rom spline so the loops stay round, then drawn with a pen that
+   starts thick and thins out. Each stroke writes itself on, then un-writes from its tail. All timing repeats every PERIOD,
+   so an exported clip loops seamlessly. A left set and a mirrored right set are drawn, stacked when the area is tall. */
+const FDEFS = [
+  { w0: 15, w1: 3, taper: 0.45, pts: [[-20,200],[60,215],[200,238],[300,248],[370,270],[412,310],[405,350],[360,370],[320,350],[295,310]] },
+  { w0: 16, w1: 3, taper: 0.3, pts: [[-20,340],[100,360],[230,385],[380,415],[500,470],[570,540],[595,610],[570,670],[500,712],[430,700],[370,665],[310,600],[262,520],[228,420],[207,320],[203,230],[195,120],[165,55],[125,32],[92,60],[92,110],[130,150],[190,170],[260,172],[340,150],[405,117]] },
+  { w0: 13, w1: 3, taper: 0.3, pts: [[-20,432],[100,448],[200,468],[290,500],[360,550],[410,610],[425,665],[400,710],[340,745],[270,740],[245,712]] },
+  { w0: 14, w1: 3, taper: 0.45, pts: [[-20,535],[60,545],[140,568],[205,605],[238,660],[235,715],[195,745],[150,752],[115,730]] },
+  { w0: 3.5, w1: 3.5, taper: 1, pts: [[85,365],[100,450],[140,550],[215,680]] },
+  { w0: 3.5, w1: 3.5, taper: 1, pts: [[15,5],[32,50],[52,130],[68,230],[70,280]] },
+  { w0: 3, w1: 3, taper: 1, pts: [[-2,350],[8,430],[18,540]] },
+  { w0: 4, w1: 4, taper: 1, pts: [[5,650],[22,680],[20,715],[2,740]] },
+];
+const FN = 420, lerp = (a, b, t) => a + (b - a) * t;
+function buildStroke(def, fx, fy, fw) {
+  const p = def.pts, dense = [];
+  for (let i = 0; i < p.length - 1; i++) {
+    const P0 = p[Math.max(i - 1, 0)], P1 = p[i], P2 = p[i + 1], P3 = p[Math.min(i + 2, p.length - 1)];
+    const t0 = 0, t1 = t0 + Math.pow(Math.hypot(P1[0] - P0[0], P1[1] - P0[1]) || 1e-3, 0.5);
+    const t2 = t1 + Math.pow(Math.hypot(P2[0] - P1[0], P2[1] - P1[1]) || 1e-3, 0.5), t3 = t2 + Math.pow(Math.hypot(P3[0] - P2[0], P3[1] - P2[1]) || 1e-3, 0.5);
+    for (let k = 0; k < 24; k++) {
+      const t = lerp(t1, t2, k / 24), pt = [0, 0];
+      for (let d = 0; d < 2; d++) {
+        const A1 = ((t1 - t) * P0[d] + (t - t0) * P1[d]) / (t1 - t0), A2 = ((t2 - t) * P1[d] + (t - t1) * P2[d]) / (t2 - t1), A3 = ((t3 - t) * P2[d] + (t - t2) * P3[d]) / (t3 - t2);
+        const B1 = ((t2 - t) * A1 + (t - t0) * A2) / (t2 - t0), B2 = ((t3 - t) * A2 + (t - t1) * A3) / (t3 - t1);
+        pt[d] = ((t2 - t) * B1 + (t - t1) * B2) / (t2 - t1);
+      }
+      dense.push(pt);
+    }
+  }
+  dense.push(p[p.length - 1]);
+  const cum = [0];
+  for (let i = 1; i < dense.length; i++) cum.push(cum[i - 1] + Math.hypot(dense[i][0] - dense[i - 1][0], dense[i][1] - dense[i - 1][1]));
+  const total = cum[cum.length - 1], out = []; let j = 0;
+  for (let i = 0; i < FN; i++) {
+    const sd = (i / (FN - 1)) * total; while (j < cum.length - 2 && cum[j + 1] < sd) j++;
+    const u = (sd - cum[j]) / (cum[j + 1] - cum[j] || 1), t = i / (FN - 1), sm = cl(t / def.taper, 0, 1), k = sm * sm * (3 - 2 * sm);
+    out.push({ x: fx(lerp(dense[j][0], dense[j + 1][0], u)), y: fy(lerp(dense[j][1], dense[j + 1][1], u)), w: lerp(def.w0, def.w1, k) * fw });
+  }
+  return out;
+}
+function strokeSpan(i, t) { const u = ((((t + i * 0.55) % PERIOD) + PERIOD) % PERIOD) / PERIOD; return [ease((u - 0.72) / 0.26), ease(u / 0.4)]; }
+function drawStroke(ctx, pts, a, b, t) {
+  const i0 = Math.floor(a * (FN - 1)), i1 = Math.ceil(b * (FN - 1)); if (i1 - i0 < 1) return;
+  const Lp = [], Rp = [];
+  for (let i = i0; i <= i1; i++) {
+    const p = pts[i], q = pts[Math.min(i + 1, FN - 1)], o = pts[Math.max(i - 1, 0)];
+    let dx = q.x - o.x, dy = q.y - o.y; const m = Math.hypot(dx, dy) || 1; dx /= m; dy /= m;
+    const h = p.w * (1 + 0.06 * Math.sin(2 * TAU * t / PERIOD + i * 0.12)) / 2;
+    Lp.push(p.x - dy * h, p.y + dx * h); Rp.push(p.x + dy * h, p.y - dx * h);
+  }
+  ctx.beginPath(); ctx.moveTo(Lp[0], Lp[1]);
+  for (let k = 2; k < Lp.length; k += 2) ctx.lineTo(Lp[k], Lp[k + 1]);
+  for (let k = Rp.length - 2; k >= 0; k -= 2) ctx.lineTo(Rp[k], Rp[k + 1]);
+  ctx.closePath(); ctx.fill();
+  const e = pts[i1], st = pts[i0];
+  ctx.beginPath(); ctx.arc(e.x, e.y, e.w / 2, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.arc(st.x, st.y, st.w / 2, 0, TAU); ctx.fill();
+}
+const flourCache = new Map();
+/* left set anchored to the left edge of the rect, mirrored set on the right; o: color, t, still, fw (pen scale), off (timing shift) */
+function flourish(ctx, x, y, w, h, o) {
+  const s = Math.min(h / 800, w * 0.55 / 600), copies = Math.max(1, Math.round(h / (800 * s))), space = h - 770 * s, step = copies > 1 ? space / (copies - 1) : space / 2;
+  const key = [x, y, w, h, o.fw].map((v) => Math.round(v * 100)).join('|'); let sets = flourCache.get(key);
+  if (!sets) {
+    if (flourCache.size > 40) flourCache.clear(); sets = [];
+    for (let c = 0; c < copies; c++) { const y0 = y + (copies > 1 ? c * step : step); sets.push([FDEFS.map((d) => buildStroke(d, (px) => x + px * s, (py) => y0 + py * s, o.fw)), FDEFS.map((d) => buildStroke(d, (px) => x + w - px * s, (py) => y0 + py * s, o.fw))]); }
+    flourCache.set(key, sets);
+  }
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.fillStyle = o.color;
+  sets.forEach((pair, c) => pair.forEach((set, side) => (o.side === 'R' && !side) ? 0 : set.forEach((pts, i) => { const [a, b] = o.still ? [0, 1] : strokeSpan(i, o.t + (o.off || 0) + c * 2.7); drawStroke(ctx, pts, a, b, o.t); })));
+  ctx.restore();
+}
+
+/* ===== photos ===== */
+const photoSrc = [null, null, null];           // user uploads (Image)
+const photoVer = [0, 0, 0];
+const photoCache = {};                           // processed canvases
+function placeholder(i) {
+  const c = document.createElement('canvas'); c.width = 600; c.height = 750; const x = c.getContext('2d');
+  const bgs = ['#fff383', '#faf4de', '#fff383'], skins = ['#c98e6a', '#8a5a3c', '#e8b996'], hairs = ['#2a1a12', '#141414', '#7b4a2a'], shirts = ['#141414', '#faf4de', '#141414'];
+  x.fillStyle = bgs[i]; x.fillRect(0, 0, 600, 750);
+  x.fillStyle = shirts[i]; x.beginPath(); x.ellipse(300, 790, 270, 250, 0, Math.PI, TAU); x.fill();
+  x.fillStyle = skins[i]; x.fillRect(262, 470, 76, 110);
+  if (i === 0) { x.fillStyle = hairs[i]; x.beginPath(); x.ellipse(300, 330, 150, 200, 0, 0, TAU); x.fill(); }
+  x.fillStyle = skins[i]; x.beginPath(); x.ellipse(300, 340, 100, 128, 0, 0, TAU); x.fill();
+  x.fillStyle = hairs[i];
+  if (i === 0) { x.beginPath(); x.ellipse(300, 250, 108, 70, 0, Math.PI, TAU); x.fill(); }
+  if (i === 1) { for (let k = 0; k < 9; k++) { x.beginPath(); x.arc(215 + k * 21, 232 + Math.abs(k - 4) * 6, 30, 0, TAU); x.fill(); } x.beginPath(); x.ellipse(300, 420, 86, 70, 0, 0, Math.PI); x.fill(); x.fillStyle = skins[i]; x.beginPath(); x.ellipse(300, 395, 60, 40, 0, 0, TAU); x.fill(); }
+  if (i === 2) { x.beginPath(); x.arc(300, 180, 44, 0, TAU); x.fill(); x.beginPath(); x.ellipse(300, 258, 106, 56, 0, Math.PI, TAU); x.fill(); }
+  x.fillStyle = DARK; x.beginPath(); x.arc(262, 345, 7, 0, TAU); x.arc(338, 345, 7, 0, TAU); x.fill();
+  x.strokeStyle = DARK; x.lineWidth = 6; x.lineCap = 'round'; x.beginPath(); x.arc(300, 372, 36, 0.25 * Math.PI, 0.75 * Math.PI); x.stroke();
+  return c;
+}
+const placeholders = [0, 1, 2].map(placeholder);
+function getPhoto(i) {
+  const key = i + '|' + S.photoFilter + '|' + photoVer[i];
+  if (photoCache[key]) return photoCache[key];
+  const src = photoSrc[i] || placeholders[i];
+  const sw = src.naturalWidth || src.width, sh = src.naturalHeight || src.height, k = Math.min(1, 900 / Math.max(sw, sh));
+  const c = document.createElement('canvas'); c.width = Math.round(sw * k); c.height = Math.round(sh * k);
+  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(src, 0, 0, c.width, c.height);
+  if (S.photoFilter !== 'color') try {
+    const d = x.getImageData(0, 0, c.width, c.height), px = d.data;
+    const lo = [20, 20, 20], hi = [255, 243, 131];
+    for (let p = 0; p < px.length; p += 4) {
+      let l = (0.299 * px[p] + 0.587 * px[p + 1] + 0.114 * px[p + 2]) / 255;
+      l = cl((l - 0.5) * 1.5 + 0.5, 0, 1);
+      if (S.photoFilter === 'bw') { px[p] = px[p + 1] = px[p + 2] = l * 255; }
+      else { px[p] = lo[0] + (hi[0] - lo[0]) * l; px[p + 1] = lo[1] + (hi[1] - lo[1]) * l; px[p + 2] = lo[2] + (hi[2] - lo[2]) * l; }
+    }
+    x.putImageData(d, 0, 0);
+  } catch (e) { /* tainted canvas on file://: show the photo as is */ }
+  return (photoCache[key] = c);
+}
+/* an outlined print: cream mat, dark outline, optional hard shadow */
+function photoFrame(ctx, i, cx, cy, w, h, rot, th, shadow) {
+  const img = getPhoto(i), mat = Math.max(8, w * 0.04), ol = Math.max(3, w * 0.014);
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+  if (shadow) { ctx.fillStyle = DARK; ctx.fillRect(-w / 2 - mat + shadow, -h / 2 - mat + shadow, w + 2 * mat, h + 2 * mat); }
+  ctx.fillStyle = th.paper; ctx.fillRect(-w / 2 - mat, -h / 2 - mat, w + 2 * mat, h + 2 * mat);
+  ctx.strokeStyle = DARK; ctx.lineWidth = ol; ctx.lineJoin = 'miter'; ctx.strokeRect(-w / 2 - mat, -h / 2 - mat, w + 2 * mat, h + 2 * mat);
+  ctx.save(); ctx.beginPath(); ctx.rect(-w / 2, -h / 2, w, h); ctx.clip();
+  const s = Math.max(w / img.width, h / img.height); ctx.drawImage(img, -img.width * s / 2, -img.height * s / 2, img.width * s, img.height * s);
+  ctx.restore(); ctx.lineWidth = ol * 0.6; ctx.strokeRect(-w / 2, -h / 2, w, h);
+  ctx.restore();
+}
+/* n prints tilted around a centre, like the podcast cover reference */
+/* the bar's other option: three badges in the same spots, the lead badge bleeding off the top and right edges */
+function barBadges(ctx, c, pr, t) {
+  const { land, fu, th } = c, order = ['arch', 'circle', 'scallop', 'hexagon', 'shield'].filter((x) => x !== S.badgeShape);
+  if (land) {
+    const L = [[0.55, 0.34, 0.6, 0.02], [0.26, 0.78, 0.36, -0.1], [0.9, 0.72, 0.4, 0.09]];
+    for (let i = L.length - 1; i >= 0; i--) { const q = L[i], shape = i ? order[i - 1] : S.badgeShape; drawBadge(ctx, th, shape, pr.x + pr.w * q[0], pr.y + pr.h * q[1] + 5 * fu * sway(t, i * 1.3), pr.h * q[2], q[3] + 0.015 * sway(t, i), i ? SHAPE_DEFAULTS[shape] : S.badgeText, 10 * fu); }
+    return;
+  }
+  const spec = [[0.95, 0.4, 0.07], [0.66, 0.5, -0.05], [0.54, 0.62, 0.04]], items = []; let left = 0;  // lead badge bleeds a sliver off the top and right, the rest step back left
+  for (let k = 0; k < 3; k++) { const shape = k ? order[k - 1] : S.badgeShape, bh = pr.h * spec[k][0], bw = bh * SHAPE_RATIO[shape], cx = k ? left - bw / 2 + bw * 0.22 : pr.x + pr.w - bw / 2 + bw * 0.08; left = cx - bw / 2; items.push([shape, cx, pr.y + pr.h * spec[k][1], bh, spec[k][2], k ? SHAPE_DEFAULTS[shape] : S.badgeText]); }
+  items.reverse().forEach((q, i) => drawBadge(ctx, th, q[0], q[1], q[2] + 5 * fu * sway(t, i * 1.3), q[3], q[4] + 0.015 * sway(t, i), q[5], 10 * fu));
+}
+function photoCluster(ctx, c, r, n, t, stack) {
+  if (stack) {  // wide, short bar: prints stand taller than the bar and poke out over its top edge
+    const sw2 = (k) => 0.012 * Math.sin(TAU * t / PERIOD + k * 1.7);
+    const spec = [[0.95, 0.38, 0.07], [0.68, 0.52, -0.05], [0.6, 0.62, 0.04]], items = []; let left = 0;  // lead print bleeds a sliver off the top and right, the rest step back left and overlap
+    for (let k = 0; k < n; k++) { const ph = r.h * spec[k][0], pw = ph * 0.8, cx = k ? left - pw / 2 + pw * 0.28 : r.x + r.w - pw / 2 + pw * 0.07; left = cx - pw / 2; items.push([n - 1 - k, cx, r.y + r.h * spec[k][1], pw, ph, spec[k][2]]); }
+    items.reverse().forEach((q, i) => photoFrame(ctx, q[0], q[1], q[2], q[3], q[4], q[5] + sw2(i), c.th, c.fu * 10));
+    return;
+  }
+  const sw = (k) => 0.012 * Math.sin(TAU * t / PERIOD + k * 1.7), base = Math.min(r.w * 0.8, r.h * 0.78);
+  const L = { 1: [[0.5, 0.5, 1.0, -0.06]], 2: [[0.34, 0.4, 0.82, -0.1], [0.68, 0.62, 0.74, 0.08]], 3: [[0.3, 0.34, 0.74, -0.09], [0.7, 0.4, 0.7, 0.07], [0.46, 0.76, 0.66, -0.03]] }[n];
+  if (!L) return;
+  L.forEach((p, k) => { const pw = base * p[2] * 0.72, ph = pw * 1.25; photoFrame(ctx, k, r.x + r.w * p[0], r.y + r.h * p[1], pw, ph, p[3] + sw(k), c.th, c.fu * 10); });
+}
+
+/* ===== badges ===== */
+function roundedPoly(p, pts, r) {
+  const n = pts.length, mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], m0 = mid(pts[n - 1], pts[0]);
+  p.moveTo(m0[0], m0[1]);
+  for (let i = 0; i < n; i++) { const a = pts[i], b = pts[(i + 1) % n], mm = mid(a, b); p.arcTo(a[0], a[1], mm[0], mm[1], r); }
+  p.closePath();
+}
+function badgePath(shape, x, y, w, h) {
+  const p = new Path2D(), cx = x + w / 2, cy = y + h / 2;
+  if (shape === 'arch') {
+    const r = w / 2; p.moveTo(x, y + r); p.arc(cx, y + r, r, Math.PI, 0); p.lineTo(x + w, y + h); p.lineTo(x, y + h); p.closePath();
+  } else if (shape === 'circle') p.ellipse(cx, cy, w / 2, h / 2, 0, 0, TAU);
+  else if (shape === 'scallop') {
+    const R = Math.min(w, h) / 2, n = 16;
+    for (let k = 0; k <= 360; k++) { const a = k / 360 * TAU, r = R * (0.925 + 0.075 * Math.abs(Math.cos(n * a / 2))); const X = cx + r * Math.cos(a), Y = cy + r * Math.sin(a); k ? p.lineTo(X, Y) : p.moveTo(X, Y); }
+    p.closePath();
+  } else if (shape === 'hexagon') { [[x + w * 0.25, y], [x + w * 0.75, y], [x + w, cy], [x + w * 0.75, y + h], [x + w * 0.25, y + h], [x, cy]].forEach((v, i) => (i ? p.lineTo(v[0], v[1]) : p.moveTo(v[0], v[1]))); p.closePath(); }
+  else { // shield
+    p.moveTo(x, y); p.lineTo(x + w, y); p.lineTo(x + w, y + h * 0.58);
+    p.bezierCurveTo(x + w, y + h * 0.84, cx + w * 0.2, y + h * 0.93, cx, y + h); p.bezierCurveTo(cx - w * 0.2, y + h * 0.93, x, y + h * 0.84, x, y + h * 0.58);
+    p.closePath();
+  }
+  return p;
+}
+function star(ctx, cx, cy, r) {
+  ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.42 : r; i ? ctx.lineTo(cx + rr * Math.cos(a), cy + rr * Math.sin(a)) : ctx.moveTo(cx + rr * Math.cos(a), cy + rr * Math.sin(a)); }
+  ctx.closePath(); ctx.fill();
+}
+/* a 3D calligraphic capital: yellow extrusion with hairline contours behind, the letter itself in heavy black on the front */
+let LETTER_FONT = "'Pinyon Script', 'Instrument Serif', serif";
+function drawLetter3D(ctx, ch, cx, cy, size, ink, side) {
+  ctx.save(); ctx.font = size + 'px ' + LETTER_FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; setLS(ctx, 0);
+  const m = ctx.measureText(ch), depth = size * 0.15, steps = Math.max(4, Math.round(depth / 6)), hair = Math.max(1, size * 0.004);
+  const x0 = cx - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2 - depth * 0.35, y0 = cy + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2 - depth * 0.35;
+  ctx.lineJoin = 'round'; ctx.strokeStyle = ink; ctx.fillStyle = side;
+  for (let k = steps; k >= 1; k--) { const o = depth * k / steps; ctx.lineWidth = hair; ctx.fillText(ch, x0 + o, y0 + o); ctx.strokeText(ch, x0 + o, y0 + o); }
+  ctx.fillStyle = ink; ctx.lineWidth = size * 0.034; ctx.fillText(ch, x0, y0); ctx.strokeText(ch, x0, y0);
+  ctx.restore();
+}
+/* h = badge height, centred on cx,cy. Emblem circle sits on the divider like the Commerce Council reference */
+function drawBadge(ctx, th, shape, cx, cy, h, rot, label, shadow) {
+  const w = h * SHAPE_RATIO[shape], x = -w / 2, y = -h / 2, ink = DARK, lw = h * 0.014;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+  if (shadow) { ctx.save(); ctx.translate(shadow, shadow); ctx.fillStyle = ink; ctx.fill(badgePath(shape, x, y, w, h)); ctx.restore(); }
+  ctx.fillStyle = th.accent; ctx.strokeStyle = ink; ctx.lineJoin = 'miter'; ctx.miterLimit = 10;
+  const outer = badgePath(shape, x, y, w, h); ctx.fill(outer); ctx.lineWidth = lw * 1.5; ctx.stroke(outer);
+  const d = h * 0.04; ctx.lineWidth = lw; ctx.stroke(badgePath(shape, x + d, y + d, w - 2 * d, h - 2 * d));
+  const ecy = y + h * 0.36, er = Math.min(h * 0.29, w * 0.4), dv = y + h * 0.665;
+  const first = (titleCase(label).match(/[A-Za-z0-9]/) || ['T'])[0].toUpperCase();
+  drawLetter3D(ctx, first, 0, ecy + h * 0.01, h * 0.54, ink, th.accent);
+  ctx.save(); ctx.clip(badgePath(shape, x + d, y + d, w - 2 * d, h - 2 * d)); ctx.beginPath(); ctx.moveTo(x, dv); ctx.lineTo(x + w, dv); ctx.lineWidth = lw; ctx.stroke(); ctx.restore();
+  ctx.fillStyle = ink; star(ctx, -w * 0.36, dv - h * 0.06, h * 0.032); star(ctx, w * 0.36, dv - h * 0.06, h * 0.032);
+  const lines = [titleCase(label)].filter(Boolean), fs0 = h * 0.12;
+  let fs = fs0; ctx.font = serifFont(fs, false); setLS(ctx, 0);
+  const maxW = w * (shape === 'shield' ? 0.58 : shape === 'circle' || shape === 'scallop' ? 0.66 : 0.78);
+  lines.forEach((l) => { const mw = ctx.measureText(l).width; if (mw > maxW) fs = Math.min(fs, fs0 * maxW / mw); });
+  const gap = fs * 1.0, top = dv + (y + h - dv) * (shape === 'shield' ? 0.34 : 0.43) - ((lines.length - 1) * gap) / 2;
+  lines.forEach((l, i) => serifText(ctx, l, 0, top + i * gap + fs * 0.34, fs, ink, { align: 'center' }));
+  ctx.restore();
+}
+
+/* ===== shared layout bits ===== */
+function hairline(ctx, c, i, x1, y1, x2, y2) {
+  const cycle = PERIOD, u = ((((c.t + i * 1.4) % cycle) + cycle) % cycle) / cycle;
+  let a = 0, b = 1;
+  if (!c.still) { if (u < 0.4) b = ease(u / 0.4); else if (u >= 0.6 && u < 0.95) a = ease((u - 0.6) / 0.35); else if (u >= 0.95) b = 0; }
+  if (b <= a) return;
+  ctx.strokeStyle = c.th.fg; ctx.lineWidth = Math.max(1.5, 2 * c.fu); ctx.lineCap = 'butt';
+  ctx.beginPath(); ctx.moveTo(x1 + (x2 - x1) * a, y1 + (y2 - y1) * a); ctx.lineTo(x1 + (x2 - x1) * b, y1 + (y2 - y1) * b); ctx.stroke();
+}
+function frameLines(ctx, c, v2) {
+  if (!S.lines) return; const { W, H, fu } = c;
+  hairline(ctx, c, 0, 131 * fu, 0, 131 * fu, H);
+  if (v2 != null) hairline(ctx, c, 1, v2, 0, v2, H);
+  hairline(ctx, c, 2, 0, 45 * fu, W, 45 * fu);
+  hairline(ctx, c, 3, 0, H - 47 * fu, W, H - 47 * fu);
+}
+function footer(ctx, c, x) {
+  const { W, H, fu, th } = c, cy = H - 142 * fu, aw = 270 * fu, ah = aw * ATT_H / ATT_W;
+  x = x == null ? 0.0975 * W : x;
+  drawAttentive(ctx, x, cy - ah / 2, aw, th.fg);
+  drawThreadLogo(ctx, x + 305 * fu, cy - 918 * 0.11 * fu / 2, 0.11 * fu, th.fg);
+}
+function ctxBase(W, H, t, still) { const th = THEMES[S.theme]; return { W, H, t, still, th, fu: Math.max(W / 2000, 0.7), land: W > H }; }
+function panelRect(c, pos) {
+  const { W, H, fu } = c;
+  if (c.land) return { x: W * 0.604, y: 45 * fu, w: W - W * 0.604, h: H - 92 * fu };
+  return pos === 'top' ? { x: 0, y: 45 * fu, w: W, h: H * 0.46 } : { x: 0, y: H * 0.6, w: W, h: H - 215 * fu - H * 0.6 };
+}
+function drawPanel(ctx, c, r, seed, plain) {
+  ctx.save(); ctx.fillStyle = c.th.accent; ctx.fillRect(r.x, r.y, r.w, r.h);
+  ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip();
+  if (!plain) flourish(ctx, r.x, r.y, r.w, r.h, { color: DARK, t: c.t, still: c.still, fw: 1.2 * S.weight / 5 * c.fu, off: seed * 0.9 });
+  ctx.restore();
+}
+function subLines(ctx, c, x, y, text) {
+  const { fu, th } = c; let yy = y; if (text == null) text = S.sub;
+  if (text) { sansText(ctx, text, x, yy, 46 * fu, th.fg, { wt: 500 }); yy += 64 * fu; }
+  return yy;
+}
+function footerDate(ctx, c, rightX) {
+  // 16:9: the footer row is cramped beside the logos, so the date goes at the top of the text column; stacked formats keep it bottom right
+  if (S.date) sansText(ctx, dateTxt(), c.land ? rightX + 20 * c.fu : rightX, c.land ? 45 * c.fu + 58 * c.fu : c.H - 142 * c.fu + 9 * c.fu, 24 * c.fu, c.th.fg, { wt: 700, ls: 4 * c.fu, align: 'right' });
+}
+const dateTxt = () => (S.date || '').toUpperCase();
+const sway = (t, ph) => Math.sin(TAU * t / PERIOD + ph);
+
+/* ===== templates ===== */
+/* autofit the original lock-up (swash T + stretched serif lines) into box; returns where the sub lines start */
+function headlineBlock(ctx, c, box, o) {
+  const { fu, th, t, W } = c, lines = parseLines(o.text != null ? o.text : S.headline), sw = S.swashT && /^T/i.test(lines[0].s);
+  const w100 = lines.map((l, i) => measureSlide(ctx, (i === 0 && sw) ? l.s.slice(1) : l.s, 100, l.it) / 100);
+  const subH = (o.sub != null ? o.sub : S.sub) ? 64 * fu : 0;
+  const mxMin = o.mx != null ? o.mx : 0.0985 * W, extra = sw ? 0.99 : 0, stackAt = (fs) => (lines.length - 1) * fs * 0.88 + 0.7 * fs + (sw ? 0.54 * fs : 0) + 124 * fu + subH;
+  let fs = o.maxFs;
+  for (; fs > 24; fs *= 0.97) {
+    const mx = Math.max(mxMin, extra * fs + 0.015 * W), right = Math.max(...w100.map((w, i) => (i === 0 && sw ? 0.53 : 0) + w)) * fs + mx;
+    if (right <= box.x + box.w && stackAt(fs) <= box.h) break;
+  }
+  const LH = 0.88, mx = Math.max(mxMin, extra * fs + 0.015 * W), top = box.y + (box.h - stackAt(fs)) / 2 + (sw ? 0.54 * fs : 0), b1 = top + 0.7 * fs, fl = (i) => 2 * fu * sway(t, i * 0.8 + 0);
+  if (sw) drawSwash(ctx, mx + 0.53 * fs - 1.52 * fs, b1 - 1.24 * fs + fl(0), fs * 0.285 / 172, th.fg, 0.012 * sway(t, 0));
+  lines.forEach((l, i) => slide(ctx, (i === 0 && sw) ? l.s.slice(1) : l.s, mx + (i === 0 && sw ? 0.53 * fs : 0), b1 + i * fs * LH + fl(i), fs, l.it, th.fg));
+  return { mx, fs, bottom: b1 + (lines.length - 1) * fs * LH + 36 * fu };
+}
+
+function tHeadline(ctx, c) {
+  const { W, H, fu, th, t, land } = c, pr = panelRect(c, 'bottom');
+  if (S.barOn) drawPanel(ctx, c, pr, S.seed, true);  // plain yellow bar (optional)
+  if (S.callig) {  // calligraphy in the bottom-right corner, kept inside the area above the footer so the date stays clear
+    const cr = land ? pr : { x: W * 0.1, y: pr.y - H * 0.2, w: W * 0.9, h: pr.h + H * 0.2 };  // bigger than the prints so it shows around them
+    ctx.save(); if (S.barOn && th.bg === DARK) { ctx.beginPath(); ctx.rect(pr.x, pr.y, pr.w, pr.h); ctx.clip(); }  // dark theme: keep it on the yellow bar
+    flourish(ctx, cr.x, cr.y, cr.w, cr.h, { color: S.barOn ? DARK : th.fg, t, still: c.still, fw: 1.2 * S.weight / 5 * fu, off: S.seed * 0.9, side: land ? null : 'R' });
+    ctx.restore();
+  }
+  const n = S.photoCount;
+  if (S.panelMode === 'badges') barBadges(ctx, c, pr, t);
+  else if (n) photoCluster(ctx, c, land ? { x: pr.x + pr.w * 0.04, y: pr.y - pr.h * 0.1, w: pr.w * 0.92, h: pr.h } : pr, n, t, !land);
+  frameLines(ctx, c, land ? pr.x : null);
+  if (!land && S.lines && S.barOn) { ctx.save(); ctx.strokeStyle = th.fg; ctx.lineWidth = Math.max(1.5, 2 * fu); ctx.beginPath(); ctx.moveTo(0, pr.y); ctx.lineTo(W, pr.y); ctx.stroke(); ctx.restore(); }
+  const box = land ? { x: 0, y: 100 * fu, w: pr.x - 60 * fu, h: H - 350 * fu } : { x: 0, y: 110 * fu, w: W - 0.06 * W, h: pr.y - 300 * fu };
+  const hb = headlineBlock(ctx, c, box, { maxFs: 172 * fu * (land ? 1 : 2) });
+  subLines(ctx, c, hb.mx, hb.bottom + 88 * fu);
+  footer(ctx, c); footerDate(ctx, c, land ? pr.x - 60 * fu : W - 0.0985 * W);
+}
+
+function tSpeaker(ctx, c) {
+  const { W, H, fu, th, t, land } = c, pr = panelRect(c, 'top');
+  drawPanel(ctx, c, pr, S.seed + 3);
+  const ph = pr.h * (land ? 0.56 : 0.74), pw = ph * 0.8;  // smaller on 16:9 (LinkedIn) so the print sits well inside the panel
+  photoFrame(ctx, 0, pr.x + pr.w / 2, pr.y + pr.h / 2 + 4 * sway(t, 0.4), pw, ph, -0.05 + 0.012 * sway(t, 0.2), th, 12 * fu);
+  if (S.showBadge) { const bh = land ? H * 0.3 : pr.h * 0.44, bw = bh * SHAPE_RATIO[S.badgeShape]; drawBadge(ctx, th, S.badgeShape, Math.min(pr.x + pr.w / 2 + pw * 0.62, W - bw / 2 - 36 * fu), pr.y + pr.h * (land ? 0.8 : 0.86) + 5 * sway(t, 1.2), bh, 0.1 + 0.015 * sway(t, 0.9), S.badgeText, 10 * fu); }
+  frameLines(ctx, c, land ? pr.x : null);
+  const mx = 0.0985 * W, rightB = land ? pr.x - 60 * fu : W - mx, topY = land ? 100 * fu : pr.y + pr.h + 60 * fu, botY = H - 250 * fu;
+  // tag = the outlined REGISTER NOW button from the site: sharp corners, hairline stroke, tracked bold capitals
+  const tagFs = 22 * fu, tagSp = 4 * fu, tagH = 58 * fu, tagPad = 30 * fu, tagFont = 'bold ' + tagFs + 'px Helvetica, Arial, sans-serif';
+  ctx.save(); ctx.font = tagFont; setLS(ctx, tagSp);
+  const tag = (S.chip || '').toUpperCase(), tw = ctx.measureText(tag).width - tagSp + 2 * tagPad; ctx.restore();
+  const nameLines = [S.speaker.trim() || ' '];  // the name always sits on one line
+  const w100 = nameLines.map((s) => measureSlide(ctx, s, 100, false) / 100);
+  ctx.save(); ctx.font = serifFont(60 * fu, true);
+  const talk = (S.talk ? wrapText(ctx, S.talk, rightB - mx) : []).slice(0, 3); ctx.restore();
+  const extraH = (S.chip ? 100 * fu : 0) + (S.role ? 150 * fu : 0) + talk.length * 62 * fu + 40 * fu;
+  let fs = 300 * fu * (land ? 0.8 : 1);
+  for (; fs > 30; fs *= 0.97) { if (Math.max(...w100) * fs + mx <= rightB && (nameLines.length - 1) * fs + 0.7 * fs + extraH <= botY - topY) break; }
+  const stack = (nameLines.length - 1) * fs + 0.7 * fs + extraH;
+  let y = topY + Math.max(0, (botY - topY - stack) / 2);
+  if (S.chip) {
+    ctx.save(); ctx.strokeStyle = th.fg; ctx.lineWidth = Math.max(1.5, 2 * fu); ctx.lineJoin = 'miter'; ctx.strokeRect(mx + 1, y + 1, tw - 2, tagH - 2);
+    ctx.fillStyle = th.fg; ctx.font = tagFont; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; setLS(ctx, tagSp); ctx.fillText(tag, mx + tagPad, y + tagH / 2 + tagFs * 0.375); ctx.restore();
+    if (S.date) { ctx.save(); ctx.fillStyle = th.fg; ctx.font = tagFont; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; setLS(ctx, tagSp); ctx.fillText(dateTxt(), mx + tw + 30 * fu, y + tagH / 2 + tagFs * 0.375); ctx.restore(); }  // same type as the tag
+    y += 100 * fu;
+  }
+  y += 0.7 * fs;
+  nameLines.forEach((s, i) => slide(ctx, s, mx, y + i * fs + 2 * fu * sway(t, i * 0.8), fs, false, th.fg));
+  y += (nameLines.length - 1) * fs + 62 * fu;
+  if (S.role) { y += 40 * fu; sansText(ctx, S.role, mx, y, 38 * fu, th.fg, { wt: 600 }); y += 78 * fu; }
+  talk.forEach((l, i) => serifText(ctx, l, mx, y + 54 * fu + i * 62 * fu, 60 * fu, th.fg, { it: true }));
+  y += talk.length * 62 * fu + 40 * fu;
+  footer(ctx, c);
+}
+
+function tBadges(ctx, c) {
+  const { W, H, fu, th, t, land } = c, pr = panelRect(c, 'bottom');
+  frameLines(ctx, c, land ? pr.x : null);
+  const box = land ? { x: 0, y: 100 * fu, w: pr.x - 60 * fu, h: H - 350 * fu } : { x: 0, y: 110 * fu, w: W - 0.06 * W, h: pr.y - 150 * fu };
+  const hb = headlineBlock(ctx, c, box, { maxFs: 172 * fu * (land ? 1 : 2), text: S.bHeadline, sub: S.bSub });
+  subLines(ctx, c, hb.mx, hb.bottom + 88 * fu, S.bSub);
+  footer(ctx, c); footerDate(ctx, c, land ? pr.x - 60 * fu : W - 0.0985 * W);
+  // the badge cluster, pushed to the right; the chosen shape leads and one badge bleeds slightly off the right edge
+  const n = cl(S.badgeCount, 3, 5), order = ['arch', 'circle', 'scallop', 'hexagon', 'shield'].filter((x) => x !== S.badgeShape);
+  let L, base, X, Y;
+  if (land) {
+    base = Math.min(pr.h, pr.w * 1.05);
+    L = { 3: [[0.56, 0.4, 0.66, 0.02], [0.3, 0.8, 0.38, -0.1], [0.97, 0.7, 0.42, 0.09]],
+      4: [[0.54, 0.36, 0.6, 0.02], [0.98, 0.2, 0.34, 0.1], [0.24, 0.78, 0.38, -0.1], [0.74, 0.8, 0.4, 0.07]],
+      5: [[0.5, 0.34, 0.52, 0.02], [0.98, 0.18, 0.32, 0.1], [0.2, 0.74, 0.34, -0.1], [0.54, 0.82, 0.3, 0.05], [0.93, 0.62, 0.3, -0.08]] }[n];
+    X = (fx) => pr.x + pr.w * fx; Y = (fy) => pr.y + pr.h * fy;
+  } else {
+    const ar = { y: H * 0.5, h: H - 215 * fu - H * 0.5 }; base = ar.h;
+    L = { 3: [[0.68, 0.52, 0.8, 0.02], [0.4, 0.8, 0.46, -0.1], [0.97, 0.2, 0.5, 0.1]],
+      4: [[0.66, 0.5, 0.74, 0.02], [0.38, 0.82, 0.44, -0.1], [0.97, 0.2, 0.5, 0.1], [0.93, 0.84, 0.4, 0.07]],
+      5: [[0.64, 0.46, 0.66, 0.02], [0.36, 0.8, 0.42, -0.1], [0.97, 0.18, 0.46, 0.1], [0.9, 0.82, 0.4, 0.06], [0.4, 0.2, 0.34, 0.08]] }[n];
+    X = (fx) => W * fx; Y = (fy) => ar.y + ar.h * fy;
+  }
+  L.forEach((p, i) => {
+    const shape = i ? order[i - 1] : S.badgeShape, bh = base * p[2] * (land ? 1 : 1.18);
+    drawBadge(ctx, th, shape, X(p[0]), Y(p[1]) + 6 * fu * sway(t, i * 1.3), bh, p[3] + 0.015 * sway(t, i), i ? SHAPE_DEFAULTS[shape] : S.badgeText, 10 * fu);
+  });
+}
+
+function tPattern(ctx, c) {
+  const { W, H, fu, th, t, land } = c;
+  flourish(ctx, 0, 45 * fu, W, H - 92 * fu, { color: th.fg, t, still: c.still, fw: 1.2 * S.weight / 5 * fu, off: S.seed * 0.9 });
+  // plate in the middle: sharp corners, the same hairline weight as the frame
+  const pw = W * (land ? 0.4 : 0.66), k = pw * 0.76 / 2485, logoH = 918 * k, pad = pw * 0.12;
+  const lines = [S.sub, dateTxt()].filter(Boolean), ph = pad * 2 + logoH + lines.length * 60 * fu + (lines.length ? 60 * fu : 0);
+  const px = W / 2 - pw / 2, py = H / 2 - ph / 2 + 5 * sway(t, 0.7);
+  ctx.save(); ctx.fillStyle = th.bg; ctx.strokeStyle = th.fg; ctx.lineWidth = Math.max(1.5, 2 * fu); ctx.lineJoin = 'miter';
+  ctx.fillRect(px, py, pw, ph); ctx.strokeRect(px, py, pw, ph); ctx.restore();
+  drawThreadLogo(ctx, W / 2 - 2485 * k / 2, py + pad, k, th.fg);
+  lines.forEach((l, i) => sansText(ctx, l, W / 2, py + pad + logoH + 86 * fu + i * 60 * fu, 42 * fu, th.fg, { wt: i ? 700 : 500, align: 'center', ls: i ? 3 * fu : 0 }));
+  frameLines(ctx, c, W - 131 * fu);
+}
+
+const TPL = { headline: tHeadline, speaker: tSpeaker, badges: tBadges, pattern: tPattern };
+function render(ctx, W, H, t, still) {
+  const c = ctxBase(W, H, t, still);
+  ctx.save(); ctx.fillStyle = c.th.bg; ctx.fillRect(0, 0, W, H);
+  TPL[S.tpl](ctx, c); ctx.restore();
+}
+
+
+/* =====================================================================
+   Thread 2026 Brand Guidelines: the site. Everything above this line is the Conference Post Generator's own
+   drawing code (logo, calligraphy, prints, badges, templates), so each specimen below is rendered by the same
+   engine that makes the posts.
+   ===================================================================== */
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HP = new URLSearchParams(location.hash.slice(1));
+const frozen = HP.has('t') ? +HP.get('t') : null;      // #t=2.4 freezes every animation at 2.4 s (handy for stills)
+const withS = (o, f) => { const keep = {}; for (const k in o) { keep[k] = S[k]; S[k] = o[k]; } try { return f(); } finally { for (const k in keep) S[k] = keep[k]; } };
+const POST = { tpl: 'headline', photoCount: 2, panelMode: 'photos', barOn: true, callig: false, photoFilter: 'color', lines: true, swashT: true, weight: 5, seed: 7, anim: true };
+let toastT; function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 1700); }
+function chipGroup(sel, init, cb) {
+  const g = $(sel), set = (v) => { $$('[data-v]', g).forEach((b) => { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); cb(v); };
+  g.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) set(b.dataset.v); }); set(init); return set;
+}
+function toggle(sel, init, cb) {
+  const b = $(sel), set = (on) => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); cb(on); };
+  b.addEventListener('click', () => set(!b.classList.contains('on'))); set(init); return set;
+}
+function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+
+/* ---------- logo svgs (the same paths the generator draws) ---------- */
+const svgPath = (d) => '<path d="' + d + '" fill="currentColor" stroke="currentColor" stroke-width="10.5" stroke-linejoin="round"/>';
+$$('svg.sw').forEach((s) => { s.setAttribute('viewBox', '673 5 1587 918'); s.innerHTML = svgPath(LOGO_SWASH); });
+$$('svg.wm').forEach((s) => { s.setAttribute('viewBox', '673 5 2485 918'); s.innerHTML = svgPath(LOGO_SWASH) + svgPath(LOGO_WORD); });
+
+/* ---------- photos: the same three portraits as the generator ---------- */
+['thread-photos/p1.jpg', 'thread-photos/p2.jpg', 'thread-photos/p3.jpg'].forEach((u, i) => { const im = new Image(); im.onload = () => { photoSrc[i] = im; photoVer[i]++; surfaces.forEach((s) => (s.dirty = true)); }; im.src = u; });
+
+/* ---------- canvas surfaces: one shared loop, only the visible ones draw ---------- */
+const surfaces = []; let clock = 0, last = performance.now();
+const io = new IntersectionObserver((es) => es.forEach((e) => { const s = e.target._s; s.vis = e.isIntersecting; if (s.vis) { s.fit(); s.dirty = true; } }), { rootMargin: '140px' });
+function surface(cv, o) {
+  const s = { cv, ctx: cv.getContext('2d'), W: o.W, H: o.H, o, vis: false, dirty: true, k: 1 };
+  s.home = !!cv.closest('#home');
+  s.fit = () => { const r = cv.getBoundingClientRect(); if (!r.width) return; const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(r.width * dpr), h = Math.round(w * s.H / s.W); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } s.k = cv.width / s.W; s.dirty = true; };
+  s.size = (W, H) => { s.W = W; s.H = H; cv.style.aspectRatio = W + '/' + H; s.fit(); };
+  cv.style.aspectRatio = s.W + '/' + s.H; cv._s = s; surfaces.push(s); io.observe(cv); s.fit(); return s;
+}
+function loop(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now; if (!reduce) clock += dt;
+  for (const s of surfaces) {
+    if (!s.vis || (s.home && !homeOn)) continue; const o = s.o, own = !!o.clock;
+    const t = frozen != null ? frozen : own ? o.clock(dt) : reduce ? STILL_T : clock;
+    const animated = frozen == null && (own || (o.anim !== false && !reduce));
+    if (!animated && !s.dirty) continue;
+    s.ctx.setTransform(1, 0, 0, 1, 0, 0); s.ctx.clearRect(0, 0, s.cv.width, s.cv.height);
+    s.ctx.setTransform(s.k, 0, 0, s.k, 0, 0); o.draw(s.ctx, s.W, s.H, t, frozen == null && !animated); s.dirty = false;
+  }
+  requestAnimationFrame(loop);
+}
+addEventListener('resize', () => surfaces.forEach((s) => s.fit()));
+
+/* ---------- hero tiles and section panels ----------
+   The tile mosaic is the hero. Clicking a tile grows a copy of it to fill the stage, then the section fades in;
+   the Thread logo in the header shrinks it back into its slot. Nav links open (or replay) a section. */
+const app = $('#app'), home = $('#home'), links = $$('#links a'), panels = {};
+let cur = null, busy = false, homeOn = true;
+$$('#app > section.sec').forEach((sec) => { const P = document.createElement('div'); P.className = 'panel ' + ([...sec.classList].find((c) => c.startsWith('t-')) || ''); P.id = 'p-' + sec.id; app.insertBefore(P, sec); P.appendChild(sec); panels[sec.id] = P; });
+const rectOf = (id) => { const a = app.getBoundingClientRect(), t = $('.tile[data-sec="' + id + '"]'); if (t) { const b = t.getBoundingClientRect(); return { l: b.left - a.left, t: b.top - a.top, w: b.width, h: b.height }; } const w = a.width * 0.3, h = a.height * 0.3; return { l: (a.width - w) / 2, t: (a.height - h) / 2, w, h }; };
+const clipOf = (r) => 'inset(' + r.t + 'px ' + (app.clientWidth - r.l - r.w) + 'px ' + (app.clientHeight - r.t - r.h) + 'px ' + r.l + 'px)';
+const FULLCLIP = 'inset(0px 0px 0px 0px)';
+/* a plain block of the tile's colour; its clip-path grows from the tile to the whole stage, so nothing but colour has to move */
+function makeGhost(id) {
+  const t = $('.tile[data-sec="' + id + '"]'), g = document.createElement('div'); g.className = 'ghost'; g.setAttribute('aria-hidden', 'true');
+  g.style.background = t ? getComputedStyle(t).backgroundColor : getComputedStyle(panels[id]).backgroundColor; return g;
+}
+function showPanel(id, fade) {
+  const P = panels[id], sec = P.firstElementChild; P.classList.add('open'); P.scrollTop = 0; sec.classList.remove('in');
+  P.style.opacity = 1;
+  void sec.offsetWidth; sec.classList.add('in'); if (id === 'voice') { toneStarted = true; animTone(); }
+}
+function hidePanel(id) { const P = panels[id]; P.classList.remove('open'); P.firstElementChild.classList.remove('in'); }
+function markNav() { links.forEach((a) => a.classList.toggle('on', a.dataset.sec === cur)); $('#prog').style.transform = 'scaleX(0)'; if (cur) { try { history.replaceState(null, '', '#' + cur); } catch (e) {} const a = links.find((x) => x.dataset.sec === cur), c = $('#links'); if (a) c.scrollLeft = a.offsetLeft - c.clientWidth / 2 + a.offsetWidth / 2; } else { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} } }
+function openSec(id, instant) {
+  if (!panels[id] || busy) return;
+  if (id === cur) { const sec = panels[id].firstElementChild; sec.classList.remove('in'); void sec.offsetWidth; sec.classList.add('in'); if (id === 'voice') animTone(); return; }  // same link again: replay it
+  const prev = cur; cur = id; markNav();
+  if (instant) { if (prev) hidePanel(prev); showPanel(id); home.style.visibility = 'hidden'; homeOn = false; return; }
+  busy = true; homeOn = true; home.style.visibility = 'visible';
+  const g = makeGhost(id); g.style.transition = 'none'; g.style.clipPath = clipOf(rectOf(id)); g.style.opacity = 0; app.appendChild(g); g.getBoundingClientRect();
+  g.style.transition = ''; g.style.opacity = 1; g.style.clipPath = FULLCLIP;                       // 1. the colour grows to fill the stage
+  setTimeout(() => { if (prev) hidePanel(prev); showPanel(id); g.remove(); home.style.visibility = 'hidden'; homeOn = false; busy = false; }, 900);  // 2. same colour underneath, so the swap is invisible and the content fades up
+}
+function closeHome() {
+  if (!cur || busy) return; busy = true; const id = cur; cur = null; markNav(); homeOn = true;
+  panels[id].firstElementChild.classList.remove('in');                                             // 1. content fades out
+  setTimeout(() => {
+    home.style.visibility = 'visible'; const g = makeGhost(id); g.style.transition = 'none'; g.style.clipPath = FULLCLIP; app.appendChild(g); g.getBoundingClientRect();
+    hidePanel(id); g.style.transition = ''; g.style.clipPath = clipOf(rectOf(id));               // 2. the colour shrinks into its tile
+    setTimeout(() => { g.style.opacity = 0; }, 800); setTimeout(() => { g.remove(); busy = false; }, 1150);
+  }, 380);
+}
+links.forEach((a) => { a.dataset.sec = a.getAttribute('href').slice(1); });
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('.tile[data-sec], #links a, .site .logo, .gi .card svg'); if (!t) return;
+  e.preventDefault(); if (t.classList.contains('logo') || t.closest('.gi')) closeHome(); else openSec(t.dataset.sec);
+});
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeHome(); else if ((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.matches('.gi .card svg')) { e.preventDefault(); closeHome(); } });
+app.addEventListener('scroll', (e) => { const P = e.target; if (P.classList && P.classList.contains('panel')) $('#prog').style.transform = 'scaleX(' + Math.min(1, P.scrollTop / ((P.scrollHeight - P.clientHeight) || 1)) + ')'; }, true);
+
+/* ---------- intro grid ---------- */
+$('#gi').insertAdjacentHTML('beforeend', Array.from({ length: 42 }, (_, k) => '<i style="grid-area:' + (Math.floor(k / 6) + 1) + '/' + (k % 6 + 1) + '"></i>').join(''));
+
+/* ---------- mosaic tiles: a badge and a calligraphy loop, drawn live ---------- */
+surface($('#tBd'), { W: 500, H: 500, draw: (ctx, W, H, t) => drawBadge(ctx, THEMES.yellow, 'arch', W / 2, H / 2 + 4 * sway(t, 0.5), 400, 0.05 * sway(t, 0), 'Early Bird', 9) });
+surface($('#tMo'), { W: 800, H: 520, draw: (ctx, W, H, t, still) => flourish(ctx, 0, 0, W, H, { color: DARK, t, still, fw: 0.62, off: 2 }) });
+
+/* ---------- 01 framework ---------- */
+const FW = { tpl: 'headline', measure: true, lines: true };
+const MEASURE_RED = '#e5231b';  // measurements sit outside the yellow, ink and cream palette on purpose, so they read as annotation
+function plate(ctx, fu, th, txt, x, y, al) {
+  ctx.save(); ctx.setLineDash([]); ctx.font = '700 ' + 19 * fu + 'px Inter, Arial, sans-serif'; setLS(ctx, 3 * fu);
+  const w = ctx.measureText(txt).width + 22 * fu, h = 38 * fu, x0 = al === 'c' ? x - w / 2 : x;
+  ctx.fillStyle = MEASURE_RED; ctx.fillRect(x0, y - h / 2, w, h);
+  ctx.fillStyle = '#ffffff'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.fillText(txt, x0 + 11 * fu, y + 6.5 * fu); ctx.restore();
+}
+function measures(ctx, W, H, tpl) {
+  const fu = Math.max(W / 2000, 0.7), th = THEMES[S.theme], land = W > H;
+  ctx.save(); ctx.strokeStyle = MEASURE_RED; ctx.lineWidth = Math.max(1.5, 2 * fu); ctx.setLineDash([12 * fu, 9 * fu]);
+  const v = (x) => { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }, h = (y) => { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); };
+  v(0.0985 * W); if (land && tpl !== 'pattern') v(0.604 * W);
+  if (!FW.lines) { v(131 * fu); h(45 * fu); h(H - 47 * fu); }
+  ctx.restore();
+  ctx.save(); ctx.translate(131 * fu, H * 0.5); ctx.rotate(-Math.PI / 2); plate(ctx, fu, th, 'RAIL 131', 0, 0, 'c'); ctx.restore();
+  plate(ctx, fu, th, 'TOP 45', W * 0.36, 45 * fu, 'c'); plate(ctx, fu, th, 'BOTTOM 47', W * 0.36, H - 47 * fu, 'c');
+  plate(ctx, fu, th, 'TEXT MARGIN 9.85%', 0.0985 * W + 8 * fu, 72 * fu);
+  if (land && tpl !== 'pattern') plate(ctx, fu, th, 'PANEL 60.4%', 0.604 * W + 8 * fu, 72 * fu);
+}
+const fw = surface($('#fwCv'), { W: 2000, H: 1125, draw: (ctx, W, H, t, still) => withS({ ...POST, tpl: FW.tpl, lines: FW.lines, theme: 'yellow' }, () => { render(ctx, W, H, t, still); if (FW.measure) measures(ctx, W, H, FW.tpl); }) });
+chipGroup('#fwTpl', 'headline', (v) => { FW.tpl = v; fw.dirty = true; });
+chipGroup('#fwFmt', 'landscape', (v) => { fw.size(...FMT[v]); $('#fwDims').textContent = FMT[v][2] + '. Numbers are for a 2000 wide canvas and scale with the width.'; });
+toggle('#fwMeasure', true, (on) => { FW.measure = on; fw.dirty = true; });
+toggle('#fwLines', true, (on) => { FW.lines = on; fw.dirty = true; });
+
+/* ---------- 02 voice: the corporate to Thread dial ---------- */
+const VX = [
+  ['Tickets', 'We are pleased to announce that ticket sales for our upcoming event are now open.', 'Tickets on sale now.', 0],
+  ['Conference', 'Attendees will gain valuable insights into SMS marketing best practices from industry experts.', 'Thread 2026 in under 10 minutes.', 0],
+  ['Talk', 'Our keynote speaker will present on the topic of customer communication via text messaging.', 'What texting taught us about talking to customers.', 1],
+  ['Early bird', 'Register today to take advantage of our discounted early bird pricing structure.', 'Early birds, grab your pass.', 0],
+];
+let vi = 0, toneRaf = 0, toneStarted = false;
+function paintTone() {
+  const p = +$('#tone').value / 100, a = $('#vAfter'), b = $('#vBefore');
+  a.style.clipPath = 'inset(0 ' + (100 - p * 100) + '% 0 0)'; b.style.opacity = 1 - 0.65 * p; b.style.textDecoration = p > 0.5 ? 'line-through' : 'none';
+}
+function setVx(i) {
+  vi = i; $$('#vxs .chip').forEach((c, k) => { c.classList.toggle('on', k === i); c.setAttribute('aria-pressed', k === i); });
+  $('#vBefore').textContent = VX[i][1]; const a = $('#vAfter'); a.textContent = VX[i][2]; a.classList.toggle('i', !!VX[i][3]); paintTone();
+}
+function animTone() {
+  cancelAnimationFrame(toneRaf); if (reduce || frozen != null) { $('#tone').value = 100; paintTone(); return; }
+  const t0 = performance.now(), dur = 1500; $('#tone').value = 0; paintTone();
+  const step = (n) => { const u = Math.min(1, (n - t0) / dur); $('#tone').value = Math.round(ease(u) * 100); paintTone(); if (u < 1) toneRaf = requestAnimationFrame(step); };
+  toneRaf = requestAnimationFrame(step);
+}
+
+$('#vxs').innerHTML = VX.map((v, i) => '<button class="chip" data-i="' + i + '">' + v[0] + '</button>').join('');
+$('#vxs').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (b) { setVx(+b.dataset.i); toneStarted = true; animTone(); } });
+$('#tone').addEventListener('input', () => { cancelAnimationFrame(toneRaf); paintTone(); });
+setVx(0); if (reduce || frozen != null) { $('#tone').value = 100; paintTone(); }
+
+/* ---------- 03 logo ---------- */
+const LG = { kind: 'wordmark', theme: 'yellow', px: 300, clear: true }, LG_MIN = { wordmark: 120, monogram: 56, partner: 240 };
+const lgDims = (k, u) => (k === 'wordmark' ? { w: 2485 * u, h: 918 * u } : k === 'monogram' ? { w: 1587 * u, h: 918 * u } : { w: 578.35 * u, h: 101 * u });
+function lgDraw(ctx, kind, x, y, u, color) {
+  if (kind === 'wordmark') drawThreadLogo(ctx, x, y, u, color);
+  else if (kind === 'monogram') drawSwash(ctx, x, y, u, color, 0);
+  else { const aw = 270 * u, ah = aw * ATT_H / ATT_W, d = lgDims('partner', u); drawAttentive(ctx, x, y + d.h / 2 - ah / 2, aw, color); drawThreadLogo(ctx, x + 305 * u, y, 0.11 * u, color); }
+}
+const lg = surface($('#lgCv'), { W: 2000, H: 1000, anim: false, draw: (ctx, W, H) => {
+  const th = THEMES[LG.theme], css = lg.cv.getBoundingClientRect().width || 800, wU = LG.px * (W / css), d1 = lgDims(LG.kind, 1), u = wU / d1.w, d = lgDims(LG.kind, u);
+  ctx.fillStyle = th.bg; ctx.fillRect(0, 0, W, H);
+  const x = (W - d.w) / 2, y = (H - d.h) / 2; lgDraw(ctx, LG.kind, x, y, u, th.fg);
+  if (LG.clear) {
+    const c = d.h * 0.25, lw = 2, sq = (cx, cy) => { ctx.strokeRect(cx - c / 2, cy - c / 2, c, c); ctx.font = '700 ' + Math.max(12, c * 0.5) + "px Inter, Arial, sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('x', cx, cy + 1); };
+    ctx.save(); ctx.strokeStyle = th.fg; ctx.fillStyle = th.fg; ctx.lineWidth = lw * 1.6;
+    ctx.setLineDash([14, 10]); ctx.strokeRect(x - c, y - c, d.w + 2 * c, d.h + 2 * c); ctx.setLineDash([]); ctx.lineWidth = lw;
+    ctx.globalAlpha = 0.9; sq(x - c / 2, y + d.h / 2); sq(x + d.w + c / 2, y + d.h / 2); sq(x + d.w / 2, y - c / 2); sq(x + d.w / 2, y + d.h + c / 2); ctx.restore();
+  }
+  const mn = LG_MIN[LG.kind]; $('#lgSizeO').textContent = LG.px + ' px';
+  $('#lgWarn').textContent = LG.px < mn ? 'Too small. The minimum is ' + mn + ' px wide.' : 'Minimum width ' + mn + ' px';
+} });
+chipGroup('#lgKind', 'wordmark', (v) => { LG.kind = v; lg.dirty = true; });
+chipGroup('#lgTheme', 'yellow', (v) => { LG.theme = v; lg.dirty = true; });
+toggle('#lgClear', true, (on) => { LG.clear = on; lg.dirty = true; });
+$('#lgSize').addEventListener('input', (e) => { LG.px = +e.target.value; lg.dirty = true; });
+$$('#dont canvas').forEach((c) => {
+  const x = c.getContext('2d'), k = c.dataset.k, W = c.width, H = c.height, u = 440 / 2485, lw = 2485 * u, lh = 918 * u;
+  x.fillStyle = k === 'color' ? '#fff383' : '#faf4de'; x.fillRect(0, 0, W, H);
+  x.save(); x.translate(W / 2, H / 2);
+  if (k === 'stretch') x.scale(1.28, 0.6); if (k === 'rotate') x.rotate(-0.3);
+  x.translate(-lw / 2, -lh / 2);
+  if (k === 'outline') { x.save(); x.translate(-673 * u, -5 * u); x.scale(u, u); x.strokeStyle = DARK; x.lineWidth = 4 / u; x.lineJoin = 'round'; x.stroke(pSwash); x.stroke(pWord); x.restore(); }
+  else drawThreadLogo(x, 0, 0, u, k === 'color' ? '#e8458b' : DARK);
+  x.restore();
+});
+
+/* ---------- 04 typography ---------- */
+const spec = $('#spec');
+$$('.tools [data-f]').forEach((b) => b.addEventListener('click', () => { ['serif', 'sans', 'script'].forEach((f) => spec.classList.toggle('f-' + f, f === b.dataset.f)); $$('.tools [data-f]').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); }));
+$('.tools [data-f=serif]').classList.add('on');
+toggle('#tIt', true, (on) => spec.classList.toggle('it', on));
+toggle('#tWide', true, (on) => spec.classList.toggle('wide', on));
+toggle('#tCaps', false, (on) => spec.classList.toggle('caps', on));
+spec.addEventListener('paste', (e) => { e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData.getData('text/plain') || '').replace(/\s+/g, ' ')); });
+$('#gtile').innerHTML = [...'!@#$%&*0;/<>“”{}+?AaBbCcDdEeGgRrSsTt123'].map((c) => '<span>' + c + '</span>').join('');
+let LT = 'T';
+surface($('#ltCv'), { W: 1000, H: 700, draw: (ctx, W, H, t) => { ctx.fillStyle = YEL; ctx.fillRect(0, 0, W, H); ctx.save(); ctx.translate(0, 8 * sway(t, 0)); drawLetter3D(ctx, LT || 'T', W / 2, H / 2 + 20, 560, DARK, YEL); ctx.restore(); } });
+$('#ltIn').addEventListener('input', (e) => { LT = (e.target.value || 'T').slice(0, 1).toUpperCase(); });
+
+/* ---------- 05 color ---------- */
+const COL = {
+  yellow: ['Yellow', '#fff383', 'Ground and panel. The colour of the stage.'], ink: ['Ink', '#141414', 'Type, hairlines and every outline.'], cream: ['Cream', '#faf4de', 'Quiet pages, and the mat around a print.'],
+  paper: ['Paper', '#ffffff', 'The mat on a cream page.'],
+};
+const textOn = (hex) => (lum(hex) > 0.4 ? '#141414' : '#fff383');
+function lum(h) { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4))); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+const swHtml = (k) => { const c = COL[k]; return '<button style="background:' + c[1] + ';color:' + textOn(c[1]) + '" data-hex="' + c[1] + '" aria-label="Copy ' + c[0] + ' ' + c[1] + '"><b>' + c[0] + '</b><span>' + c[1].toUpperCase() + '<small>' + c[2] + '</small></span></button>'; };
+$('#swCore').innerHTML = ['yellow', 'ink', 'cream'].map(swHtml).join(''); $('#swSup').innerHTML = ['paper'].map(swHtml).join('');
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-hex]'); if (!b) return; const h = b.dataset.hex.toUpperCase(); try { navigator.clipboard.writeText(h).then(() => toast('Copied ' + h), () => toast(h)); } catch (err) { toast(h); } });
+const PK = Object.keys(COL), SHIPS = ['ink|yellow', 'yellow|ink', 'ink|cream'];
+let pSel = ['ink', 'yellow'];
+function drawPairs() {
+  const pairs = []; PK.forEach((fg) => PK.forEach((bg) => { if (fg !== bg && contrast(COL[fg][1], COL[bg][1]) >= 4.5) pairs.push([fg, bg]); }));
+  $('#pgrid').innerHTML = pairs.map(([fg, bg]) => '<button data-fg="' + fg + '" data-bg="' + bg + '" class="' + (SHIPS.includes(fg + '|' + bg) ? 'ok ' : '') + (pSel[0] === fg && pSel[1] === bg ? 'sel' : '') + '" style="background:' + COL[bg][1] + ';color:' + COL[fg][1] + '" aria-label="' + COL[fg][0] + ' on ' + COL[bg][0] + '">Aa<small>' + COL[fg][0] + ' on ' + COL[bg][0] + '</small></button>').join('');
+  const fg = COL[pSel[0]], bg = COL[pSel[1]], r = contrast(fg[1], bg[1]), same = pSel[0] === pSel[1];
+  const v = same ? 'Same colour' : r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'Large text only' : 'Fails';
+  const pv = $('#pview'); pv.style.background = bg[1]; pv.style.color = fg[1]; pv.style.borderColor = fg[1];
+  pv.innerHTML = '<span class="aa">Aa</span><span style="font:500 15px/1.35 Inter,sans-serif">Thread 2026 in under 10 minutes</span><span class="verdict">' + v + '</span><div class="meta">' + fg[0] + ' on ' + bg[0] + ' · ' + r.toFixed(1) + ':1' + (SHIPS.includes(pSel.join('|')) ? '<br>In the system' : '') + '</div>';
+}
+$('#pgrid').addEventListener('click', (e) => { const b = e.target.closest('[data-fg]'); if (b) { pSel = [b.dataset.fg, b.dataset.bg]; drawPairs(); } });
+drawPairs();
+
+/* ---------- 06 imagery ---------- */
+const IMD = [{ x: 66, y: 40, w: 23, r: -7, src: 'thread-photos/p1.jpg' }, { x: 86, y: 66, w: 22, r: 6, src: 'thread-photos/p2.jpg' }, { x: 49, y: 70, w: 20, r: -3, src: 'thread-photos/p3.jpg' }];
+let IM = { f: 'f-orig', n: 2, tilt: 1, sh: 0.5, bar: true, pr: IMD.map((p) => ({ ...p })) }, imZ = 5;
+const board = $('#board');
+IM.pr.forEach((p, i) => { const d = document.createElement('div'); d.className = 'print'; d.dataset.i = i; d.setAttribute('aria-label', 'Print ' + (i + 1) + ', drag to move'); d.innerHTML = '<img alt="" src="' + p.src + '">'; board.appendChild(d); d.style.zIndex = i + 1; });
+function paintIm() {
+  $$('.print', board).forEach((d, i) => { const p = IM.pr[i]; d.style.display = i < IM.n ? '' : 'none'; d.style.setProperty('--x', p.x); d.style.setProperty('--y', p.y); d.style.setProperty('--w', p.w); d.style.setProperty('--r', (p.r * IM.tilt).toFixed(2)); d.style.setProperty('--sh', IM.sh); const im = d.querySelector('img'); im.className = IM.f === 'f-orig' ? '' : IM.f; });
+  board.classList.toggle('nobar', !IM.bar); $('#imNO').textContent = IM.n; $('#imRO').textContent = IM.tilt.toFixed(1) + '×'; $('#imSO').textContent = IM.sh.toFixed(1);
+}
+let dg = null;
+board.addEventListener('pointerdown', (e) => { const d = e.target.closest('.print'); if (!d) return; const i = +d.dataset.i; dg = { d, i, sx: e.clientX, sy: e.clientY, x: IM.pr[i].x, y: IM.pr[i].y }; d.setPointerCapture(e.pointerId); d.classList.add('drag'); d.style.zIndex = ++imZ; e.preventDefault(); });
+board.addEventListener('pointermove', (e) => { if (!dg) return; const r = board.getBoundingClientRect(), p = IM.pr[dg.i]; p.x = cl(dg.x + (e.clientX - dg.sx) / r.width * 100, 0, 100); p.y = cl(dg.y + (e.clientY - dg.sy) / r.height * 100, 0, 100); paintIm(); });
+const endDrag = () => { if (dg) { dg.d.classList.remove('drag'); dg = null; } };
+board.addEventListener('pointerup', endDrag); board.addEventListener('pointercancel', endDrag);
+board.addEventListener('dragover', (e) => { const d = e.target.closest('.print'); if (d) { e.preventDefault(); d.classList.add('over'); } });
+board.addEventListener('dragleave', (e) => { const d = e.target.closest('.print'); if (d) d.classList.remove('over'); });
+board.addEventListener('drop', (e) => { const d = e.target.closest('.print'); if (!d) return; e.preventDefault(); d.classList.remove('over'); const f = e.dataTransfer.files[0]; if (f && f.type.startsWith('image/')) { d.querySelector('img').src = URL.createObjectURL(f); toast('Print replaced'); } });
+chipGroup('#imFilter', 'f-orig', (v) => { IM.f = v; paintIm(); });
+$('#imN').addEventListener('input', (e) => { IM.n = +e.target.value; paintIm(); });
+$('#imR').addEventListener('input', (e) => { IM.tilt = +e.target.value; paintIm(); });
+$('#imS').addEventListener('input', (e) => { IM.sh = +e.target.value; paintIm(); });
+$('#imBar').addEventListener('click', (e) => { IM.bar = !IM.bar; e.currentTarget.classList.toggle('on', IM.bar); paintIm(); });
+$('#imReset').addEventListener('click', () => { IM.pr = IMD.map((p) => ({ ...p })); IM.tilt = 1; IM.sh = 0.5; IM.n = 2; $('#imR').value = 1; $('#imS').value = 0.5; $('#imN').value = 2; $$('.print img', board).forEach((im, i) => (im.src = IMD[i].src)); paintIm(); });
+paintIm();
+
+/* ---------- 07 badges ---------- */
+const SHAPES = ['arch', 'circle', 'scallop', 'hexagon', 'shield'], BD = { shape: 'arch', name: 'Early Bird', theme: 'yellow', hover: -1 };
+const bd = surface($('#bdCv'), { W: 2000, H: 560, draw: (ctx, W, H, t) => {
+  const th = THEMES[BD.theme]; ctx.fillStyle = th.bg; ctx.fillRect(0, 0, W, H);
+  SHAPES.forEach((sh, i) => { const sel = sh === BD.shape, hv = i === BD.hover, hh = 340 * (sel ? 1.1 : 1) * (hv ? 1.04 : 1); drawBadge(ctx, th, sh, W * (i + 0.5) / 5, H / 2 + 5 * sway(t, i * 1.3), hh, (hv ? 0.05 : 0) * sway(t * 2, i) + 0.015 * sway(t, i), sel ? BD.name : SHAPE_DEFAULTS[sh], 9); });
+} });
+const setShape = chipGroup('#bdShape', 'arch', (v) => { if (v !== BD.shape && Object.values(SHAPE_DEFAULTS).includes(BD.name)) { BD.name = SHAPE_DEFAULTS[v]; $('#bdName').value = BD.name; } BD.shape = v; });
+$('#bdName').value = BD.name; $('#bdName').addEventListener('input', (e) => { BD.name = e.target.value; });
+chipGroup('#bdTheme', 'yellow', (v) => { BD.theme = v; });
+const bdIdx = (e) => { const r = bd.cv.getBoundingClientRect(); return cl(Math.floor((e.clientX - r.left) / r.width * 5), 0, 4); };
+bd.cv.addEventListener('pointermove', (e) => { BD.hover = bdIdx(e); }); bd.cv.addEventListener('pointerleave', () => { BD.hover = -1; });
+bd.cv.addEventListener('click', (e) => setShape(SHAPES[bdIdx(e)]));
+$('#bdSave').addEventListener('click', () => {
+  const c = document.createElement('canvas'); c.width = c.height = 1300; drawBadge(c.getContext('2d'), THEMES[BD.theme], BD.shape, 650, 650, 1000, 0, BD.name, 24);
+  c.toBlob((b) => { download(b, 'thread-badge-' + BD.shape + '.png'); toast('Saved badge PNG'); }, 'image/png');
+});
+
+/* ---------- 08 motion ---------- */
+const MO = { play: !reduce, t: 0, theme: 'ink', weight: 5, lines: true, scrub: false, style: 'loops', tilt: 'redraw' };
+const moSet = () => { $('#moScrub').value = Math.round(MO.t * 100); $('#moT').textContent = MO.t.toFixed(2) + ' s'; };
+/* ---------- motion style: tilts ----------
+   Six thick lines fan out of the bottom line. Redraw: each one writes itself on from the bottom, holds and un-writes, one after another.
+   Tilt: each one swings up about its foot and settles back, one after another. Both repeat every 8 s, like the loops. */
+function drawTilts(ctx, W, H, t, still) {
+  const th = THEMES[MO.theme], fu = Math.max(W / 2000, 0.7), N = 6, lw = MO.weight * 3 * fu, B = H - 47 * fu;
+  ctx.fillStyle = th.bg; ctx.fillRect(0, 0, W, H);
+  withS({ lines: MO.lines, theme: MO.theme }, () => frameLines(ctx, ctxBase(W, H, t, still), W - 131 * fu));
+  const X0 = W * 0.05;   // every line grows from this one point; the clip hides the squared-off ends and the half of each line below it
+  ctx.save(); ctx.beginPath(); ctx.rect(X0, 0, W - X0, B); ctx.clip();
+  sansText(ctx, 'The SMS marketing conference', 0.1 * W, 0.2 * H, 46 * fu, th.fg, { wt: 500 });
+  sansText(ctx, (S.date || '').toUpperCase(), 0.1 * W, 0.2 * H + 66 * fu, 26 * fu, th.fg, { wt: 700, ls: 4 * fu });
+  ctx.strokeStyle = th.fg; ctx.lineWidth = lw; ctx.lineCap = 'butt';
+  for (let i = 0; i < N; i++) {
+    const x0 = X0, base = (3 + 31 * Math.pow(i / (N - 1), 1.15)) * Math.PI / 180;
+    let ang = base, a = 0, b = 1;
+    if (MO.tilt === 'tilt') ang += 0.15 * (1 - Math.cos(TAU * (t - i * 0.4) / PERIOD)) / 2;
+    else if (!still) [a, b] = strokeSpan(i, t);
+    if (b <= a) continue;
+    const dx = Math.cos(ang), dy = -Math.sin(ang), L = (W - x0) / dx + 60;
+    ctx.beginPath(); ctx.moveTo(x0 + dx * (L * a - (a <= 0 ? lw * 3 : 0)), B + dy * (L * a - (a <= 0 ? lw * 3 : 0))); ctx.lineTo(x0 + dx * L * b, B + dy * L * b); ctx.stroke();
+  }
+  ctx.restore();
+}
+const mo = surface($('#moCv'), { W: 2000, H: 1125, clock: (dt) => { if (MO.play && !MO.scrub) { MO.t = (MO.t + dt) % PERIOD; moSet(); } return MO.t; },
+  draw: (ctx, W, H, t, still) => (MO.style === 'tilts' ? drawTilts(ctx, W, H, t, still) : withS({ tpl: 'pattern', theme: MO.theme, weight: MO.weight, lines: MO.lines, seed: 7, anim: true }, () => render(ctx, W, H, t, still))) });
+toggle('#moPlay', MO.play, (on) => { MO.play = on; $('#moPlay').textContent = on ? 'Playing' : 'Paused'; });
+chipGroup('#moTheme', 'ink', (v) => { MO.theme = v; const t = THEMES[v], vis = $('.vis'); vis.style.setProperty('--mb', t.bg); vis.style.setProperty('--mf', t.fg); });
+$('#moW').addEventListener('input', (e) => { MO.weight = +e.target.value; $('#moWO').textContent = MO.weight; }); $('#moWO').textContent = MO.weight;
+chipGroup('#moStyle', 'loops', (v) => { MO.style = v; $('#moTiltWrap').hidden = v !== 'tilts'; $('.tl').style.display = v === 'tilts' ? 'none' : ''; });
+chipGroup('#moTiltMode', 'redraw', (v) => { MO.tilt = v; });
+toggle('#moLines', true, (on) => { MO.lines = on; });
+const scr = $('#moScrub');
+scr.addEventListener('pointerdown', () => { MO.scrub = true; }); addEventListener('pointerup', () => { MO.scrub = false; });
+scr.addEventListener('input', () => { MO.t = +scr.value / 100; $('#moT').textContent = MO.t.toFixed(2) + ' s'; if (MO.play) { $('#moPlay').click(); } });
+scr.addEventListener('keydown', () => { MO.scrub = true; }); scr.addEventListener('keyup', () => { MO.scrub = false; }); moSet();
+/* timeline: eight strokes, 0.55 s apart, writing on, holding and un-writing on an 8 s loop */
+surface($('#tlCv'), { W: 2000, H: 560, clock: () => MO.t, draw: (ctx, W, H, t) => {
+  const th = THEMES[MO.theme], F = th.fg, L = 150, R = 1260, top = 84, rh = 46, X = (s) => L + (R - L) * s / PERIOD;
+  ctx.fillStyle = th.bg; ctx.fillRect(0, 0, W, H);
+  const seg = (a, b, y, mode) => { for (const [p, q] of [[a, b], [a - PERIOD, b - PERIOD]]) { if (q <= 0 || p >= PERIOD) continue; const x0 = X(Math.max(0, p)), x1 = X(Math.min(PERIOD, q)), hh = rh * 0.56; ctx.save(); ctx.fillStyle = F; ctx.strokeStyle = F; ctx.lineWidth = 2;
+    if (mode === 0) ctx.fillRect(x0, y - hh / 2, x1 - x0, hh); else if (mode === 1) { ctx.strokeRect(x0, y - hh / 2, x1 - x0, hh); } else { ctx.globalAlpha = 0.4; ctx.fillRect(x0, y - hh / 2, x1 - x0, hh); } ctx.restore(); } };
+  for (let i = 0; i < 8; i++) { const s = (((-i * 0.55) % PERIOD) + PERIOD) % PERIOD, y = top + i * rh; sansText(ctx, 'Stroke ' + (i + 1), 40, y + 7, 21, F, { wt: 600 }); seg(s, s + 0.4 * PERIOD, y, 0); seg(s + 0.4 * PERIOD, s + 0.72 * PERIOD, y, 1); seg(s + 0.72 * PERIOD, s + 0.98 * PERIOD, y, 2); }
+  for (let s = 0; s <= PERIOD; s += 2) { ctx.fillStyle = F; ctx.fillRect(X(s) - 1, top - 30, 2, 8 * rh + 14); sansText(ctx, s + ' s', X(s), top - 44, 20, F, { wt: 700, align: 'center', ls: 2 }); }
+  ctx.fillStyle = F; ctx.fillRect(X(t) - 2, top - 34, 4, 8 * rh + 22); ctx.beginPath(); ctx.moveTo(X(t) - 12, top - 38); ctx.lineTo(X(t) + 12, top - 38); ctx.lineTo(X(t), top - 18); ctx.fill();
+  const ly = top + 8 * rh + 34; [['Write on  0–40%', 0], ['Hold', 1], ['Un-write from the tail  72–98%', 2]].forEach(([tx, m], k) => { const x = L + k * 270; ctx.save(); ctx.fillStyle = F; ctx.strokeStyle = F; ctx.lineWidth = 2; if (m === 0) ctx.fillRect(x, ly - 9, 26, 18); else if (m === 1) ctx.strokeRect(x, ly - 9, 26, 18); else { ctx.globalAlpha = 0.4; ctx.fillRect(x, ly - 9, 26, 18); } ctx.restore(); sansText(ctx, tx, x + 38, ly + 7, 20, F, { wt: 600 }); });
+  /* easing curve: the cosine ease behind every write-on */
+  const cx0 = 1450, cy0 = 150, cw = 440, chh = 300, px = (u) => cx0 + cw * u, py = (v) => cy0 + chh - chh * v;
+  ctx.save(); ctx.strokeStyle = F; ctx.fillStyle = F; ctx.lineWidth = 2; ctx.strokeRect(cx0, cy0, cw, chh); ctx.globalAlpha = 0.35; ctx.beginPath(); ctx.moveTo(px(0), py(0)); ctx.lineTo(px(1), py(1)); ctx.stroke(); ctx.globalAlpha = 1;
+  ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(px(0), py(0)); ctx.bezierCurveTo(px(0.37), py(0), px(0.63), py(1), px(1), py(1)); ctx.stroke(); ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(px(0), py(0)); ctx.lineTo(px(0.37), py(0)); ctx.moveTo(px(1), py(1)); ctx.lineTo(px(0.63), py(1)); ctx.stroke();
+  [[0, 0], [1, 1]].forEach(([u, v]) => { ctx.fillStyle = th.bg; ctx.fillRect(px(u) - 11, py(v) - 11, 22, 22); ctx.strokeRect(px(u) - 11, py(v) - 11, 22, 22); });
+  [[0.37, 0], [0.63, 1]].forEach(([u, v]) => { ctx.fillStyle = F; ctx.fillRect(px(u) - 8, py(v) - 8, 16, 16); });
+  const u = cl(((t % PERIOD) / PERIOD) / 0.4, 0, 1); ctx.fillStyle = F; ctx.beginPath(); ctx.arc(px(u), py(ease(u)), 15, 0, TAU); ctx.fill(); ctx.restore();
+  sansText(ctx, 'EASE · ½ − ½ cos(πu)', cx0, cy0 - 22, 21, F, { wt: 700, ls: 3 });
+  sansText(ctx, 'Every move eases in and out.', cx0, cy0 + chh + 46, 22, F, { wt: 500 });
+} });
+
+
+/* ---------- motion: the framework illustration (from Thread Brand Visuals) and the grid illustration ---------- */
+function drawFrameworkIllo(ctx, W, H, t) {
+  const th = THEMES[MO.theme];
+  ctx.fillStyle = th.bg; ctx.fillRect(0, 0, W, H);
+  const u = (t % PERIOD) / PERIOD, seg = (a, b) => ease((u - a) / (b - a)), off = ease((u - 0.9) / 0.1), lw = Math.max(1.5, W * 0.0022);
+  const L = W * 0.06, R = W * 0.95, T = H * 0.17, B = H * 0.87, rail = W * 0.16, cream = th.bg === '#faf4de' ? YEL : '#faf4de';   // the last block is the colour that is not the ground
+  ctx.strokeStyle = th.fg; ctx.fillStyle = th.fg; ctx.lineWidth = lw; ctx.lineCap = 'butt';
+  const line = (x1, y1, x2, y2, p) => { if (p <= 0) return; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 + (x2 - x1) * p, y1 + (y2 - y1) * p); ctx.stroke(); };
+  const fade = 1 - off; ctx.save(); ctx.globalAlpha = fade;
+  line(rail, H * 0.05, rail, H * 0.95, seg(0.02, 0.2)); line(L, T, R, T, seg(0.08, 0.28)); line(L, B, R, B, seg(0.14, 0.34));
+  const px = W * 0.58, pw = R - px, pa = seg(0.3, 0.5), sp = seg(0.58, 0.76);
+  if (sp < 1) { ctx.globalAlpha = fade * (1 - sp); ctx.fillRect(px, T, pw, (B - T) * pa); }
+  if (sp > 0) { const cx = W * 0.5, cy = T + (B - T) * 0.5, x0 = W * 0.22; ctx.globalAlpha = fade * sp; ctx.fillRect(x0, T, cx - x0, cy - T); ctx.strokeRect(cx + lw / 2, T + lw / 2, R - cx - lw, cy - T - lw); ctx.globalAlpha = fade; ctx.fillStyle = cream; ctx.fillRect(cx, cy, R - cx, (B - T) * 0.5 * sp); }
+  ctx.restore();
+}
+surface($('#mvFw'), { W: 1000, H: 1000, draw: (ctx, W, H, t) => drawFrameworkIllo(ctx, W, H, t) });
+{
+  const gx = $('#gx'); gx.innerHTML = '<i></i>'.repeat(36); const cells = $$('i', gx);
+  const path = [0, 1, 2, 3, 4, 5, 11, 17, 23, 29, 35, 34, 33, 32, 31, 30, 24, 18, 12, 6, 7, 8, 9, 10, 16, 22, 28, 27, 26, 25, 19, 13, 14, 15, 21, 20];   // a spiral round the grid; each cell fades out behind it
+  let n = 0, hov = false, vis = false; gx.addEventListener('pointerenter', () => (hov = true)); gx.addEventListener('pointerleave', () => (hov = false));
+  new IntersectionObserver((es) => { vis = es[0].isIntersecting; }).observe(gx);
+  if (!reduce && frozen == null) setInterval(() => { if (!vis || hov) return; const c = cells[path[n++ % path.length]]; c.classList.add('lit'); setTimeout(() => c.classList.remove('lit'), 90); }, 210);
+}
+
+/* ---------- 09 in use ---------- */
+const THS = { yellow: ['#fff383', '#141414', 'Yellow'], ink: ['#141414', '#fff383', 'Ink'], cream: ['#faf4de', '#141414', 'Cream'] }, US = { th: 'yellow', picked: false, vis: false };
+const ring = $('#ring');
+Object.keys(THS).forEach((k, i) => { const b = document.createElement('button'); b.dataset.v = k; b.setAttribute('aria-label', THS[k][2]); b.title = THS[k][2]; b.style.background = THS[k][0]; ring.appendChild(b); });
+function setUse(k) { US.th = k; const u = $('#use'); u.dataset.th = k; u.style.setProperty('--sbg', THS[k][0]); u.style.setProperty('--sfg', THS[k][1]); $$('#ring button').forEach((b) => b.classList.toggle('on', b.dataset.v === k)); }
+ring.addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (b) { US.picked = true; setUse(b.dataset.v); } });
+setUse('yellow');
+surface($('#uMk'), { W: 1600, H: 1600, draw: (ctx, W, H, t, still) => withS({ ...POST, headline: 'Thread 2026\nin under\n10 minutes', sub: 'The SMS marketing conference', theme: US.th }, () => render(ctx, W, H, t, still)) });
+new IntersectionObserver((es) => { US.vis = es[0].isIntersecting; }).observe($('#use'));
+setInterval(() => { if (US.vis && !US.picked && frozen == null && !reduce) { const k = Object.keys(THS); setUse(k[(k.indexOf(US.th) + 1) % 3]); } }, 3400);
+
+{ const id = HP.get('open') || location.hash.slice(1); if (panels[id]) openSec(id, true); }
+
+/* ---------- go: wait for the brand fonts so the canvases don't draw in a fallback ---------- */
+Promise.all([document.fonts.load("172px 'Instrument Serif'"), document.fonts.load("italic 60px 'Instrument Serif'"), document.fonts.load('600 40px Inter'), document.fonts.load('700 40px Inter'), document.fonts.load("100px 'Pinyon Script'")]).catch(() => {}).then(() => document.fonts.ready).then(() => { surfaces.forEach((s) => s.fit()); flourCache.clear(); }).finally(() => { requestAnimationFrame(loop); });
+</script>
+</body>
+</html>

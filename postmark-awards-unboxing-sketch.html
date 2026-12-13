@@ -51,7 +51,7 @@ html body nav.back>div{margin-left:auto}
 html body nav.back.sb-panel{position:static;height:auto;min-height:0;padding:12px 20px;justify-content:center;flex-wrap:wrap;border-bottom:0;border-top:1px solid rgba(255,255,255,.1);white-space:normal;overflow:visible;z-index:auto}
 html body nav.back.sb-panel>div{margin:0;flex:0 1 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;max-width:100%;min-width:0}
 html body nav.back:not(.sb-panel):not(:has(>div))>a,html body nav.back:not(.sb-panel):not(:has(>div))>span{display:block}
-html body nav.back,html body nav.back.sb-panel{display:none!important}
+html body nav.back,html body nav.back.sb-panel,#cap{display:none!important}
 </style>
 </head>
 <body>
@@ -594,11 +594,10 @@ function bindUI() {
   play.onclick = () => { if (mode === 'auto') { mode = 'manual'; Pm = Pshow; play.textContent = 'Play'; play.setAttribute('aria-label', 'Play the unboxing'); } else { mode = 'auto'; tAuto = Pshow <= 1 ? Pshow * FWD : FWD + (Pshow - 1) / (PMAX - 1) * SPIN; play.textContent = 'Pause'; play.setAttribute('aria-label', 'Pause the unboxing'); } };
   scrub.oninput = () => { mode = 'manual'; Pm = Pshow = scrub.value / 1000; play.textContent = 'Play'; };
   save.onclick = () => { wantSave = true; };
-  /* drag to orbit, wheel / pinch to zoom */
+  /* drag to orbit (no zoom: the cursor and the wheel never change the distance) */
   let drag = null; holder.addEventListener('pointerdown', (e) => { drag = [e.clientX, e.clientY]; holder.classList.add('drag'); holder.setPointerCapture(e.pointerId); });
   holder.addEventListener('pointermove', (e) => { if (!drag) return; userAngle -= (e.clientX - drag[0]) * 0.006; userElev = cl(userElev + (e.clientY - drag[1]) * 0.004, -0.3, 0.8); drag = [e.clientX, e.clientY]; });
   const up = () => { drag = null; holder.classList.remove('drag'); }; holder.addEventListener('pointerup', up); holder.addEventListener('pointercancel', up);
-  holder.addEventListener('wheel', (e) => { e.preventDefault(); userZoom = cl(userZoom + e.deltaY * 0.8, -780, 1300); }, { passive: false });
   window.__unbox = { setP(p) { mode = 'manual'; Pm = Pshow = p; }, play() { mode = 'auto'; } };
 }
 let lastStage = -1, wantSave = false;

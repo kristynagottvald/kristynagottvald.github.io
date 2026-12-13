@@ -158,8 +158,8 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
 @media (min-width:900px){
  :root{--pad:56px}
  .strip{padding-top:24px}
- .hero{padding-bottom:84px;min-height:1060px}
- .mascot{left:auto;transform:none;right:40px;top:380px;bottom:auto;width:780px}
+ .hero{padding-bottom:0;min-height:var(--vh,810px);box-sizing:border-box}
+ .mascot{left:auto;transform:none;right:20px;top:auto;width:calc(var(--vh,810px)*.84);bottom:calc(var(--vh,810px)*-.13)}
  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);margin-top:0}
  .lock{margin-top:14px}
  .logoc{width:190px;height:190px}
@@ -471,7 +471,7 @@ requestAnimationFrame(loop);
   var cs=getComputedStyle(stage),aw=stage.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ah=stage.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),s,W,H;
   if(view==='desktop'){
    s=1;W=stage.clientWidth;H=innerHeight-72;try{H=Math.max(H,frame.contentDocument.documentElement.scrollHeight)}catch(e){}
-   frame.style.width=W+'px';frame.style.height=H+'px';
+   frame.style.width=W+'px';frame.style.height=H+'px';try{frame.contentDocument.documentElement.style.setProperty('--vh',innerHeight+'px')}catch(e){}
   }else{
    W=392;s=Math.min(1,aw/W);H=Math.max(300,Math.round(ah/s));
    frame.style.width='390px';frame.style.height=(H-2)+'px';
@@ -483,6 +483,23 @@ requestAnimationFrame(loop);
  addEventListener('resize',layout);
  var start=HP.has('mobile')?'mobile':HP.has('desktop')?'desktop':(innerWidth<700?'mobile':'desktop');
  build(start);
+
+ /* demo: the page tours itself, hero first, then each section, then back to the top. Any wheel, touch or key press from the viewer pauses it for a few seconds. */
+ (function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(CLIP||reduce)return;
+  var idle=0,anim=null,ids=['about','categories','sponsors','enter'];
+  ['wheel','touchstart','keydown','pointerdown'].forEach(function(t){addEventListener(t,function(){idle=Date.now()+6000;if(anim){cancelAnimationFrame(anim);anim=null}},{passive:true})});
+  function ease(u){return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2}
+  function go(y,ms,done){var y0=scrollY,t0=performance.now();(function step(now){if(Date.now()<idle){return done(true)}var u=Math.min(1,(now-t0)/ms);scrollTo(0,y0+(y-y0)*ease(u));if(u<1)anim=requestAnimationFrame(step);else{anim=null;done()}})(t0)}
+  function wait(ms,cb){var t=setTimeout(function(){if(Date.now()<idle)return cb(true);cb()},ms)}
+  function tops(){var d,o=[0];try{d=frame.contentDocument;ids.forEach(function(i){var e=d.getElementById(i);if(e)o.push(Math.round(e.getBoundingClientRect().top+frame.contentWindow.scrollY))})}catch(e){}return o}
+  function run(i){
+   if(Date.now()<idle){return setTimeout(function(){run(i)},500)}
+   var T=tops(),max=Math.max(0,document.documentElement.scrollHeight-innerHeight),y=Math.min(T[i%T.length],max);
+   go(y,i%T.length===0?1600:1300,function(paused){if(paused)return setTimeout(function(){run(i)},500);wait(i%T.length===0?3200:2600,function(p){if(p)return setTimeout(function(){run(i)},500);run(i+1)})});
+  }
+  setTimeout(function(){run(1)},3600);
+ })();
  /* hooks for the clip recorder */
  window.__pm={view:function(v){if(v!==view)build(v)},scroll:function(y,smooth){var o={top:y,behavior:smooth===false?'auto':'smooth'};try{if(view==='desktop')window.scrollTo(o);else frame.contentWindow.scrollTo(o)}catch(e){}},ready:function(){try{return frame.contentDocument.readyState==='complete'}catch(e){return false}}};
 })();
