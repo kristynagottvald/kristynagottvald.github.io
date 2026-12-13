@@ -1938,7 +1938,7 @@
     "caseStudyContent": [
       {
         "alt": "Thread 2026 follow-up email",
-        "src": "thread-cover.webp",
+        "src": "thread-cover-email.webp",
         "type": "image"
       },
       {
@@ -2093,7 +2093,7 @@
     "noLine": true,
     "pageTitle": "Thread",
     "summary": "",
-    "thumbnail": "thread-cover.webp",
+    "thumbnail": "thread-cover-email.webp",
     "title": "Thread",
     "year": 2026,
     "squareThumbnail": "thread-square.webp",
