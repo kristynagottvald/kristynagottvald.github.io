@@ -370,7 +370,7 @@ html body nav.back,html body nav.back.sb-panel{display:none!important}
 <nav class="back" aria-label="Sandbox"><a href="../">Sandbox</a><span>/</span><b>Thread Brand Guidelines</b></nav>
 
 <header class="site" id="site">
-  <a class="logo" href="#home" aria-label="Thread 2026 Brand Guidelines, back to the tiles"><svg class="wm" role="img" aria-hidden="true"></svg></a>
+  <a class="logo" href="#home" aria-label="Attentive x Thread 2026 Brand Guidelines, back to the tiles"><svg class="lk"></svg></a>
   <nav class="links" id="links" aria-label="Guidelines">
     <a href="#framework">Framework</a><a href="#voice">Voice &amp; Tone</a><a href="#logo">Logo</a><a href="#typography">Typography</a><a href="#color">Color</a><a href="#imagery">Photography</a><a href="#badges">Badges</a><a href="#motion">Motion</a><a href="#in-use">In use</a>
   </nav>
@@ -1161,6 +1161,9 @@ function download(blob, name) { const a = document.createElement('a'); a.href = 
 const svgPath = (d) => '<path d="' + d + '" fill="currentColor" stroke="currentColor" stroke-width="10.5" stroke-linejoin="round"/>';
 $$('svg.sw').forEach((s) => { s.setAttribute('viewBox', '673 5 1587 918'); s.innerHTML = svgPath(LOGO_SWASH); });
 $$('svg.wm').forEach((s) => { s.setAttribute('viewBox', '673 5 2485 918'); s.innerHTML = svgPath(LOGO_SWASH) + svgPath(LOGO_WORD); });
+document.querySelectorAll('svg.lk').forEach(s=>{s.setAttribute('viewBox','0 5 5933 918');s.setAttribute('role','img');s.setAttribute('aria-label','Attentive x Thread');
+ s.innerHTML='<g transform="translate(0,485) scale(1.338)"><path d="'+LOGO_ATT+'" fill="currentColor" fill-rule="evenodd"/></g><path d="M2878 535L3218 875M3218 535L2878 875" stroke="currentColor" stroke-width="64" stroke-linecap="round" fill="none"/><g transform="translate(2775,0)">'+svgPath(LOGO_SWASH)+svgPath(LOGO_WORD)+'</g>';});
+
 
 /* ---------- photos: the same three portraits as the generator ---------- */
 ['thread-photos/p1.jpg', 'thread-photos/p2.jpg', 'thread-photos/p3.jpg'].forEach((u, i) => { const im = new Image(); im.onload = () => { photoSrc[i] = im; photoVer[i]++; surfaces.forEach((s) => (s.dirty = true)); }; im.src = u; });
