@@ -467,16 +467,16 @@
         "type": "pair",
         "images": [
           {
-            "sketch": "postmark-awards-frame-sketch.html#a=0",
-            "title": "Standout Design Award",
-            "aspect": "16 / 9",
-            "bg": "#0B0B0B"
-          },
-          {
             "sketch": "postmark-awards-frame-sketch.html#a=1",
             "title": "Most Personal Award",
             "aspect": "16 / 9",
             "bg": "#F2442E"
+          },
+          {
+            "sketch": "postmark-awards-frame-sketch.html#a=0",
+            "title": "Standout Design Award",
+            "aspect": "16 / 9",
+            "bg": "#0B0B0B"
           }
         ]
       },
