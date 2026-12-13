@@ -509,12 +509,14 @@
         ]
       },
       {
-        "aspect": "4 / 5",
+        "aspect": "16 / 9",
         "bg": "#f3f2ef",
         "noHint": true,
         "src": "postmark-awards-social-post-sketch.html",
         "title": "Postmark Awards LinkedIn carousel",
-        "type": "sketch"
+        "type": "sketch",
+        "locked": true,
+        "fixedWidth": 1440
       },
       {
         "body": [
