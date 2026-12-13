@@ -1473,6 +1473,7 @@ const heroOpt = () => mobile() ? { cx: 0.5, cy: 0.6, fov: 1.25, flatDist: 1.6, c
 const scene = new Origami.Scene(stage, Object.assign({ creature: 'spider', form: 'T2', shadow: null, bounce: [0.66, 0.76, 1], yaw: -0.42, flatYaw: 0.5, flatPitch: 0.8, origami: true }, heroOpt()));
 let cur = -1, T = 0, playing = false, lastF = -1, prev = 0, loop = true, speed = 1;
 function show(t) {
+  const raw = t;   // unwrapped clock: the sway keeps its phase when the loop restarts, so the spider doesn't jump
   t = ((t % TOTAL) + TOTAL) % TOTAL;
   const i = Math.floor(t / SEG), lt = t - i * SEG, n = (i + 1) % SEQ.length;
   const T1 = HOLD, T2 = T1 + DUR, T3 = T2 + FLAT;
@@ -1481,7 +1482,7 @@ function show(t) {
   if (key !== cur) { cur = key; const c = refold ? SEQ[n] : SEQ[i]; scene.set(c.c, refold ? SEQ[i].f : c.f); scene.o.zoom = c.z || 1; scene.o.yaw = c.yaw || -0.42; scene.next(refold ? SEQ[n].f : null); stage.setAttribute('aria-label', `Paper animation: ${c.name}, folded from a CRA ${c.form}, unfolds into a flat sheet and refolds into the spider`); }
   const k = lt < T1 ? 0 : lt < T2 ? KW((lt - T1) / DUR) : lt < T3 ? 1 : KW(1 - (lt - T3) / REFOLD);
   scene.o.texMix = refold && k <= 0.4 ? 1 : 0; // the form changes only inside the closed packet, never as a fade on the flat sheet
-  const fr = t * 30; // continuous time: the sway is drawn every display frame, so uneven 30fps steps can't judder it
+  const fr = raw * 30; // continuous time: the sway is drawn every display frame, so uneven 30fps steps can't judder it
   scene.o.center = true; scene.o.centerAmt = 1 - Math.min(1, Math.max(0, k) * 1.6); scene.draw(Math.max(0, Math.min(1, k)), fr);
   lastF = fr;
 }

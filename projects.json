@@ -1962,6 +1962,46 @@
       },
       {
         "aspect": "16 / 9",
+        "bg": "#faf3dc",
+        "noHint": true,
+        "src": "thread-brand-guidelines-sketch.html#open=logo&to=.demo&at=170",
+        "title": "Thread logo clear space",
+        "type": "sketch",
+        "locked": true,
+        "fixedWidth": 1440
+      },
+      {
+        "aspect": "16 / 9",
+        "bg": "#faf3dc",
+        "noHint": true,
+        "src": "thread-brand-guidelines-sketch.html#open=typography&to=.r&at=30",
+        "title": "Thread typography specs",
+        "type": "sketch",
+        "locked": true,
+        "fixedWidth": 1440
+      },
+      {
+        "aspect": "16 / 9",
+        "bg": "#faf3dc",
+        "noHint": true,
+        "src": "thread-brand-guidelines-sketch.html#open=badges&to=.demo&at=400",
+        "title": "Thread badges",
+        "type": "sketch",
+        "locked": true,
+        "fixedWidth": 1440
+      },
+      {
+        "aspect": "16 / 9",
+        "bg": "#faf3dc",
+        "noHint": true,
+        "src": "thread-brand-guidelines-sketch.html#open=motion&to=.demo&at=60",
+        "title": "Thread motion",
+        "type": "sketch",
+        "locked": true,
+        "fixedWidth": 1440
+      },
+      {
+        "aspect": "16 / 9",
         "bg": "#0f0f12",
         "noHint": true,
         "src": "thread-live-session-sketch.html#demo",

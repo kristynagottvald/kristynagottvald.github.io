@@ -1161,8 +1161,8 @@ function download(blob, name) { const a = document.createElement('a'); a.href = 
 const svgPath = (d) => '<path d="' + d + '" fill="currentColor" stroke="currentColor" stroke-width="10.5" stroke-linejoin="round"/>';
 $$('svg.sw').forEach((s) => { s.setAttribute('viewBox', '673 5 1587 918'); s.innerHTML = svgPath(LOGO_SWASH); });
 $$('svg.wm').forEach((s) => { s.setAttribute('viewBox', '673 5 2485 918'); s.innerHTML = svgPath(LOGO_SWASH) + svgPath(LOGO_WORD); });
-document.querySelectorAll('svg.lk').forEach(s=>{s.setAttribute('viewBox','0 5 5933 918');s.setAttribute('role','img');s.setAttribute('aria-label','Attentive x Thread');
- s.innerHTML='<g transform="translate(0,485) scale(1.338)"><path d="'+LOGO_ATT+'" fill="currentColor" fill-rule="evenodd"/></g><path d="M2878 535L3218 875M3218 535L2878 875" stroke="currentColor" stroke-width="64" stroke-linecap="round" fill="none"/><g transform="translate(2775,0)">'+svgPath(LOGO_SWASH)+svgPath(LOGO_WORD)+'</g>';});
+document.querySelectorAll('svg.lk').forEach(s=>{s.setAttribute('viewBox','0 5 5150 918');s.setAttribute('role','img');s.setAttribute('aria-label','Attentive x Thread');
+ s.innerHTML='<g transform="translate(0,336) scale(1.338)"><path d="'+LOGO_ATT+'" fill="currentColor" fill-rule="evenodd"/></g><path d="M2630 436L2850 656M2850 436L2630 656" stroke="currentColor" stroke-width="46" stroke-linecap="round" fill="none"/><g transform="translate(2558,166) scale(.82)">'+svgPath(LOGO_SWASH)+svgPath(LOGO_WORD)+'</g>';});
 
 
 /* ---------- photos: the same three portraits as the generator ---------- */
@@ -1513,7 +1513,9 @@ surface($('#uMk'), { W: 1600, H: 1600, draw: (ctx, W, H, t, still) => withS({ ..
 new IntersectionObserver((es) => { US.vis = es[0].isIntersecting; }).observe($('#use'));
 setInterval(() => { if (US.vis && !US.picked && frozen == null && !reduce) { const k = Object.keys(THS); setUse(k[(k.indexOf(US.th) + 1) % 3]); } }, 3400);
 
-{ const id = HP.get('open') || location.hash.slice(1); if (panels[id]) openSec(id, true); }
+{ const id = HP.get('open') || location.hash.slice(1); if (panels[id]) openSec(id, true);
+  /* a view can be opened already scrolled: to=<selector inside the panel>&at=<px from the top of the stage> */
+  const to = HP.get('to'); if (to && panels[id]) { const place = () => { const el = panels[id].querySelector(to); if (el) panels[id].scrollTop = el.getBoundingClientRect().top - panels[id].getBoundingClientRect().top + panels[id].scrollTop - (+HP.get('at') || 0); }; place(); setTimeout(place, 400); setTimeout(place, 1200); } }
 
 /* ---------- go: wait for the brand fonts so the canvases don't draw in a fallback ---------- */
 Promise.all([document.fonts.load("172px 'Instrument Serif'"), document.fonts.load("italic 60px 'Instrument Serif'"), document.fonts.load('600 40px Inter'), document.fonts.load('700 40px Inter'), document.fonts.load("100px 'Pinyon Script'")]).catch(() => {}).then(() => document.fonts.ready).then(() => { surfaces.forEach((s) => s.fit()); flourCache.clear(); }).finally(() => { requestAnimationFrame(loop); });
