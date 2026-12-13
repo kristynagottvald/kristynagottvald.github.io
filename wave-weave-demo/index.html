@@ -849,14 +849,13 @@ const NODES={
   nano:{x:870,y:80,w:250,h:344,t:'Nano Banana',tag:'IMG',ti:'img',html:'<div class="grid12" id="g12"></div><div class="field dim" style="margin-top:8px;padding:6px 8px">1:1 · 2048px · 5 forms × 12 backdrops</div><div class="run">12 images <b class="rb3">→ Run model</b></div>'},
   hl:{x:870,y:530,w:250,h:330,t:'Headlines · split',tag:'TEXT ×10',html:'<ol class="hl" id="hl"></ol>'},
   rs:{x:1160,y:52,w:208,h:224,t:'Crop + outpaint',tag:'IMG ×4',ti:'img',html:'<div class="sizes" id="sizes"></div><div class="field dim" style="margin-top:9px;padding:6px 8px">Extend backdrop, keep creature centred</div>'},
-  vid:{x:1160,y:296,w:208,h:224,t:'Image → video',tag:'VID',ti:'vid',html:'<div class="vbox" id="vid"><canvas></canvas><div class="bar"><i></i></div></div><div class="field dim" style="margin-top:8px;padding:6px 8px">Kling · 6s · unfolds flat, 12 fps</div>'},
-  sheet:{x:1160,y:546,w:208,h:314,t:'Export → sheet',tag:'CSV',html:'<table class="sheet" id="sheet"></table>'},
+  sheet:{x:1160,y:330,w:208,h:314,t:'Export → sheet',tag:'CSV',html:'<table class="sheet" id="sheet"></table>'},
   buzz:{x:1400,y:250,w:176,h:340,t:'Send to Figma',tag:'FIGMA',html:'<div class="buzz"><div class="fig"><span class="figlogo"><i style="background:#f24e1e;border-radius:6px 0 0 6px"></i><i style="background:#ff7262;border-radius:0 6px 6px 0"></i><i style="background:#a259ff;border-radius:6px 0 0 6px"></i><i style="background:#1abcfe;border-radius:50%"></i><i style="background:#0acf83;border-radius:6px 0 6px 6px"></i></span>Figma</div><div class="big" id="bigc">0</div><div class="sub">ad variants queued</div><div class="mult"><b>12</b> images<br>× <b>10</b> headlines<br>× <b>4</b> placements<br>= <b>480</b> assets</div><div class="run" style="margin-top:12px"><span></span><b class="go">Generate</b></div></div>'}
 };
 // ports: [from,to,type,toSlot]
-const LINKS=[['subj','cat','t',0],['art','cat','t',1],['cam','cat','t',2],['pal','cat','t',3],['crea','cat','t',4],['cat','enh','t',0],['enh','nano','t',0],['brief','copy','t',0],['copy','hl','t',0],['nano','rs','img',0],['nano','vid','img',0],['rs','sheet','img',0],['hl','sheet','t',1],['sheet','buzz','t',0],['vid','buzz','vid',1]];
+const LINKS=[['subj','cat','t',0],['art','cat','t',1],['cam','cat','t',2],['pal','cat','t',3],['crea','cat','t',4],['cat','enh','t',0],['enh','nano','t',0],['brief','copy','t',0],['copy','hl','t',0],['nano','rs','img',0],['rs','sheet','img',0],['hl','sheet','t',1],['sheet','buzz','t',0]];
 // timing (scene-local seconds)
-const NT={subj:.2,art:.45,cam:.7,pal:.95,crea:1.2,cat:2.5,enh:4.2,brief:3.4,copy:5.4,nano:7,hl:7.4,rs:9.6,vid:10,sheet:11,buzz:12};
+const NT={subj:.2,art:.45,cam:.7,pal:.95,crea:1.2,cat:2.5,enh:4.2,brief:3.4,copy:5.4,nano:7,hl:7.4,rs:9.6,sheet:11,buzz:12};
 const LT={}; LINKS.forEach(L=>{LT[L.join('-')]=Math.max(NT[L[0]],NT[L[1]]-.35);});
 Object.entries(NODES).forEach(([k,n])=>{
   const d=el('div','node',`<h4>${n.t}<span style="display:flex;gap:6px;align-items:center"><span class="tag ${n.ti||''}">${n.tag}</span><em>···</em></span></h4>${n.html}`,w1);
@@ -883,7 +882,6 @@ const g12=$('#g12');const tiles=ART.map((a,i)=>{const d=el('div','',`<img data-a
 const hlEl=$('#hl');const hlItems=HEAD.map(h=>el('li','',h,hlEl));
 const sizes=$('#sizes');const SZ=[['9:16',34,60],['1:1',46,46],['1.91',64,34],['12:5',58,24]];
 SZ.forEach(([l,w,h],i)=>{const d=el('div','',`<img data-art="${i*3%12}" src="${ART[i*3%12].src}" alt="">`,null);d.style.cssText=`width:${w}px;height:${h}px`;const c=el('div','',null,sizes);c.appendChild(d);el('span','',l,c);c.style.background='transparent';});
-const vid=$('#vid'),vidCv=vid.querySelector('canvas'),vidBar=vid.querySelector('.bar i');vid.style.background=ART[0].bg;const vidScene=liveScene(vidCv,ART[0],{cy:.62,fov:1.15});
 const sheet=$('#sheet');sheet.innerHTML='<tr><th>art</th><th>headline</th><th>cta</th></tr>'+[0,1,2,3,4,5,6,7,8,9].map(i=>`<tr><td><img data-art="${i}" src="${ART[i].src}" alt=""></td><td>${HEAD[i]}</td><td>${CTA[i]}</td></tr>`).join('');
 const sheetRows=[...sheet.querySelectorAll('tr')].slice(1);
 const bigc=$('#bigc');
@@ -907,7 +905,6 @@ function scene1(t){
   tiles.forEach((d,i)=>{const a=7.5+i*.12,k=P(t,a+.7,a+1.1);const sh=d.lastChild;sh.style.opacity=1-k;sh.style.backgroundPosition=`${100-((t*90)%100)}% 0`;d.firstChild.style.opacity=k;d.style.opacity=P(t,7.2,7.6);});
   hlItems.forEach((li,i)=>{li.style.opacity=P(t,7.7+i*.13,7.95+i*.13);});
   SZ.forEach((_,i)=>{sizes.children[i].style.opacity=P(t,10+i*.15,10.3+i*.15);});
-  const vt=Math.max(0,t-10.3)%6,vf=Math.floor(t*30);if(t>9.8&&vid._f!==vf){vid._f=vf;vidScene.draw(unfoldK(vt,1,2.8),vf);}vidBar.style.width=(vt/6*100)+'%';
   sheetRows.forEach((r,i)=>r.style.opacity=P(t,11.3+i*.09,11.5+i*.09));
   const c=Math.round(eo(P(t,12.4,14))*480);if(bigc._c!==c){bigc._c=c;bigc.textContent=c;}
   wireEls.forEach(w=>{const k=E(t,w.t,w.t+.5);w.path.style.strokeDashoffset=w.len*(1-k);w.po.classList.toggle('on',k>0);w.pi.classList.toggle('on',k>=1);
@@ -1056,7 +1053,7 @@ function fit(){const r=view.getBoundingClientRect(),s=Math.min(r.width/W,r.heigh
 addEventListener('resize',fit);fit();
 if(location.hash.includes('clip'))view.classList.add('clip');
 window.__rb={play(o={}){if(o.from!=null)T=o.from;speed=o.speed||1;loop=o.loop!==false;playing=true;last=null;},pause(){playing=false;},seek(t){T=t;render();},scenes:SC.map(s=>s.t0),total:TOTAL};
-document.fonts&&document.fonts.ready.then(()=>{renderArt();document.querySelectorAll('img[data-art]').forEach(im=>im.src=ART[+im.dataset.art].src);liveAds.forEach(L=>{if(L)L.cur=null;});vidScene.set(ART[0].kind,ART[0].form);reelCv._f=vid._f=-1;});
+document.fonts&&document.fonts.ready.then(()=>{renderArt();document.querySelectorAll('img[data-art]').forEach(im=>im.src=ART[+im.dataset.art].src);liveAds.forEach(L=>{if(L)L.cur=null;});reelCv._f=-1;});
 requestAnimationFrame(tick);
 })();
 </script>
