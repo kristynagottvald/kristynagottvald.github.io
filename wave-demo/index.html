@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wave Tax Landing Origami</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 fill=%22%230041ff%22/%3E%3Cpath fill=%22%23ffffff%22 d=%22M8 44L26 14L34 34Z%22/%3E%3Cpath fill=%22%23c9d2e6%22 d=%22M26 14L44 10L34 34Z%22/%3E%3Cpath fill=%22%23f6f3ec%22 d=%22M34 34L56 30L46 48L18 50Z%22/%3E%3Cpath fill=%22%23e8aaff%22 d=%22M8 44L34 34L18 50Z%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;1,6..12,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Inter:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0041ff;--navy:#001b65;--sky:#76c3fb;--pink:#e8aaff;--cream:#fffcf7;--page:#fffcf7;--ink:#232426;--purple:#8a3ffc;--orange:#f39a4c;--cta:#3090f7;--coral:#ff8a6b;
+--sans:"Nunito Sans","Avenir Next","Avenir",Helvetica,Arial,sans-serif;--serif:"Newsreader",Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);letter-spacing:-.012em;font-size:18px;line-height:1.36;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1352px;margin:0 auto;padding:0 24px}
+.narrow{max-width:1092px;margin:0 auto;padding:0 24px}
+.serif{font-family:var(--serif);font-weight:450;letter-spacing:-.01em;font-variation-settings:"opsz" 40}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 34px;border-radius:999px;background:var(--blue);color:#fff;font:700 18px var(--sans);text-decoration:none;border:2px solid var(--blue);white-space:nowrap;transition:background .2s,transform .2s}
+.btn:hover{background:#0035d1;border-color:#0035d1}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn.ghost:hover{background:#e5ecff}
+h2.sec{font-size:60px;line-height:1.02;text-align:center;text-wrap:balance}
+.navy-t{color:var(--navy)}
+
+/* Wave header */
+.wh{background:var(--cream);height:97px;position:relative;z-index:5}
+.wh .wrap{height:100%;display:flex;align-items:center}
+.wh .logo img{width:116px;height:auto;margin-left:-2px}
+.wh ul{list-style:none;display:flex;gap:40px;margin-left:40px;font-weight:500;font-size:18px}
+.wh ul a{text-decoration:none;display:flex;align-items:center;gap:12px}
+.wh ul a svg{width:13px;height:8px}
+.wh ul a.cur{color:#3c68ff}
+.wh ul a:hover{color:var(--blue)}
+.wh .act{margin-left:auto;display:flex;gap:17px}
+.wh .act .btn{height:49px;padding:0 24px}
+.wh .act .btn.ghost{padding:0 24px}
+/* nav sits on the same blue as the hero: white logo, white text, white buttons */
+.wh{background:var(--blue);color:#fff}
+.wh .logo img{filter:brightness(0) invert(1)}
+.wh ul a.cur{color:var(--pink)}
+.wh ul a:hover{color:var(--pink)}
+.wh .act .btn{background:#fff;border-color:#fff;color:var(--blue)}
+.wh .act .btn:hover{background:#e8f0ff;border-color:#e8f0ff}
+.wh .act .btn.ghost{background:transparent;border-color:#fff;color:#fff}
+.wh .act .btn.ghost:hover{background:#fff;color:var(--blue)}
+.wh .burger svg path{stroke:#fff}
+.burger{display:none;margin-left:auto;background:none;border:0;width:40px;height:40px}
+
+/* HERO (new): full-bleed blue, paper creature stop motion */
+.hero{position:relative;background:var(--blue);color:#fff;overflow:hidden;height:clamp(620px,calc(100vh - 97px - 72px),820px);isolation:isolate}
+.hero canvas.stage{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.hero .floor{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.07) 100%);z-index:0}
+.hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.kick{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;font:600 15px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(0,27,101,.35);border:1px solid rgba(255,255,255,.28);padding:10px 16px 10px 12px;border-radius:99px;margin-bottom:30px}
+.kick i{width:10px;height:10px;border-radius:50%;background:#ff6a3d;box-shadow:0 0 0 4px rgba(255,106,61,.25)}
+.hero h1{font-size:112px;line-height:.96;letter-spacing:-.025em;max-width:none}
+.hero h1 span{display:block;white-space:nowrap}
+.hero h1 em{font-style:italic;color:var(--pink)}
+.hero p.lede{font-size:22px;line-height:1.4;max-width:470px;margin-top:30px;color:rgba(255,255,255,.92)}
+.hero .ctas{display:flex;align-items:center;gap:26px;margin-top:38px}
+.btn.pink{background:var(--pink);border-color:var(--pink);color:var(--navy);height:56px;padding:0 40px}
+.btn.pink:hover{background:#f1c8ff;border-color:#f1c8ff}
+.replay{background:none;border:0;color:#fff;text-decoration-color:currentColor;font:600 17px var(--sans);display:inline-flex;gap:10px;align-items:center;text-decoration:none;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.replay svg{width:18px;height:18px}
+.cap{position:absolute;z-index:2;right:max(24px,calc((100vw - 1304px)/2));bottom:34px;display:flex;align-items:center;gap:18px;font:500 15px/1.3 var(--sans);color:rgba(255,255,255,.9)}
+.cap b{font-weight:700;color:#fff}
+.cap .dots{display:flex;gap:8px}
+.cap .dots button{width:34px;height:4px;border-radius:2px;border:0;background:rgba(255,255,255,.3);padding:0;position:relative;overflow:hidden}
+.cap .dots button i{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
+.cap .frame{font:500 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;color:rgba(255,255,255,.6)}
+
+/* roadmap */
+.roadmap{padding:128px 0 96px}
+.roadmap h2{color:var(--ink)}
+.roadmap .sub{text-align:center;font-size:21px;margin-top:14px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:90px;max-width:1352px;margin:66px auto 0;padding:0 24px}
+.three img{width:38px;height:38px;box-sizing:content-box;padding:13px;background:#fff;border-radius:14px;box-shadow:0 0 0 1px #efe7df}
+.three h3{font-size:26px;font-weight:600;line-height:1.25;margin:22px 0 18px}
+.three p{font-size:17.5px;line-height:1.4}
+.three p a,.pc li a{color:inherit;font-weight:700;text-decoration:none}
+.three p a:hover,.pc li a:hover{color:var(--blue)}
+
+/* testimonials */
+.testi{background:var(--sky);padding:88px 0}
+.tq{max-width:1352px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:367px minmax(0,780px);justify-content:start;gap:80px;align-items:center}
+.tq blockquote,.pcard blockquote{font-family:var(--serif);font-size:34px;line-height:1.18;letter-spacing:-.01em;color:var(--navy);font-weight:400;font-variation-settings:"opsz" 36}
+.tq blockquote b,.pcard blockquote b{font-weight:600}
+.tq blockquote b{font-weight:700}
+.tq .who{margin-top:44px;font-size:18px;color:var(--navy)}
+.tq .who b{font-weight:700}
+.tq img{order:-1;width:367px;height:367px;object-fit:cover;border-radius:16px}
+
+/* features */
+.feat{padding:110px 0 98px}
+.feat .grid{display:grid;grid-template-columns:684px 1fr;align-items:center;margin-top:60px}
+.feat .cols{display:grid;grid-template-columns:1fr 1fr;column-gap:38px;padding-right:30px}
+.feat .cols>div>div{margin-bottom:44px}
+.feat .cols>div:nth-child(2)>div:nth-child(2){margin-top:32px}
+.feat h3{font-size:26px;font-weight:600;margin-bottom:18px}
+.feat p{font-size:17.5px;line-height:1.4}
+.feat .ph{width:100%;aspect-ratio:620/510;object-fit:cover;border-radius:22px}
+.lotus{position:relative;width:100%;aspect-ratio:620/510;border-radius:22px;background:var(--pink);overflow:hidden}
+.lotus canvas{position:absolute;inset:0;width:100%;height:100%}
+.lotus .ui{position:absolute;left:5.2%;top:12%;width:max-content;max-width:90%;display:flex;flex-direction:column;gap:9px}
+.lotus .hd,.lotus .row{opacity:0;transform:translateY(12px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.lotus .ui.on .hd,.lotus .ui.on .row{opacity:1;transform:none}
+.lotus .ui.on .row:nth-child(2){transition-delay:.1s}.lotus .ui.on .row:nth-child(3){transition-delay:.2s}.lotus .ui.on .row:nth-child(4){transition-delay:.3s}
+.lotus .ui{pointer-events:none}
+.lotus .row b.nod:before{display:none}
+.lotus .row i.av{width:24px;height:24px;border:0;border-radius:50%;color:#fff;font:700 9.5px/24px var(--sans);text-align:center;letter-spacing:.02em;font-style:normal;margin-right:14px}
+.slides{display:flex;flex-direction:column;gap:6px;padding-right:72px}
+.slides .it{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;padding:10px 0 12px 34px}
+.slides .it:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:2px;background:#ddd6cf}
+.slides .it>i{position:absolute;left:0;top:12px;width:2px;height:0;background:var(--navy);transition:height .2s linear}
+.slides .it h3{font-family:var(--sans);font-weight:700;font-size:32px;line-height:1.15;letter-spacing:-.015em;color:#a8a29c;margin:0;transition:color .5s}
+.slides .it.on h3,.slides .it:hover h3{color:var(--navy)}
+.slides .it p{font-size:18px;line-height:1.45;color:#3b3d40;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s cubic-bezier(.2,.8,.2,1),opacity .5s,margin .6s;margin-top:0}
+.slides .it.on p{max-height:120px;opacity:1;margin-top:14px}
+.slides .it:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:4px}
+.lotus .hd{display:flex;align-items:center;gap:11px;background:rgba(253,240,255,.94);border-left:4px solid #8a3ffc;border-radius:4px;padding:15px 18px 15px 12px;font-size:15px;line-height:1.42;white-space:nowrap;color:#232426;box-shadow:0 6px 18px rgba(80,0,110,.12);margin-bottom:5px}
+.lotus .hd b{font-weight:700}
+.lotus .hd svg{flex:none;width:30px;height:30px}
+.lotus .row{display:flex;align-items:center;gap:0;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:4px;height:48px;padding:0 14px;font-size:14.5px;white-space:nowrap;box-shadow:0 6px 18px rgba(80,0,110,.1)}
+.lotus .row i{flex:none;width:17px;height:17px;border:1.5px solid #c9ccd2;border-radius:2px;background:#fff;margin-right:21px}
+.lotus .row span{color:#7b7f86;font-weight:600;width:108px;flex:none}
+.lotus .row b{font-weight:700;color:#232426;display:flex;align-items:center;gap:7px}
+.lotus .row b:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--d)}
+
+/* industries */
+.ind{background:var(--navy);color:#fff;padding:136px 0 140px}
+.ind h2{font-size:60px;line-height:1.1}
+.ind .four{display:grid;grid-template-columns:repeat(4,1fr);gap:68px;margin-top:32px}
+.ind h3{font-family:var(--sans);font-weight:700;font-size:24px;line-height:1.18;color:var(--sky);font-variation-settings:"opsz" 30;font-weight:450}
+.ind .four img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:13px;margin:21px 0 27px}
+.ind .four p{font-size:17px;line-height:1.44}
+.pcard{background:var(--pink);border-radius:20px;margin:84px 0 0;padding:56px;display:grid;grid-template-columns:minmax(0,620px) 470px;justify-content:space-between;gap:42px;align-items:center}
+.pcard img{width:470px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.adv2{color:var(--navy)}
+.adv2 .lab{font:700 14px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--purple)}
+.ind .adv2 h3{font-family:var(--serif);color:var(--navy);min-height:0;font-size:92px;line-height:.95;letter-spacing:-.025em;margin:18px 0 26px;font-weight:450;font-variation-settings:"opsz" 60}
+.adv2 h3 em{font-style:italic;color:var(--purple)}
+.adv2 p{font-size:21px;line-height:1.45;max-width:540px}
+.adv2 .btn{margin-top:34px;height:54px;padding:0 36px;background:var(--navy);border-color:var(--navy)}
+.adv2 .btn:hover{background:#00124a;border-color:#00124a}
+
+/* why */
+.why{padding:98px 0 0}
+.why .top{display:grid;grid-template-columns:1fr 652px;gap:40px}
+.why h2{font-family:var(--sans);font-weight:700;font-size:56px;line-height:1.04;letter-spacing:-.02em;text-align:left}
+.why ul{list-style:none;padding-top:4px}
+.why li{display:flex;gap:13px;font-size:17.5px;line-height:1.4;margin-bottom:16px}
+.why li svg{flex:none;width:26px;height:26px;margin-top:-1px}
+.stats{display:grid;grid-template-columns:407fr 456fr 407fr;gap:17px;margin-top:62px}
+.stats .r2{grid-column:1/-1;display:grid;grid-template-columns:782fr 506fr;gap:17px}
+.st{border-radius:20px;overflow:hidden;min-height:374px;padding:40px 33px}
+.st.n{background:var(--navy);color:#fff}
+.st.s{background:var(--sky);color:var(--navy)}
+.st .big{font-family:var(--serif);font-size:120px;font-weight:450;line-height:1;letter-spacing:-.02em}
+.st .big small{font-family:var(--sans);font-size:35px;letter-spacing:0;margin-left:8px}
+.st p{font-size:22px;line-height:1.3;margin-top:22px}
+.st.ph{padding:0}
+.st.ph img{width:100%;height:100%;object-fit:cover}
+.r2 .st{min-height:511px}
+
+/* pricing */
+.plans{padding:140px 0 0}
+.phead{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.phead h2{font-size:64px;line-height:1;letter-spacing:-.02em;color:var(--navy);white-space:nowrap}
+@media (max-width:1180px){.phead h2{white-space:normal}}
+.phead h2 em{font-style:italic;color:inherit}
+.phead p{font-size:20px;line-height:1.4;margin-top:16px;color:#3b3d40}
+.tog .pill{display:flex;gap:4px;height:56px;background:#eaf5ff;border:1.5px solid var(--navy);border-radius:999px;padding:5px}
+.tog .pill button{border:0;background:none;border-radius:999px;font:600 17px var(--sans);color:var(--navy);padding:0 24px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.tog .pill button.on{background:var(--navy);color:#fff}
+.tog{display:flex;align-items:center;gap:18px}
+.tog .save{display:flex;align-items:center;gap:7px;color:var(--purple);font:700 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.tog .save svg{width:15px;height:15px;fill:currentColor}
+.prices{display:grid;grid-template-columns:1fr 1fr;margin-top:48px;border:1.5px solid #a9d3f7;border-radius:24px;overflow:hidden;background:#fff}
+.pc{position:relative;display:flex;flex-direction:column}
+.pc+.pc{border-left:1.5px solid #a9d3f7}
+.pc .head{background:#eaf5ff;color:var(--navy);padding:40px 44px 40px}
+.pc.pro .head{background:var(--navy);color:#fff}
+.pc .tag{display:flex;align-items:center;gap:9px;font:700 22px var(--sans)}
+.pc .tag span{background:var(--navy);color:#fff;padding:4px 10px;border-radius:99px;font-size:17px;letter-spacing:.06em}
+.pc.pro .tag span{background:var(--pink);color:var(--navy)}
+.pc .desc{font-size:18px;line-height:1.4;margin-top:20px;max-width:440px}
+.pc .price{font-family:var(--serif);font-size:72px;font-weight:450;margin-top:26px;line-height:1;letter-spacing:-.02em;min-height:104px}
+.pc.pro .price{color:var(--pink)}
+.pc .price small{font-family:var(--sans);font-size:22px;font-weight:600;letter-spacing:0;margin-left:6px}
+.pc .price em{display:block;font-family:var(--sans);font-style:normal;font-size:17px;font-weight:400;margin-top:10px;letter-spacing:0;color:rgba(255,255,255,.8)}
+.pc .head .btn{width:auto;height:52px;padding:0 36px;font-size:17px;margin-top:28px}
+.pc.pro .head .btn{background:var(--pink);border-color:var(--pink);color:var(--navy)}
+.pc.pro .head .btn:hover{background:#f1c8ff;border-color:#f1c8ff}
+.rec{position:absolute;top:44px;right:44px;display:flex;align-items:center;gap:7px;color:var(--pink);font:700 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;z-index:1}
+.rec svg{width:15px;height:15px;fill:currentColor}
+.pc ul{list-style:none;padding:34px 44px 40px;display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.pc li{display:flex;gap:14px;font-size:17px;line-height:1.4;margin-bottom:16px}
+.pc li svg{flex:none;width:17px;height:13px;align-self:flex-start;margin-top:6px}
+.pc .plus{color:var(--purple);font-weight:700;padding:34px 44px 0;font-size:17px}
+.pc.pro ul{padding-top:16px}
+
+
+/* advisors */
+.adv{max-width:1304px;width:calc(100% - 48px);margin:76px auto 0;border:1px solid #e4ded9;border-radius:20px;background:var(--cream);box-shadow:0 2px 8px rgba(0,0,0,.06);display:grid;grid-template-columns:1fr 368px;overflow:hidden;position:relative}
+.adv .l{padding:34px 0 34px 32px}
+.adv .lab{color:var(--purple);font:600 15px var(--sans);letter-spacing:.11em}
+.adv h3{font-size:26px;font-weight:600;line-height:1.24;margin-top:18px;max-width:540px}
+.adv h4{color:var(--purple);font-size:21.5px;font-weight:600;margin:46px 0 22px}
+.adv .cl{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.adv .cl div{display:flex;gap:14px;font-size:17.5px;line-height:1.4;margin-bottom:16px}
+.adv .cl svg{flex:none;width:21px;margin-top:3px}
+.adv .foot{font-style:italic;margin-top:30px;font-size:17px}
+.adv .r{display:flex;flex-direction:column;align-items:flex-end;padding-top:34px}
+.adv .r .from{font-size:21.5px;color:var(--navy);padding-right:32px}
+.adv .r .from b{font-weight:700}
+.adv .r .btn{margin:14px 32px 0 0;height:48px;padding:0 34px}
+.adv .r img{margin-top:auto;width:367px;border-top-left-radius:14px}
+
+/* partners */
+.tools{padding:120px 0 130px;margin-top:140px;background:#eaf5ff}
+.tools h2{color:var(--ink)}
+.partners{display:grid;grid-template-columns:repeat(3,1fr);gap:100px;margin-top:40px}
+.partners .lg{height:66px;display:flex;align-items:flex-end}
+.partners .lg img{height:100%;width:auto}
+.partners h3{font-size:22px;font-weight:600;margin:18px 0 18px}
+.partners p{font-size:16.5px;line-height:1.48}
+
+/* articles */
+.learn{padding:130px 0 0}
+.learn .sub{text-align:center;font-size:21px;margin-top:14px}
+.arts{display:grid;grid-template-columns:repeat(3,1fr);gap:29px;margin-top:46px}
+.art{border:2px solid #a9d3f7;background:var(--cream);text-decoration:none;display:block;position:relative}
+.art .ill{height:205px;position:relative;overflow:hidden}
+.art .ill canvas{position:absolute;inset:0;width:100%;height:100%}
+.art{display:flex!important;flex-direction:column}
+.art .tx{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.art .more2{margin-top:auto;padding-top:24px;display:inline-flex;align-items:center;gap:10px;color:var(--blue);font:800 14px var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.art .more2 svg{width:17px;height:12px;transition:transform .25s}
+.art:hover .more2 svg{transform:translateX(4px)}
+.art h3{font-size:21px;font-weight:600;line-height:1.27}
+.art p{font-size:17px;line-height:1.45;margin-top:16px}
+.arts .art:nth-child(n+4) .tx{padding-bottom:26px}
+.more{display:flex;justify-content:center;margin-top:33px}
+.more .btn{height:49px;padding:0 34px}
+
+/* faq */
+.faq{padding:120px 0 0;max-width:1352px;margin:0 auto;padding-left:24px;padding-right:24px;display:grid;grid-template-columns:1fr minmax(0,820px);gap:0}
+.faq h2{font:700 34px/1.15 var(--sans);width:200px;padding-top:12px}
+.faq .ex{display:block;text-align:right;color:var(--blue);font-size:18px;text-decoration:underline;background:none;border:0;margin-left:auto}
+.faq details{border-bottom:1.5px solid var(--sky)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:21px;font-weight:700;line-height:1.26;padding:24px 0;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex:none;width:24px;height:24px;transition:transform .25s}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq details p{font-size:17.5px;line-height:1.45;padding:0 50px 24px 0}
+.notes{max-width:1352px;margin:0 auto;padding:100px 24px 98px;font-size:14.5px;line-height:1.36}
+.notes p{margin-bottom:18px}
+.notes a{color:var(--blue)}
+
+/* final CTA */
+.fcta{position:relative;overflow:hidden;background:var(--blue);color:#fff;padding:150px 0 160px;margin-top:120px}
+.fcta .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start}
+.fcta h2{font-size:96px;line-height:.98;letter-spacing:-.025em;max-width:900px}
+.fcta h2 em{font-style:italic;color:var(--pink)}
+.fcta p{font-size:22px;line-height:1.4;margin-top:28px;color:rgba(255,255,255,.92)}
+.fcta .btn{margin-top:38px}
+
+/* footer */
+footer{background:var(--navy);color:#fff;padding:56px 0 26px}
+.fg{display:grid;grid-template-columns:1fr 200px 130px 250px 210px;column-gap:24px}
+.fg .soc{display:flex;gap:12px;margin-top:26px}
+.fg .soc a{width:32px;height:32px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center}
+.fg .soc svg{width:14px;height:14px;fill:#fff}
+.fg h4{font-size:15px;font-weight:700;letter-spacing:.06em;margin-bottom:16px;padding-top:6px}
+.fg ul{list-style:none}
+.fg li{font-size:15px;font-weight:500;margin-bottom:8px}
+.fg li a{text-decoration:none}
+.fg li a:hover{text-decoration:underline}
+.fb{border-top:1px solid rgba(255,255,255,.35);margin-top:20px;padding-top:22px;display:flex;justify-content:space-between;align-items:flex-start}
+.fb p{font-size:16px}
+.fb nav{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:12px;font-size:14.5px;font-weight:500}
+.fb nav a{text-decoration:none}
+.cookie{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid #5ec2c6;color:#1b9fa5;border-radius:99px;padding:4px 10px 4px 4px;font:700 14px var(--sans);letter-spacing:.06em}
+.cookie i{width:22px;height:22px;border-radius:50%;background:#1b9fa5}
+.btt{position:absolute;right:24px;bottom:28px;color:var(--pink);text-decoration:none;font-size:17px;display:flex;flex-direction:column;align-items:center}
+.btt svg{width:84px;height:46px}
+footer{position:relative;overflow:hidden}
+.ftart{position:absolute;right:max(0px,calc((100vw - 1352px) / 2));top:50%;transform:translateY(-50%);width:820px;height:640px;pointer-events:none}
+@media (max-width:1180px){.ftart{display:none}}
+
+
+@media (max-width:1380px){.wh ul{gap:26px;margin-left:30px;font-size:17px}.wh .act{gap:12px}}
+@media (max-width:1180px){
+  .wh ul{gap:24px;margin-left:28px;font-size:16px}
+  .hero h1{font-size:92px}
+  .feat .grid{grid-template-columns:1fr}
+  .feat .ph,.lotus{margin-top:20px}
+  .ind .four{gap:28px}
+  .why .top{grid-template-columns:1fr}
+  .adv{grid-template-columns:1fr}
+  .adv .r{align-items:flex-start;padding:0 32px 0}
+  .adv .r img{display:none}
+  .adv .r .from,.adv .r .btn{padding-right:0;margin-right:0}
+  .adv .r{padding-bottom:32px}
+  .fg{grid-template-columns:repeat(3,1fr);row-gap:40px}
+}
+@media (max-width:820px){
+  .wh{height:72px}
+  .wh ul,.wh .act{display:none}
+  .burger{display:block}
+  .hero{height:auto;min-height:0;padding:0;display:flex;flex-direction:column}
+  .hero .wrap{order:1}.hero canvas.stage{order:2}.hero .cap{order:3}
+  .hero .wrap{height:auto;padding-top:48px;padding-bottom:20px}
+  .hero canvas.stage{position:relative;inset:auto;height:380px;display:block}
+  .hero h1{font-size:58px}
+  .hero p.lede{font-size:19px;margin-top:22px}
+  .hero .ctas{flex-wrap:wrap;gap:16px;margin-top:28px}
+  .cap{position:relative;right:auto;bottom:auto;padding:0 24px 30px;flex-wrap:wrap;gap:12px}
+  h2.sec,.ind h2{font-size:42px}
+  .why h2{font-size:44px}
+  .roadmap{padding:88px 0 70px}
+  .three,.ind .four,.partners,.arts{grid-template-columns:1fr;gap:44px}
+  .tq,.pcard{grid-template-columns:1fr}
+  .tq img{width:100%;height:auto;aspect-ratio:1;max-width:340px}.pcard{padding:36px 24px}.pcard img{width:100%}.ind .adv2 h3{font-size:58px}.adv2 p{font-size:18px}
+  .tq blockquote,.pcard blockquote{font-size:26px}
+  .slides{padding-right:0}.slides .it h3{font-size:25px}
+  .lotus{aspect-ratio:4/5}.feat .lotus .ui{left:4%;top:5%;width:92%;max-width:none}.feat .lotus .hd{font-size:12px;white-space:normal;padding-right:10px}.feat .lotus .hd br{display:none}.feat .lotus .row{font-size:12.5px;height:40px}.feat .lotus .row span{width:92px}.feat .lotus .row i{margin-right:12px}.lotus canvas{top:30%;height:70%}
+  .stats,.stats .r2{grid-template-columns:1fr}
+  .st,.r2 .st{min-height:300px}
+  .tog{flex-wrap:wrap;gap:10px}.tog .pill button{padding:0 18px}.prices{grid-template-columns:1fr}.pc+.pc{border-left:0;border-top:1.5px solid var(--navy)}.phead{flex-direction:column;align-items:flex-start}.phead h2{font-size:42px}.pc .head,.pc ul{padding-left:24px;padding-right:24px}.pc .plus{padding-left:24px}.pc ul{grid-template-columns:1fr}.rec{top:24px;right:24px}
+  .pc{min-height:0}
+  .adv .cl{grid-template-columns:1fr}
+  .adv .l{padding-right:24px}
+  .faq{grid-template-columns:1fr}
+  .faq h2{width:auto;margin-bottom:20px}
+  .fcta{padding:90px 0 100px;margin-top:80px}.fcta h2{font-size:52px}.fcta p{font-size:18px}
+  .fg{grid-template-columns:1fr 1fr}
+  .fb{flex-direction:column;gap:24px}
+  .btt{position:static;margin-top:20px}
+}
+/* sandbox project bar: the home page nav's 72px height, SANDBOX / PROJECT NAME in its all-caps label style, any controls on the right */
+nav.back{display:flex}
+html body nav.back{box-sizing:border-box;flex:none;align-self:stretch;width:auto;align-items:center;gap:10px;height:72px;min-height:72px;padding:0 30px;background:#181716;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;font:400 13px/1.35 "Inter","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;white-space:nowrap;overflow:hidden}
+html body nav.back>a,html body nav.back>span,html body nav.back>b{font:400 12px/1.3 "Inter","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+html body nav.back>a{color:#989898;transition:color .2s}
+html body nav.back>a:hover,html body nav.back>a:focus-visible{color:#fff;text-decoration:none}
+html body nav.back>span{color:#6b6b6b}
+html body nav.back>b{font-weight:400;color:#fff;min-width:0;overflow:hidden;text-overflow:ellipsis}
+html body nav.back:not(:has(>div))>b{display:block}
+html body nav.back>div{margin-left:auto}
+@media (min-width:641px){html body nav.back>b{display:block}}
+@media (max-width:640px){html body nav.back{padding:0 20px}}
+html body nav.back:not(.sb-panel):not(:has(>div))>a,html body nav.back:not(.sb-panel):not(:has(>div))>span{display:block}
+html body nav.back,html body nav.back.sb-panel{display:none!important}
+</style>
+</head>
+<body>
+<nav class="back" aria-label="Sandbox"><a href="../">Sandbox</a><span>/</span><b>Wave Tax Landing Origami</b></nav>
+
+<header class="wh">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Wave"><img src="img/logo.png" alt="Wave" width="118" height="40"></a>
+    <ul>
+      <li><a href="#">Solutions <svg viewBox="0 0 13 8"><path d="M1 1l5.5 5.5L12 1" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li>
+      <li><a href="#">Advisors</a></li>
+      <li><a href="#plans">Pricing</a></li>
+      <li><a href="#">Resources <svg viewBox="0 0 13 8"><path d="M1 1l5.5 5.5L12 1" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li>
+      <li><a class="cur" href="#">Tax Readiness</a></li>
+    </ul>
+    <div class="act"><a class="btn ghost" href="#">Log in</a><a class="btn" href="#plans">Get started now</a></div>
+    <button class="burger" aria-label="Menu"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M3 6h18M3 12h18M3 18h18" stroke="#001b65" stroke-width="2.2"/></svg></button>
+  </div>
+</header>
+
+<section class="hero" id="hero" aria-label="File without fear">
+  <div class="floor"></div>
+  <canvas class="stage" id="stage" aria-label="Stop motion: a spider folded from a CRA tax form unfolds into a flat sheet of paper and refolds"></canvas>
+  <div class="wrap">
+    <h1 class="serif"><span>File your taxes</span><span>without <em>fear</em></span></h1>
+    <p class="lede">Tax time panic setting in? Wave’s small business software keeps you organized and ready for anything tax season throws at you.</p>
+    <div class="ctas"><a class="btn pink" href="#plans">Get started now</a><a class="replay" href="wave-2026-tax-checklist.pdf" download="Wave 2026 tax checklist.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6.5 9.5 12 15l5.5-5.5M4 20.5h16"/></svg>Download the tax checklist</a></div>
+  </div>
+</section>
+
+<section class="roadmap">
+  <h2 class="sec serif">Your roadmap to a stress-free tax season</h2>
+  <p class="sub">Turn messy bookkeeping and shoeboxes of receipts into a neat, audit-proof plan.</p>
+  <div class="three">
+    <div><img src="img/ic-books.png" alt=""><h3>Get your books together</h3><p>Wave imports and categorizes transactions and generates key reports to get you ready for tax time, fast. No spreadsheets or complicated software needed.</p></div>
+    <div><img src="img/ic-receipt.png" alt=""><h3>Keep more of your money</h3><p>Don’t leave deductions on the table! Use our <a href="#">receipts feature</a> to digitally store expenses and back up every deduction you claim with OCR technology.</p></div>
+    <div><img src="img/ic-mistakes.png" alt=""><h3>Avoid costly mistakes</h3><p>Wave simplifies transaction uploads, categorization, and reconciliation, so your books stay more accurate. We use <a href="#">double-entry accounting</a> wrapped in a you-friendly design.</p></div>
+  </div>
+</section>
+
+<section class="testi">
+  <div class="tq">
+    <div><blockquote>“Being able to scan receipts or file them through email alone is worth the price. Wave is an <b>asset to my business and my sanity</b>…I’m not sweating bullets during tax season.”</blockquote>
+    <p class="who"><b>Patrick Bazinet</b> – Graphic Designer</p></div>
+    <img src="img/testimonial-duo.jpg" alt="A smiling man with tattooed forearms leans on a kitchen counter beside his laptop, the kitchen behind him tinted pink">
+  </div>
+</section>
+
+<section class="feat">
+  <div class="wrap">
+    <h2 class="sec serif navy-t">Features that do the heavy-lifting</h2>
+    <div class="grid">
+      <div class="slides" id="slides" role="tablist" aria-label="Features">
+        <button class="it" role="tab"><i></i><h3>Receipt scanning</h3><p>Snap a photo, track expenses, and stay organized year-round.</p></button>
+        <button class="it" role="tab"><i></i><h3>One-click tax reports</h3><p>Generate profit and loss statements, balance sheets, and cash flow reports in seconds.</p></button>
+        <button class="it" role="tab"><i></i><h3>Bank syncing</h3><p>With Wave’s Pro Plan, securely sync your bank and credit cards with Wave and spend less time typing in data.</p></button>
+        <button class="it" role="tab"><i></i><h3>Collaborate with your team</h3><p>With Wave’s Pro Plan, give your accountant, payroll manager, or business partner access to your Wave account.</p></button>
+      </div>
+      <div class="lotus" id="lotus"><canvas aria-label="A paper lotus folded from a T2125 expense statement slowly blooms"></canvas>
+        <div class="ui"><div class="hd"><svg viewBox="0 0 30 30" fill="none" stroke="#001b65" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M7 3.5h16v23l-2.7-1.8-2.6 1.8-2.7-1.8-2.7 1.8-2.6-1.8L7 26.5z"/><path d="M11 10h8M11 14.5h8M11 19h5"/></svg><p><b>Receipt scanned</b> and matched <br>to your expenses</p></div>
+          <div class="row"><i></i><span>Vendor</span><b class="nod">Staples</b></div>
+          <div class="row"><i></i><span>Total</span><b class="nod">$48.20</b></div>
+          <div class="row"><i></i><span>Category</span><b style="--d:#2f8cff">Office supplies</b></div></div>
+        <div class="ui"><div class="hd"><svg viewBox="0 0 30 30" fill="none" stroke="#001b65" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="22" height="22" rx="4"/><path d="M10 20v-4M15 20v-9M20 20v-6"/></svg><p><b>Profit &amp; Loss</b> is ready <br>Jan 1 – Dec 31, 2026</p></div>
+          <div class="row"><i></i><span>Income</span><b class="nod">$84,200.00</b></div>
+          <div class="row"><i></i><span>Expenses</span><b class="nod">$31,640.00</b></div>
+          <div class="row"><i></i><span>Net profit</span><b style="--d:#1aa36b">$52,560.00</b></div></div>
+        <div class="ui"><div class="hd"><svg viewBox="0 0 30 30" fill="none" stroke="#001b65" stroke-width="2.2"><circle cx="15" cy="4" r="1.6" fill="#001b65" stroke="none"/><path d="M15 5.6v2.4"/><rect x="5" y="8" width="20" height="17" rx="6"/><circle cx="11" cy="15.5" r="1.7" fill="#001b65" stroke="none"/><circle cx="19" cy="15.5" r="1.7" fill="#001b65" stroke="none"/><path d="M11.5 20c2 1.6 5 1.6 7 0" stroke-linecap="round"/><path d="M3 14v5M27 14v5" stroke-linecap="round"/></svg><p><b>Wave</b> categorized your expenses <br>imported from your bank connection</p></div>
+          <div class="row"><i></i><span>United Airlines</span><b style="--d:#8a3ffc">Travel expense</b></div>
+          <div class="row"><i></i><span>TPH Printing</span><b style="--d:#ff7a1a">Marketing</b></div>
+          <div class="row"><i></i><span>Green Dragon</span><b style="--d:#2f8cff">Meals &amp; Entertainment</b></div></div>
+        <div class="ui"><div class="hd"><svg viewBox="0 0 30 30" fill="none" stroke="#001b65" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="4.2"/><path d="M3.5 24c.8-4.3 3.8-6.5 7.5-6.5s6.7 2.2 7.5 6.5"/><circle cx="21" cy="12" r="3.3"/><path d="M20.5 17.6c3.3.1 5.4 2 6 5.4"/></svg><p><b>3 people</b> can now access <br>your Wave account</p></div>
+          <div class="row"><i class="av" style="background:#8a3ffc">PS</i><span>Priya Shah</span><b style="--d:#8a3ffc">Accountant</b></div>
+          <div class="row"><i class="av" style="background:#ff7a1a">ML</i><span>Marcus Lee</span><b style="--d:#ff7a1a">Payroll manager</b></div>
+          <div class="row"><i class="av" style="background:#2f8cff">DO</i><span>Dana Okafor</span><b style="--d:#2f8cff">Business partner</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ind">
+  <div class="wrap">
+    <h2 class="serif">Built for businesses like yours</h2>
+    <div class="four">
+      <div><h3>Construction services</h3><img src="img/ind-construction-duo.jpg" alt="A contractor on a ladder cleaning a window"><p>Stop spending hours on tedious bookkeeping tasks after a long day on the jobsite. Wave does the heavy-lifting, even on-the-go, so you can rest easy knowing you’re prepped for tax time.</p></div>
+      <div><h3>Creatives and freelancers</h3><img src="img/ind-creatives-duo.jpg" alt="A freelancer smiling at her laptop"><p>It’s easy to lose track of equipment and office supply costs. Wave’s receipts feature makes sure every expense is stored, helping you claim every deduction and stay prepped for audits.</p></div>
+      <div><h3>Real estate</h3><img src="img/ind-realestate-duo.jpg" alt="A real estate agent holding a folder stands at the front door of a modern house"><p>Spending more time on your books than your properties? Safely and securely sync your bank account with Wave, get customizable accounts for each property, and access key reports for tax time.</p></div>
+      <div><h3>Consultants</h3><img src="img/ind-consultants-duo.jpg" alt="A smiling consultant in glasses stands in a bright office"><p>Wave makes it simple to organize and track income and expenses, so you know where things stand before you file taxes.</p></div>
+    </div>
+    <div class="pcard">
+      <div class="adv2">
+        <span class="lab">Wave Advisors</span>
+        <h3 class="serif">Tax season, <em>handled.</em></h3>
+        <p>Hand your books to a dedicated Wave bookkeeper. They catch you up, keep every transaction categorized and reconciled, and hand you clean, tax-ready reports before the CRA deadline.</p>
+        <a class="btn" href="#">Meet your advisor</a>
+      </div>
+      <img src="img/advisor-duo.jpg" alt="A smiling Wave advisor in a grey suit takes notes at her desk, in front of a pink background repeating the word ADVISORS in outline type">
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <div class="top">
+      <h2>Why Wave is the<br>wiser choice</h2>
+      <ul>
+        <li><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#8a3ffc"/><path d="M7.5 13.3l3.6 3.4 7.4-7.6" fill="none" stroke="#fff" stroke-width="2"/></svg><span>Easy (and fun!) to use. No clunky screens or jargon.</span></li>
+        <li><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#8a3ffc"/><path d="M7.5 13.3l3.6 3.4 7.4-7.6" fill="none" stroke="#fff" stroke-width="2"/></svg><span>Only the tools you need, for less.</span></li>
+        <li><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="13" fill="#8a3ffc"/><path d="M7.5 13.3l3.6 3.4 7.4-7.6" fill="none" stroke="#fff" stroke-width="2"/></svg><span>Switch from QuickBooks and get tax-ready fast.</span></li>
+      </ul>
+    </div>
+    <div class="stats">
+      <div class="st n"><div class="big">9<small>out of 10</small></div><p>Wave small business owners say <b>Wave is easier</b> than QuickBooks.</p></div>
+      <div class="st ph"><img src="img/stat-photo-duo.jpg" alt="A man in full colour drives a screw into a wooden frame, the desert behind him tinted purple"></div>
+      <div class="st s"><div class="big">92%</div><p>of Wave small business owners who switched from QuickBooks agree <b>Wave offers more value.</b></p></div>
+      <div class="r2"><div class="st ph" style="border:1.5px solid #c9ccd2"><img src="img/dashboard.jpg" alt="The Wave dashboard with an expenses breakdown donut chart and a cash flow bar chart" style="object-position:left top"></div><div class="st ph"><img src="img/laptop-duo.jpg" alt="A woman in full colour works on her laptop, the kitchen behind her tinted pink"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="plans" id="plans">
+  <div class="wrap">
+  <div class="phead">
+    <div><h2 class="serif">Pricing with nothing to <em>fear</em></h2><p>Start free. Upgrade when you want the books to run themselves.</p></div>
+    <div class="tog"><div class="pill"><button data-p="m">Monthly</button><button class="on" data-p="a">Annual</button></div></div>
+  </div>
+  <div class="prices">
+    <div class="pc">
+      <div class="head"><div class="tag"><span>STARTER</span>Plan</div><p class="desc">Just starting your business or looking for the basics? This is the place.</p><div class="price">$0</div><a class="btn ghost" href="#">Get started now</a></div>
+      <ul>
+        <li><svg viewBox="0 0 17 13"><path d="M1 6.5l5 5L16 1" fill="none" stroke="#001b65" stroke-width="2"/></svg><span>Unlimited estimates, invoices and bills</span></li>
+        <li><svg viewBox="0 0 17 13"><path d="M1 6.5l5 5L16 1" fill="none" stroke="#001b65" stroke-width="2"/></svg><span>Accept online payments</span></li>
+        <li><svg viewBox="0 0 17 13"><path d="M1 6.5l5 5L16 1" fill="none" stroke="#001b65" stroke-width="2"/></svg><span>Invoice on the go with the mobile app</span></li>
+        <li><svg viewBox="0 0 17 13"><path d="M1 6.5l5 5L16 1" fill="none" stroke="#001b65" stroke-width="2"/></svg><span>Cash flow and customers in one place</span></li>
+      </ul>
+    </div>
+    <div class="pc pro">
+      <span class="rec"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.6 4.2 3.8 7.4 8 8-4.2.6-7.4 3.8-8 8-.6-4.2-3.8-7.4-8-8 4.2-.6 7.4-3.8 8-8z"/></svg>Recommended</span>
+      <div class="head"><div class="tag"><span>PRO</span>Plan</div><p class="desc">Want to look more polished, save more time, and conquer cash flow? It’s Pro time.</p><div class="price" id="proPrice">$250<small>CAD/year</small><em>Billed annually</em></div><a class="btn" href="#">Get started now</a></div>
+      <p class="plus">Everything in Starter, plus:</p>
+      <ul>
+        <li><svg viewBox="0 0 17 13"><path d="M1 6.5l5 5L16 1" fill="none" stroke="#8a3ffc" stroke-width="2"/></svg><span>Lower card processing fees</span></li>
+        <li><svg viewBox="0 0 17 13"><path d="M1 6.5l5 5L16 1" fill="none" stroke="#8a3ffc" stroke-width="2"/></svg><span>Auto-import bank transactions</span></li>
+        <li><svg viewBox="0 0 17 13"><path d="M1 6.5l5 5L16 1" fill="none" stroke="#8a3ffc" stroke-width="2"/></svg><span>Auto-categorize transactions</span></li>
+        <li><svg viewBox="0 0 17 13"><path d="M1 6.5l5 5L16 1" fill="none" stroke="#8a3ffc" stroke-width="2"/></svg><span>Unlimited receipt capture</span></li>
+        <li><svg viewBox="0 0 17 13"><path d="M1 6.5l5 5L16 1" fill="none" stroke="#8a3ffc" stroke-width="2"/></svg><span>Automatic payment reminders</span></li>
+      </ul>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="tools">
+  <div class="wrap">
+    <h2 class="sec serif">Powerful tools to keep you tax-ready</h2>
+    <div class="partners">
+      <div><div class="lg"><img src="img/hrblock.png" alt="H&amp;R Block" style="height:66px"></div><h3>H&amp;R Block</h3><p>Access exclusive rates with H&amp;R Block Small Business experts to breeze through tax season. Plus seamlessly import your Wave data to file with H&amp;R Block.</p></div>
+      <div><div class="lg"><img src="img/bluevine.png" alt="Bluevine" style="height:40px;margin-bottom:12px"></div><h3>Bluevine</h3><p>Get a Bluevine business checking account to make bookkeeping even easier. It’s built for small business owners and syncs with Wave!</p></div>
+      <div><div class="lg"><img src="img/make.png" alt="Make" style="height:42px;margin-bottom:10px"></div><h3>Make.com</h3><p>Connect Wave to thousands of other apps. Design, build, and automate your workflows in minutes, right in Wave.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="learn">
+  <div class="wrap">
+    <h2 class="sec serif navy-t">Level up your tax knowledge</h2>
+    <p class="sub">Stop the tax time terror before it starts. Check out our guides to get prepared.</p>
+    <div class="arts" id="arts">
+      <a class="art" href="#" data-c="spider" data-f="T2" data-cam="0.5,0.5,1.3" data-bg="#f2a8ff" data-sh="" data-name="T2 spider"><div class="ill"><canvas></canvas></div><div class="tx"><h3>2026 tax checklist: Get ready for tax season</h3><p>As we kick off the new year, it’s time to get your business ready for tax filing season. Follow these steps to get your books in shape.</p><span class="more2">Read more<svg viewBox="0 0 17 12" aria-hidden="true"><path d="M3 6h12M10 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+      <a class="art" href="#" data-c="hydra" data-f="T2125" data-cam="0.5,0.5,1.3" data-bg="#001b65" data-sh="" data-name="Deductions hydra"><div class="ill"><canvas></canvas></div><div class="tx"><h3>The ultimate guide to self-employed tax deductions</h3><p>Everything you need to know about tax deductions for the self-employed, common examples of what you can deduct, and how to maximize those deductions.</p><span class="more2">Read more<svg viewBox="0 0 17 12" aria-hidden="true"><path d="M3 6h12M10 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+      <a class="art" href="#" data-c="snake" data-f="GST34" data-cam="0.5,0.56,1.45" data-bg="#8a3ffc" data-sh="" data-name="GST/HST cobra"><div class="ill"><canvas></canvas></div><div class="tx"><h3>5 reasons why you should file your taxes ASAP</h3><p>Although filing your taxes might not be top of mind right now, we’ve looked into the top reasons why filing your taxes now can benefit you, your business, and others.</p><span class="more2">Read more<svg viewBox="0 0 17 12" aria-hidden="true"><path d="M3 6h12M10 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <h2>Frequently Asked Questions</h2>
+  <div>
+    <div id="qs"></div>
+  </div>
+</section>
+
+
+<section class="fcta">
+  <canvas class="ftart" id="ftart" aria-label="Three crumpled CRA forms open out into a neat stack of paper"></canvas>
+  <div class="wrap"><h2 class="serif">Ready to make tax season <em>painless?</em></h2><p>Get organized, stay tax-ready all year, and file without fear.</p><a class="btn pink" href="#plans">Get started now</a></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><img src="img/footer-logo.png" alt="Wave" width="60">
+        <div class="soc">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6c0-1 .5-1.5 1.5-1.5H17V1h-3c-3 0-4 2-4 4.5V8H7.5v3.5H10V23h4V11.5h3l.5-3.5z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM17.5 5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM7 1h10a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H7a6 6 0 0 1-6-6V7a6 6 0 0 1 6-6zm0 2a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4z"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M2 8h4.5v14H2zM4.2 1.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM9 8h4.3v2c.6-1.1 2.1-2.3 4.3-2.3 4.6 0 5.4 3 5.4 6.9V22h-4.5v-6.6c0-1.6 0-3.6-2.2-3.6s-2.6 1.7-2.6 3.5V22H9z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.6 3.1z"/></svg></a>
+        </div>
+      </div>
+      <div><h4>FEATURES</h4><ul><li><a href="#">Accounting</a></li><li><a href="#">Invoicing</a></li><li><a href="#">Estimates</a></li><li><a href="#">Wave app</a></li><li><a href="#">Receipts</a></li><li><a href="#">Payments</a></li><li><a href="#">Payroll</a></li><li><a href="#">Advisors</a></li><li><a href="#">Pricing</a></li><li><a href="#">Credit card payments</a></li><li><a href="#">Bank payments</a></li><li><a href="#">Recurring billing</a></li></ul></div>
+      <div><h4>WAVE</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li><li><a href="#">Sitemap</a></li></ul></div>
+      <div><h4>HELPFUL LINKS</h4><ul><li><a href="#">Blog</a></li><li><a href="#">Help Center</a></li><li><a href="#">Invoice templates</a></li><li><a href="#">Estimate templates</a></li><li><a href="#">Accounting education center</a></li><li><a href="#">Payroll education center</a></li><li><a href="#">QuickBooks alternative</a></li><li><a href="#">Freelance Hub</a></li><li><a href="#">Small business study</a></li></ul></div>
+      <div><h4>SUPPORT &amp; TOOLS</h4><ul><li><a href="#">How support works</a></li><li><a href="#">System status</a></li><li><a href="#">Accounting calculators</a></li><li><a href="#">Invoicing generators</a></li><li><a href="#">Payroll calculators</a></li></ul></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+'use strict';
+const V = {
+  add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]],
+  sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]],
+  mul: (a, s) => [a[0] * s, a[1] * s, a[2] * s],
+  dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+  cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+  norm: (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; },
+  lerp: (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t],
+};
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const mix = (a, b, t) => a + (b - a) * t;
+function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822519) ^ Math.imul(s ^ (s >>> 13), 3266489917), (s >>>= 0) / 4294967296)); }
+function hash(i, j, k = 0) { let h = Math.imul(i * 374761393 + j * 668265263 + k * 2147483647, 1274126177); h ^= h >>> 13; h = Math.imul(h, 1103515245); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+
+/* ---------- spines: Catmull-Rom through points, parallel-transported frames ---------- */
+function spine(pts, n0, samples = 240) {
+  const P = [];
+  const cr = (p0, p1, p2, p3, t) => { const t2 = t * t, t3 = t2 * t; return [0, 1, 2].map((k) => 0.5 * (2 * p1[k] + (-p0[k] + p2[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t2 + (-p0[k] + 3 * p1[k] - 3 * p2[k] + p3[k]) * t3)); };
+  const seg = pts.length - 1;
+  for (let i = 0; i <= samples; i++) {
+    const g = (i / samples) * seg, k = Math.min(seg - 1, Math.floor(g)), t = g - k;
+    P.push(cr(pts[Math.max(0, k - 1)], pts[k], pts[k + 1], pts[Math.min(seg, k + 2)], t));
+  }
+  // arc-length parametrise
+  const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(...V.sub(P[i], P[i - 1])));
+  const tot = L[L.length - 1];
+  const T = P.map((p, i) => V.norm(V.sub(P[Math.min(P.length - 1, i + 1)], P[Math.max(0, i - 1)])));
+  const N = []; let n = V.norm(V.sub(n0, V.mul(T[0], V.dot(n0, T[0]))));
+  for (let i = 0; i < P.length; i++) { n = V.norm(V.sub(n, V.mul(T[i], V.dot(n, T[i])))); N.push(n); }
+  const B = T.map((t, i) => V.cross(N[i], t));
+  return {
+    length: tot,
+    at(s) { // s in 0..1 by arc length
+      const d = clamp(s) * tot; let lo = 0, hi = L.length - 1;
+      while (hi - lo > 1) { const m = (lo + hi) >> 1; (L[m] < d ? (lo = m) : (hi = m)); }
+      const t = (d - L[lo]) / ((L[hi] - L[lo]) || 1);
+      return { p: V.lerp(P[lo], P[hi], t), t: V.norm(V.lerp(T[lo], T[hi], t)), n: V.norm(V.lerp(N[lo], N[hi], t)), b: V.norm(V.lerp(B[lo], B[hi], t)) };
+    },
+  };
+}
+/* ---------- patch builders ----------
+   A creature is a list of patches. A patch is a (nu x nv) grid of cells over a parametric surface f(s,t) -> [x,y,z].
+   Cells are the paper's facets: a ring-to-ring cell of a polygonal tube is one flat quad, a wing panel is one flat triangle. */
+const TAU = Math.PI * 2;
+const D2R = Math.PI / 180;
+const tent = (x) => 1 - Math.abs(2 * x - 1);
+const fnum = (v) => (typeof v === 'function' ? v : () => v);
+
+// curved tube along a spine: polygonal section (nv = sides), so each ring-to-ring cell is a flat facet
+function tubeP(sp, o) {
+  const sides = o.sides || 6, rings = o.rings || 10, s0 = o.s0 || 0, s1 = o.s1 == null ? 1 : o.s1;
+  const rb = fnum(o.rb), rn = o.rn == null ? rb : fnum(o.rn);
+  return {
+    nu: rings, nv: sides, name: o.name, d0: o.d0 || 0, d1: o.d1 == null ? (o.d0 || 0) : o.d1,
+    f(s, t) {
+      const ss = s0 + (s1 - s0) * s, fr = sp.at(ss), j = Math.round(t * sides), i = Math.round(s * rings);
+      let m = 1;
+      if (o.pleat) m *= i % 2 ? 1 + o.pleat : 1 - o.pleat;
+      if (o.ridge && j % sides === 0) m *= 1 + (typeof o.ridge === 'function' ? o.ridge(ss) : o.ridge);
+      const ph = TAU * t + (o.rot == null ? Math.PI / 2 : o.rot), a = rb(ss) * m, b = rn(ss) * m;
+      return V.add(fr.p, V.add(V.mul(fr.b, Math.cos(ph) * a), V.mul(fr.n, Math.sin(ph) * b)));
+    },
+  };
+}
+// straight frustum from a to b: radii ra / rb2 are numbers or [wide, thin]
+function frustum(a, b, ra, rb2, o = {}) {
+  const sides = o.sides || 5, cells = o.cells || 1, d = V.norm(V.sub(b, a));
+  let ref = o.up || [0, 1, 0]; if (Math.abs(V.dot(ref, d)) > 0.94) ref = [0, 0, 1];
+  const b1 = V.norm(V.cross(ref, d)), n1 = V.cross(d, b1);
+  const A = Array.isArray(ra) ? ra : [ra, ra], B = Array.isArray(rb2) ? rb2 : [rb2, rb2];
+  return {
+    nu: cells, nv: sides, name: o.name, d0: o.d0 || 0, d1: o.d1 == null ? (o.d0 || 0) : o.d1,
+    f(s, t) {
+      const ph = TAU * t + (o.rot || 0), c = V.lerp(a, b, s), w = mix(A[0], B[0], s), h = mix(A[1], B[1], s);
+      return V.add(c, V.add(V.mul(b1, Math.cos(ph) * w), V.mul(n1, Math.sin(ph) * h)));
+    },
+  };
+}
+// faceted ellipsoid (abdomen, thorax)
+function domeP(c, r, o = {}) {
+  const rot = o.rot || 0, cs = Math.cos(rot), sn = Math.sin(rot);
+  return {
+    nu: o.lats || 5, nv: o.longs || 8, name: o.name, d0: o.d0 || 0, d1: o.d1 == null ? (o.d0 || 0) : o.d1,
+    f(s, t) {
+      const th = Math.PI * s, ph = TAU * t, x = r[0] * Math.sin(th) * Math.cos(ph), y = r[1] * Math.cos(th), z = r[2] * Math.sin(th) * Math.sin(ph);
+      return [c[0] + x * cs - y * sn, c[1] + x * sn + y * cs, c[2] + z];
+    },
+  };
+}
+// faceted ellipsoid laid out so the print around texture point (sc, tc) sits on the side facing C, reading left to right and upright
+function domeT(c, r, o) {
+  const C = V.norm(o.C), U = V.norm(V.sub([0, 1, 0], V.mul(C, C[1]))), R = V.cross(U, C), thc = Math.PI * o.sc, phc = TAU * o.tc;
+  const A = V.sub(V.mul(C, Math.cos(thc)), V.mul(R, Math.sin(thc))), ec = V.add(V.mul(C, Math.sin(thc)), V.mul(R, Math.cos(thc)));
+  return {
+    keep: true, uvOff: o.uvOff, nu: o.lats || 6, nv: o.longs || 10, name: o.name, d0: o.d0 || 0, d1: o.d1 == null ? (o.d0 || 0) : o.d1,
+    f(s, t) {
+      const th = Math.PI * s, dp = TAU * t - phc, e = V.sub(V.mul(ec, Math.cos(dp)), V.mul(U, Math.sin(dp))), d = V.add(V.mul(A, Math.cos(th)), V.mul(e, Math.sin(th)));
+      let y = r[1] * d[1]; if (o.flatTop != null) { const cap = o.flatTop * r[1]; if (y > cap) y = cap + (y - cap) * 0.05; }
+      if (o.flatBot != null) { const cap = -o.flatBot * r[1]; if (y < cap) y = cap + (y - cap) * 0.05; } // flat-topped, with just a hint of dome left
+      let x = r[0] * d[0]; if (o.tilt) { const ct = Math.cos(o.tilt), st = Math.sin(o.tilt); [x, y] = [x * ct - y * st, x * st + y * ct]; } // tilt about the centre: positive lifts the +x (rear) end
+      return [c[0] + x, c[1] + y, c[2] + r[2] * d[2]];
+    },
+  };
+}
+// flat panel through four corners (a b c d going round); fold = ridge along the middle of s, tfold = along t
+function quadP(a, b, c, d, o = {}) {
+  const nrm = V.norm(V.cross(V.sub(c, a), V.sub(d, b)));
+  return {
+    nu: o.nu || 2, nv: o.nv || 2, name: o.name, d0: o.d0 || 0, d1: o.d1 == null ? (o.d0 || 0) : o.d1,
+    f(s, t) {
+      const p = V.lerp(V.lerp(a, b, s), V.lerp(d, c, s), t);
+      const k = (o.fold || 0) * tent(s) + (o.tfold || 0) * tent(t);
+      return k ? V.add(p, V.mul(nrm, k)) : p;
+    },
+  };
+}
+const triP = (apex, p0, p1, o) => quadP(apex, apex, p1, p0, o);
+
+/* ---------- creatures: lists of patches, all facing left (-x), standing on y = 0 ---------- */
+const lin = (pts, sub = 6) => { const o = []; for (let i = 0; i < pts.length - 1; i++) for (let k = 0; k < sub; k++) o.push(V.lerp(pts[i], pts[i + 1], k / sub)); o.push(pts[pts.length - 1]); return o; };
+const MODELS = {};
+
+// after the Figma reference: a heavy, low four-legged dragon. Deep pleated barrel, thick segmented neck, a boxy head with an open jaw,
+// teeth, swept horns and a spiked crest, big pleated wings, short thick legs ending in claws, a dorsal row of spikes and a pointed tail.
+// heads: 1 (dragon) or 3 (hydra).
+function spikeRow(P, sp, rn, s0, s1, n, h, d) { // little triangular fins standing on top of a tube
+  for (let k = 0; k < n; k++) {
+    const s = s0 + (s1 - s0) * (k + 0.5) / n, fr = sp.at(s), r = rn(s), top = V.add(fr.p, V.mul(fr.n, r * 0.92)), L = (s1 - s0) * sp.length / n * 0.55;
+    const a = V.sub(top, V.mul(fr.t, L)), b = V.add(top, V.mul(fr.t, L * 0.6)), apex = V.add(V.add(top, V.mul(fr.n, h * (0.7 + 0.3 * Math.sin(k * 1.7)))), V.mul(fr.t, L * 1.1));
+    P.push(triP(apex, a, b, { nu: 1, nv: 1, d0: d, d1: d + 0.05 }));
+  }
+}
+function dragonHead(P, top, fwd, sc, o, d) {
+  const f = V.norm(fwd), w = V.norm(V.cross(f, [0, 1, 0])), u = V.cross(w, f), at = (a, h, z = 0) => V.add(top, V.add(V.mul(f, a * sc), V.add(V.mul(u, h * sc), V.mul(w, z * sc))));
+  const R = [0.16, 0.155, 0.125, 0.075], N = [0.15, 0.15, 0.115, 0.06], pick = (A, s) => A[Math.min(3, Math.round(s * 3))] * sc;
+  P.push(tubeP(spine([at(-0.1, 0.03), at(0.06, 0.05), at(0.2, 0.03), at(0.34, 0.0)], u, 40), { sides: 4, rings: 3, rb: (s) => pick(R, s), rn: (s) => pick(N, s), rot: Math.PI / 4, ridge: 0.25, d0: d, d1: d + 0.08 }));
+  // nose ridge and brow plates
+  for (const z of [1, -1]) P.push(triP(at(-0.06, 0.2, 0.05 * z), at(0.12, 0.1, 0.11 * z), at(-0.1, 0.08, 0.13 * z), { nu: 1, nv: 1, d0: d + 0.08, d1: d + 0.1 }));
+  // open lower jaw and teeth
+  P.push(frustum(at(-0.04, -0.08), at(0.3, -0.24), [0.13, 0.06], [0.06, 0.02], { sides: 4, up: u, d0: d + 0.05, d1: d + 0.1 }));
+  for (const z of [1, -1]) for (let k = 0; k < 2; k++) {
+    P.push(frustum(at(0.2 + k * 0.08, -0.05, 0.06 * z), at(0.21 + k * 0.08, -0.1, 0.055 * z), 0.018 * sc, 0.002, { sides: 3, d0: d + 0.1, d1: d + 0.12 }));
+    P.push(frustum(at(0.14 + k * 0.08, -0.13 - k * 0.04, 0.05 * z), at(0.15 + k * 0.08, -0.08 - k * 0.04, 0.045 * z), 0.016 * sc, 0.002, { sides: 3, d0: d + 0.1, d1: d + 0.12 }));
+  }
+  // horns or a crest of spikes fanning back
+  for (const z of [1, -1]) {
+    if (o.horns) P.push(frustum(at(-0.02, 0.1, 0.07 * z), at(-0.34, 0.4, 0.14 * z), [0.06, 0.045], 0.006, { sides: 3, d0: d + 0.1, d1: d + 0.15 }), frustum(at(-0.06, 0.06, 0.1 * z), at(-0.24, 0.16, 0.24 * z), [0.04, 0.03], 0.005, { sides: 3, d0: d + 0.1, d1: d + 0.15 }));
+    for (let k = 0; k < (o.crest || 0); k++) { const q = k / Math.max(1, o.crest - 1), b0 = at(-0.02 - q * 0.1, 0.12 - q * 0.06, 0.07 * z), b1 = at(-0.1 - q * 0.1, 0.1 - q * 0.08, (0.09 + q * 0.03) * z); P.push(triP(at(-0.24 - q * 0.14, 0.3 - q * 0.26, (0.12 + q * 0.18) * z), b0, b1, { nu: 1, nv: 1, d0: d + 0.1, d1: d + 0.15 })); }
+  }
+}
+function dragonModel(heads) {
+  const P = [], hy = heads === 3;
+  // body: a deep, low barrel, chest deeper than the hips, folded into pleated bands
+  const body = spine([[-0.4, 0.5, 0], [-0.12, 0.54, 0], [0.16, 0.52, 0], [0.44, 0.48, 0]], [0, 1, 0], 100);
+  const bR = (s) => 0.25 + 0.05 * Math.sin(Math.PI * s), bN = (s) => 0.3 - 0.08 * s + 0.03 * Math.sin(Math.PI * s);
+  P.push(tubeP(body, { sides: 6, rings: 8, rb: bR, rn: bN, pleat: 0.05, ridge: 0.18, d0: 0, d1: 0.1 }));
+  spikeRow(P, body, bN, 0.15, 0.95, 6, 0.12, 0.12);
+  // necks: thick, pleated, rising in an S to the heads
+  const neck = (base, top, fwd, d, sc) => {
+    const m1 = V.lerp(base, top, 0.4), m2 = V.lerp(base, top, 0.75), sp = spine([base, [m1[0] + 0.08, m1[1], m1[2]], [m2[0] - 0.05, m2[1], m2[2]], top], [1, 0, 0], 100), nR = (s) => mix(0.17, 0.12, s) * sc;
+    P.push(tubeP(sp, { sides: 4, rings: Math.round(5 + sp.length * 6), rb: nR, rn: nR, pleat: 0.09, rot: Math.PI / 4, ridge: 0.18, d0: d, d1: d + 0.15 }));
+    if (hy) spikeRow(P, sp, nR, 0.15, 0.9, 4, 0.08, d + 0.1);
+    dragonHead(P, top, fwd, sc, hy ? { crest: 5 } : { horns: true, crest: 2 }, d + 0.15);
+  };
+  if (hy) {
+    neck([-0.32, 0.66, 0.04], [-0.48, 1.62, 0.1], [-1, 0.15, 0.3], 0.1, 0.9);
+    neck([-0.34, 0.6, 0.16], [-1.02, 1.2, 0.36], [-1, 0.05, 0.25], 0.12, 0.9);
+    neck([-0.2, 0.66, -0.12], [0.1, 1.38, -0.22], [-0.6, 0.1, 0.55], 0.12, 0.9);
+  } else neck([-0.34, 0.64, 0], [-0.5, 1.26, 0], [-1, 0.08, 0], 0.1, 1.05);
+  // wings: leading spar and five pleated triangular panels fanning back from the shoulder
+  for (const sd of [1, -1]) {
+    const S = [-0.06, 0.8, 0.2 * sd], W = hy ? 0.62 : 1;
+    const T = [[-0.14, 1.56, 0.46], [0.18, 1.38, 0.54], [0.52, 1.44, 0.6], [0.92, 1.36, 0.64], [0.76, 1.1, 0.5], [0.5, 0.9, 0.4]].map(([x, y, z]) => V.add(S, V.mul(V.sub([x, y, z * sd], S), W)));
+    P.push(frustum(S, T[0], 0.055, 0.012, { sides: 4, d0: 0.3, d1: 0.45 }), frustum(S, T[2], 0.035, 0.008, { sides: 3, d0: 0.35, d1: 0.5 }));
+    for (let i = 0; i < T.length - 1; i++) P.push(triP(S, T[i], T[i + 1], { nu: 3, nv: 2, fold: (i % 2 ? -1 : 1) * 0.09 * sd, d0: 0.4, d1: 0.6 }));
+  }
+  // legs: short and thick, big triangular haunches, each foot with three claws and a dewclaw
+  const claws = (ank, dir, sd, d) => { for (const o of [-1, 0, 1]) P.push(frustum(ank, [ank[0] + dir * 0.16, 0.006, ank[2] + o * 0.075 * sd + 0.02 * sd], [0.045, 0.035], 0.004, { sides: 3, d0: d, d1: d + 0.05 })); P.push(frustum(ank, [ank[0] - dir * 0.08, 0.01, ank[2]], [0.03, 0.025], 0.004, { sides: 3, d0: d, d1: d + 0.05 })); };
+  for (const sd of [1, -1]) {
+    const s0 = [-0.26, 0.44, 0.22 * sd], e = [-0.2, 0.22, 0.3 * sd], wr = [-0.28, 0.05, 0.3 * sd];
+    P.push(frustum(s0, e, [0.18, 0.15], [0.1, 0.095], { sides: 4, d0: 0.3, d1: 0.35 }), frustum(e, wr, [0.1, 0.095], [0.075, 0.07], { sides: 4, d0: 0.35, d1: 0.4 }));
+    claws(wr, -1, sd, 0.4);
+    const h0 = [0.3, 0.42, 0.26 * sd], k = [0.12, 0.22, 0.36 * sd], an = [0.34, 0.1, 0.34 * sd], ft = [0.28, 0.05, 0.34 * sd];
+    P.push(frustum(h0, k, [0.27, 0.22], [0.12, 0.11], { sides: 4, d0: 0.3, d1: 0.35 }), frustum(k, an, [0.12, 0.11], [0.075, 0.07], { sides: 4, d0: 0.35, d1: 0.4 }), frustum(an, ft, [0.065, 0.06], [0.06, 0.055], { sides: 4, d0: 0.4, d1: 0.42 }));
+    claws(ft, -1, sd, 0.42);
+  }
+  // tail: pleated, rising to a point (the hydra's sweeps out and curls up to an arrowhead)
+  const tp = hy ? [[0.42, 0.5, 0], [0.76, 0.4, 0], [1.06, 0.48, 0], [1.22, 0.76, 0], [1.18, 1.04, 0], [1.04, 1.16, 0]] : [[0.42, 0.5, 0], [0.72, 0.52, 0], [0.98, 0.7, 0], [1.2, 1.0, 0]];
+  const tail = spine(tp, [0, 1, 0], 140), tR = (s) => 0.15 * Math.pow(1 - s, 0.85) + 0.012, tN = (s) => 0.12 * Math.pow(1 - s, 0.85) + 0.01;
+  P.push(tubeP(tail, { sides: 4, rings: hy ? 14 : 9, rb: tR, rn: tN, pleat: 0.1, rot: Math.PI / 4, ridge: 0.3, d0: 0.2, d1: 1 }));
+  spikeRow(P, tail, tN, 0.05, 0.85, hy ? 8 : 5, 0.07, 0.6);
+  const e1 = tail.at(1), e0 = tail.at(0.96), side = V.norm(V.cross(e1.t, [0, 0, 1]));
+  P.push(triP(V.add(e1.p, V.mul(e1.t, 0.16)), V.add(e0.p, V.mul(side, 0.12)), V.add(e0.p, V.mul(side, -0.12)), { nu: 2, nv: 1, d0: 0.95, d1: 1 }));
+  P.printScale = 0.62;
+  return P;
+}
+MODELS.dragon = () => dragonModel(1);
+
+MODELS.scorpion = () => {
+  // after the Figma reference: broad plated body, thick five-segment tail hooking forward over the back, heavy flat pincers, short sturdy legs
+  const P = [];
+  const body = spine([[-0.62, 0.27, 0], [-0.3, 0.3, 0], [0.05, 0.31, 0], [0.38, 0.32, 0], [0.56, 0.36, 0]], [0, 1, 0], 120);
+  const bw = (s) => (s < 0.28 ? mix(0.2, 0.36, Math.sin(s / 0.28 * Math.PI / 2)) : mix(0.36, 0.17, Math.pow((s - 0.28) / 0.72, 1.3)));
+  P.push(tubeP(body, { sides: 8, rings: 9, rb: bw, rn: (s) => bw(s) * 0.58, pleat: 0.06, rot: Math.PI / 2, ridge: 0.22, d0: 0, d1: 0.15 }));
+  const tail = spine([[0.5, 0.36, 0], [0.76, 0.46, 0], [0.94, 0.66, 0], [0.95, 0.9, 0], [0.82, 1.06, 0], [0.6, 1.1, 0], [0.47, 1.0, 0]], [0, 0, 1], 220);
+  P.push(tubeP(tail, { sides: 6, rings: 10, rb: (s) => mix(0.2, 0.13, s), rn: (s) => mix(0.17, 0.12, s), pleat: 0.16, ridge: 0.18, d0: 0.15, d1: 0.9 }));
+  P.push(frustum([0.47, 1.0, 0], [0.4, 0.8, 0], [0.09, 0.08], [0.012, 0.01], { sides: 4, up: [0, 0, 1], d0: 0.9, d1: 1 }));
+  for (const sd of [1, -1]) {
+    const a = [-0.5, 0.28, 0.16 * sd], b = [-0.74, 0.32, 0.4 * sd], c = [-0.98, 0.26, 0.5 * sd], h = [-1.2, 0.22, 0.55 * sd];
+    P.push(frustum(a, b, [0.08, 0.07], [0.07, 0.065], { sides: 4, d0: 0.25, d1: 0.35 }), frustum(b, c, [0.075, 0.065], [0.1, 0.07], { sides: 4, d0: 0.35, d1: 0.42 }));
+    P.push(frustum(c, h, [0.25, 0.11], [0.22, 0.1], { sides: 4, rot: Math.PI / 4, d0: 0.42, d1: 0.48 }));
+    P.push(frustum(h, [-1.56, 0.17, 0.46 * sd], [0.12, 0.07], [0.01, 0.01], { sides: 4, rot: Math.PI / 4, d0: 0.48, d1: 0.56 }), frustum([h[0] + 0.03, h[1], h[2] + 0.07 * sd], [-1.48, 0.16, 0.7 * sd], [0.1, 0.06], [0.01, 0.01], { sides: 4, rot: Math.PI / 4, d0: 0.48, d1: 0.56 }));
+    for (let n = 0; n < 4; n++) {
+      const x = -0.3 + n * 0.17, root = [x, 0.27, 0.22 * sd], knee = [x - 0.02 + (n - 1.5) * 0.05, 0.42, 0.46 * sd], foot = [x - 0.08 + (n - 1.5) * 0.13, 0.01, 0.66 * sd];
+      P.push(frustum(root, knee, [0.075, 0.065], [0.06, 0.055], { sides: 4, d0: 0.25, d1: 0.3 }), frustum(knee, foot, [0.06, 0.055], 0.012, { sides: 4, d0: 0.3, d1: 0.4 }));
+    }
+  }
+  P.printScale = 0.62;
+  return P;
+};
+
+const SPIDER_TITLE_DIR = [-0.02, 0.95, 0.3];
+MODELS.spider = () => {
+  // after the Figma reference: big faceted abdomen with the form title across its top, short thick legs bent high at the knee
+  const P = [];
+  P.push(domeT([0.3, 0.58, 0], [0.5, 0.43, 0.45], { lats: 7, longs: 12, sc: 0.5, tc: 0.23, uvOff: [0.262, -0.092, 1.15, 2.3], C: SPIDER_TITLE_DIR, flatTop: 0.42, flatBot: 0.42, tilt: 0.5, d0: 0, d1: 0.1 }));
+  P.push(domeP([-0.18, 0.5, 0], [0.28, 0.21, 0.27], { lats: 5, longs: 9, d0: 0, d1: 0.1 }));
+  P.push(domeP([-0.44, 0.45, 0], [0.13, 0.11, 0.15], { lats: 4, longs: 7, d0: 0.1, d1: 0.15 }));
+  for (const sd of [1, -1]) P.push(frustum([-0.52, 0.4, 0.05 * sd], [-0.6, 0.24, 0.045 * sd], 0.04, 0.008, { sides: 3, d0: 0.15, d1: 0.2 }));
+  const ang = [58, 22, -14, -50];
+  for (const sd of [1, -1]) ang.forEach((a, n) => {
+    const A = a * D2R, dir = [-Math.sin(A), 0, Math.cos(A) * sd], root = [-0.3 + 0.12 * n, 0.48, 0.2 * sd];
+    const at = (d, h) => V.add(root, [dir[0] * d, h, dir[2] * d]);
+    // four segments, each folded with a joint block: femur rises, patella turns, tibia drops, a thin tarsus to the point
+    const p0 = at(0, 0), p1 = at(0.26, 0.32), p2 = at(0.4, 0.3), p3 = at(0.66, -0.12), p4 = at(0.8 + n * 0.02, -0.47);
+    P.push(frustum(p0, p1, [0.085, 0.075], [0.07, 0.062], { sides: 4, up: [0, 1, 0], d0: 0.2, d1: 0.3 }), frustum(p1, p2, [0.075, 0.068], [0.065, 0.06], { sides: 4, d0: 0.3, d1: 0.4 }));
+    P.push(frustum(p2, p3, [0.062, 0.056], [0.045, 0.04], { sides: 4, d0: 0.4, d1: 0.65 }), frustum(p3, p4, [0.042, 0.038], [0.008, 0.008], { sides: 4, d0: 0.65, d1: 0.9 }));
+  });
+  P.printScale = 0.62;
+  return P;
+};
+
+// cobra / hydra neck: flat pleated hood, wedge head, tapering body; widths by arc length so any spine works
+function cobraPatches(sp, o = {}) {
+  const Lg = sp.length, hood = o.hood == null ? 0.2 : o.hood, tail = o.tailFrom == null ? 1e9 : o.tailFrom;
+  const lat = (a) => { if (a < 0.05) return mix(0.03, 0.07, a / 0.05); if (a < 0.17) return 0.075; if (a < 0.86) return 0.09 + hood * Math.pow(Math.sin(Math.PI * Math.pow((a - 0.17) / 0.69, 0.75)), 0.9); if (a < 1.2) return mix(0.09, 0.105, (a - 0.86) / 0.34); return a < tail ? 0.105 : mix(0.105, 0.008, Math.pow(Math.min(1, (a - tail) / (Lg - tail)), 0.9)); };
+  const thk = (a) => { if (a < 0.05) return mix(0.025, 0.055, a / 0.05); if (a < 0.17) return 0.058; if (a < 0.86) return mix(0.058, 0.04, Math.sin(Math.PI * (a - 0.17) / 0.69)); return lat(a) * 0.95; };
+  const K = o.thick || 1;
+  return [tubeP(sp, { sides: 6, rings: Math.ceil(Lg / 0.085), rb: (s) => thk(s * Lg) * K, rn: (s) => lat(s * Lg) * K, rot: Math.PI / 2, d0: o.d0 || 0, d1: o.d1 == null ? 1 : o.d1 })];
+}
+MODELS.snake = () => {
+  // faces the viewer with its hood spread, neck dropping into a flat coil
+  const pts = [[-0.2, 1.42, 0.5], [-0.12, 1.48, 0.34], [-0.08, 1.42, 0.2], [-0.02, 1.14, 0.1], [0.02, 0.8, 0.12], [0.0, 0.48, 0.04], [0.1, 0.32, -0.04]];
+  const c = [0.08, 0, -0.1];
+  for (let k = 0; k <= 22; k++) { const q = k / 22, th = 0.9 + q * Math.PI * 2 * 1.25, r = 0.34 + q * 0.06; pts.push([c[0] + Math.cos(th) * r, 0.13 + (1 - q) * 0.2, c[2] + Math.sin(th) * r]); }
+  { const e = pts[pts.length - 1], th = 0.9 + Math.PI * 2 * 1.25 + 0.4; for (let k = 1; k <= 3; k++) pts.push([e[0] + Math.cos(th) * 0.2 * k, 0.1 + k * 0.03, e[2] + Math.sin(th) * 0.2 * k]); }
+  const P = cobraPatches(spine(pts, [1, 0, 0], 400), { tailFrom: 4.3, thick: 1.6, hood: 0.07 }); P.printScale = 0.62; return P;
+};
+MODELS.hydra = () => dragonModel(3);
+
+function lotusModel(rings) {
+  return () => {
+    const P = [];
+    rings.forEach((R, ri) => {
+      const [n, r0, h0, a0, a1, L, W, ph, cup] = R;
+      for (let k = 0; k < n; k++) {
+        const th = ph + TAU * k / n, rad = [Math.cos(th), 0, Math.sin(th)], lat = [-Math.sin(th), 0, Math.cos(th)], NU = 7, line = [[r0 * rad[0], h0, r0 * rad[2]]];
+        for (let i = 1; i <= NU; i++) { const s = (i - 0.5) / NU, al = mix(a0, a1, s) * D2R, d = [Math.sin(al) * rad[0], Math.cos(al), Math.sin(al) * rad[2]]; line.push(V.add(line[i - 1], V.mul(d, L / NU))); }
+        const wd = (s) => W * (s < 0.4 ? mix(0.3, 1, Math.sin(s / 0.4 * Math.PI / 2)) : Math.pow(Math.max(0, 1 - (s - 0.4) / 0.6), 0.8));
+        P.push({ nu: NU, nv: 4, d0: ri * 0.3, d1: ri * 0.3 + 0.3, f(s, t) { const i = Math.round(s * NU), q = 2 * t - 1, w = wd(s) * q, c = Math.abs(q); return V.add(line[i], V.add(V.mul(lat, w), V.add(V.mul(rad, -cup * wd(s) * c * c), [0, cup * 0.3 * wd(s) * c * c, 0]))); } });
+      }
+    });
+    return P;
+  };
+}
+// [petals, base radius, base height, tilt at base, tilt at tip (deg from vertical), length, half width, phase, cup]
+MODELS.lotus = lotusModel([[8, 0.34, 0.02, 80, 62, 1.1, 0.3, 0, 0.45], [8, 0.22, 0.05, 52, 28, 1.0, 0.27, Math.PI / 8, 0.5], [8, 0.1, 0.08, 26, 6, 0.85, 0.22, 0, 0.5], [6, 0.03, 0.1, 10, 2, 0.5, 0.15, 0.3, 0.4]]);
+MODELS.lotus2 = lotusModel([[5, 0.3, 0.02, 84, 76, 1.2, 0.42, 0, 0.3], [5, 0.2, 0.05, 66, 48, 1.05, 0.38, Math.PI / 5, 0.35], [5, 0.1, 0.08, 40, 22, 0.8, 0.3, 0, 0.4]]);
+MODELS.lotus3 = lotusModel([[12, 0.26, 0.02, 40, 20, 1.15, 0.2, 0, 0.35], [12, 0.17, 0.04, 24, 10, 1.0, 0.18, Math.PI / 12, 0.35], [12, 0.08, 0.06, 12, 4, 0.8, 0.15, 0, 0.35]]);
+
+// sheets lying flat then curling up (closing CTA); one fixed patch so the print stays whole
+[[1.3, 0.5, 0.0, [0, 0, 0.0]], [0.9, 0.42, 0.3, [0.03, 0.01, 0.14]], [0.7, 0.34, 0.55, [0.06, 0.02, 0.3]]].forEach(([R0, start, tmax, off], n) => {
+  MODELS['curl' + n] = () => [{
+    fixed: true, portrait: true, nu: 30, nv: 14, d0: 0, d1: 0,
+    // live: the curl breathes with time (bends, never stretches: arc length is kept)
+    live: (u, v, tm) => { const w = Math.sin(tm * 0.9 + n * 2.1) * 0.5 + 0.5; return MODELS['curl' + n].fn(u, v, tmax + 0.12 + 0.16 * w, start - 0.04 * w); },
+    f(u, v) { return MODELS['curl' + n].fn(u, v, tmax, start); },
+  }];
+  MODELS['curl' + n].fn = (u, v, tmax, start) => { const L = 2.4, s0 = start * L, sa = u * L, x = (v - 0.5) * 1.7; let y = 0, z = sa; if (sa > s0) { const th = Math.min((sa - s0) / R0, tmax), rem = Math.max(0, (sa - s0) - th * R0); y = R0 * (1 - Math.cos(th)) + rem * Math.sin(th); z = s0 + R0 * Math.sin(th) + rem * Math.cos(th); } return [x + off[0], y + off[1], -(z - L / 2) + off[2]]; };
+});
+
+// the plain sheet: a portrait CRA form (8.5 x 11)
+MODELS.sheet = () => [{ fixed: true, nu: 80, nv: 104, d0: 0, d1: 0, f: (u, v) => [(u - 0.5) * SHEET_W, 0, (v - 0.5) * SHEET] }];
+/* the flattened creature is a folded packet of the form; it opens flap by flap.
+   Folding order (unfolding runs it backwards): top band, bottom band, then both side bands together.
+   Each flap turns over its crease line on top of the stack. f: 1 = packet, 0 = flat. */
+const XFW = 0.08; // half-width of the cross-fade window in k: both packets are fully closed, and identical in size, throughout it
+const PK_X = 0.45, PK_Z = 0.5, PKS = 0.62; // PKS: the creature's closed packet is this fraction of the form's, which the form's packet grows from while it opens
+function foldsFor(W, H, ox = 0, oz = 0, c = 0.3) {
+  const px = W * PK_X, pz = H * PK_Z;
+  // three folds only: the top band, the bottom band, then both side bands together
+  // then the four corners fold in diagonally, and the corners that leaves fold in once more, so the packet's outline turns round like the abdomen it becomes
+  const a = 0.5 * px, b = 0.5 * pz, e = 0.2 * Math.min(px, pz), un = (x, z) => { const l = Math.hypot(x, z); return [x / l, z / l]; }, c1 = [], c2 = [];
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    const nc = un(sx / a, sz / b), A = [ox + sx * (px - a), oz + sz * pz], B = [ox + sx * px, oz + sz * (pz - b)], nA = un(nc[0], nc[1] + sz), nB = un(nc[0] + sx, nc[1]);
+    c1.push({ p: A, n: nc }); c2.push({ p: [A[0] - nA[0] * e, A[1] - nA[1] * e], n: nA }, { p: [B[0] - nB[0] * e, B[1] - nB[1] * e], n: nB });
+  }
+  return [[{ p: [ox, oz - pz], n: [0, -1] }], [{ p: [ox, oz + pz], n: [0, 1] }], [{ p: [ox - px, oz], n: [-1, 0] }, { p: [ox + px, oz], n: [1, 0] }], c1, c2];
+}
+const sheetFolds = () => [...foldsFor(SHEET_W / 2, SHEET / 2), [{ p: [0, 0], n: [1, 0] }]]; // ... then one last fold in half: it lands the plain back of the paper on top, which hides the swap between the creature's print and the form's
+let SF = null;
+// fold the point (x, y, z) through the flap sequence sf at progress f (0 = flat, 1 = closed packet)
+function sheetFoldPoint(x, z, f, out, sf, y0 = 0) {
+  SF = SF || sheetFolds(); sf = sf || SF; const N = sf.length, t = f * N; let px = x, py = y0, pz = z;
+  for (let i = 0; i < N; i++) {
+    const e = clamp((t - i * (N - 1.8) / Math.max(1, N - 1)) / 1.8), ee = e < 0.5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2; if (ee <= 0) continue;
+    const th = Math.PI * ee;
+    for (let fi = 0; fi < sf[i].length; fi++) { const F = sf[i][fi], ya = 0.003 * (i + 1) + 0.0012 * fi;
+      const dc = (px - F.p[0]) * F.n[0] + (pz - F.p[1]) * F.n[1]; if (dc <= 0) continue;
+      const dy = py - ya, nd = dc * Math.cos(th) - dy * Math.sin(th), ny = dc * Math.sin(th) + dy * Math.cos(th);
+      px += F.n[0] * (nd - dc); pz += F.n[1] * (nd - dc); py = ya + ny;
+    }
+  }
+  out[0] = px; out[1] = py; out[2] = pz; return out;
+}
+/* ---------- patches -> one mesh: split long patches, lay all patches out on the sheet by area, weld, find creases ---------- */
+const SHEET = 3.3, FORM_ASP = 11 / 8.5, SHEET_W = SHEET / FORM_ASP;
+function measure(p) {
+  const nu = p.nu, nv = p.nv, G = [];
+  for (let i = 0; i <= nu; i++) { G[i] = []; for (let j = 0; j <= nv; j++) G[i][j] = p.f(i / nu, j / nv); }
+  let area = 0, ls = 0, lt = 0;
+  for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
+    const a = G[i][j], b = G[i + 1][j], c = G[i + 1][j + 1], d = G[i][j + 1];
+    area += 0.5 * (Math.hypot(...V.cross(V.sub(b, a), V.sub(c, a))) + Math.hypot(...V.cross(V.sub(c, a), V.sub(d, a))));
+  }
+  for (let j = 0; j <= nv; j++) { let l = 0; for (let i = 0; i < nu; i++) l += Math.hypot(...V.sub(G[i + 1][j], G[i][j])); ls += l / (nv + 1); }
+  for (let i = 0; i <= nu; i++) { let l = 0; for (let j = 0; j < nv; j++) l += Math.hypot(...V.sub(G[i][j + 1], G[i][j])); lt += l / (nu + 1); }
+  // which way do the natural normals point? away from the patch centre (closed shapes) so smoothing and creases agree
+  let cen = [0, 0, 0], cnt = 0; for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) { cen = V.add(cen, G[i][j]); cnt++; }
+  cen = V.mul(cen, 1 / cnt);
+  let sgn = 0; for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = G[i][j], n = V.cross(V.sub(G[i + 1][j], a), V.sub(G[i][j + 1], a)); sgn += V.dot(n, V.sub(a, cen)); }
+  return { area, ls: Math.max(ls, 1e-4), lt: Math.max(lt, 1e-4), flip: sgn < 0 };
+}
+function splitPatch(p, maxAspect = 2.2) {
+  if (p.fixed || p.keep) return [p];
+  const m = measure(p);
+  const nS = Math.max(1, Math.min(p.nu, Math.ceil(m.ls / m.lt / maxAspect - 0.15))), nT = Math.max(1, Math.min(p.nv, Math.ceil(m.lt / m.ls / maxAspect - 0.15)));
+  const out = [];
+  for (let a = 0; a < nS; a++) for (let b = 0; b < nT; b++) {
+    const i0 = Math.round(a * p.nu / nS), i1 = Math.round((a + 1) * p.nu / nS), j0 = Math.round(b * p.nv / nT), j1 = Math.round((b + 1) * p.nv / nT);
+    const s0 = i0 / p.nu, s1 = i1 / p.nu, t0 = j0 / p.nv, t1 = j1 / p.nv;
+    out.push({ nu: i1 - i0, nv: j1 - j0, d0: p.d0 + (p.d1 - p.d0) * s0, d1: p.d0 + (p.d1 - p.d0) * s1, f: (s, t) => p.f(s0 + (s1 - s0) * s, t0 + (t1 - t0) * t), parent: p });
+  }
+  return out;
+}
+function treemap(items, x, y, w, h, out) {
+  if (items.length === 1) { out[items[0].id] = [x, y, w, h]; return; }
+  const total = items.reduce((a, b) => a + b.w, 0); let acc = 0, best = 1, bd = 1e9;
+  for (let k = 1; k < items.length; k++) { acc += items[k - 1].w; const d = Math.abs(acc - total / 2); if (d < bd) { bd = d; best = k; } }
+  const A = items.slice(0, best), B = items.slice(best), fa = A.reduce((a, b) => a + b.w, 0) / total;
+  if (w >= h) { treemap(A, x, y, w * fa, h, out); treemap(B, x + w * fa, y, w * (1 - fa), h, out); } else { treemap(A, x, y, w, h * fa, out); treemap(B, x, y + h * fa, w, h * (1 - fa), out); }
+}
+const wkey = (p) => Math.round(p[0] * 2000) + ',' + Math.round(p[1] * 2000) + ',' + Math.round(p[2] * 2000);
+const smooth01 = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+function buildMesh(patches) {
+  const list = [];
+  patches.forEach((p) => { const flip = p.fixed ? !!p.flip : measure(p).flip; splitPatch(p).forEach((c) => { c.flip = flip; c.keep = p.keep; c.uvOff = p.uvOff; list.push(c); }); });
+  list.forEach((p) => { const m = measure(p); p.area = m.area; p.ls = m.ls; p.lt = m.lt; });
+  // lay every patch out on the unit sheet in proportion to its paper area, so the print has the same scale everywhere
+  if (list.length === 1) list[0].rect = [0, 0, 1, 1]; else {
+    const items = list.map((p, id) => ({ id, w: Math.max(p.area, 0.0008) })).sort((a, b) => b.w - a.w), R = {};
+    const PS = patches.printScale || 0.4; treemap(items, 0, 0, PS, PS * FORM_ASP, R); list.forEach((p, id) => { const [x, y, w, h] = R[id]; p.rect = [x, y / FORM_ASP, w, h / FORM_ASP]; });
+  }
+  const V0 = [], FLAT = [], UV = [], DL = [], WELD = [], TRI = [], SGN = [], wmap = new Map();
+  list.forEach((p) => {
+    const [x, y, w, h] = p.rect, asp = p.ls / p.lt, pw = w / (h * (p.fixed ? 1 : FORM_ASP)), swap = !p.fixed && !p.keep && Math.abs(Math.log(asp * pw)) < Math.abs(Math.log(asp / pw));
+    const base = V0.length, nu = p.nu, nv = p.nv, id = (i, j) => base + i * (nv + 1) + j;
+    for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) {
+      const s = i / nu, t = j / nv, f = p.f(s, t);
+      let a, b; if (swap) { a = x + w * t; b = y + h * s; } else { a = x + w * s; b = y + h * t; }
+      if (p.uvOff) { const ku = p.uvOff[2] || 1, kv = p.uvOff[3] || ku; a = a * ku + p.uvOff[0]; b = b * kv + p.uvOff[1]; } // sample a different part of the form (the title block)
+      if (p.uvFlip) { a = 1 - a; b = 1 - b; }
+      if (p.portrait) { const a2 = 1 - t, b2 = 1 - s; a = a2; b = b2; }
+      V0.push(f); UV.push([a, b]); FLAT.push([(a - 0.5) * SHEET_W, 0, (b - 0.5) * SHEET]); DL.push(p.d0 + (p.d1 - p.d0) * s);
+      const k = wkey(f); let wi = wmap.get(k); if (wi == null) { wi = wmap.size; wmap.set(k, wi); } WELD.push(wi);
+    }
+    for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
+      const c00 = id(i, j), c10 = id(i + 1, j), c11 = id(i + 1, j + 1), c01 = id(i, j + 1);
+      const q1 = V.sub(V0[c00], V0[c11]), q2 = V.sub(V0[c10], V0[c01]);
+      const tris = V.dot(q1, q1) <= V.dot(q2, q2) ? [[c00, c10, c11], [c00, c11, c01]] : [[c00, c10, c01], [c10, c11, c01]];
+      for (const T of tris) { // wind so the flat sheet faces up (+y); all natural windings share the (s,t) orientation
+        const A = UV[T[0]], B = UV[T[1]], C = UV[T[2]], ny = (B[1] - A[1]) * (C[0] - A[0]) - (B[0] - A[0]) * (C[1] - A[1]), sw = ny < 0;
+        TRI.push(sw ? [T[0], T[2], T[1]] : T); SGN.push((p.flip ? -1 : 1) * (sw ? -1 : 1));
+      }
+    }
+  });
+  const dmax = Math.max(...DL) || 1; for (let i = 0; i < DL.length; i++) DL[i] /= dmax;
+  const nT = TRI.length, nVtx = V0.length;
+  const M = { nVtx, nT, fold: new Float32Array(nVtx * 3), flat: new Float32Array(nVtx * 3), uv: new Float32Array(nVtx * 2), dly: new Float32Array(nVtx), tri: new Uint32Array(nT * 3), weld: new Int32Array(nVtx), sgn: new Float32Array(nT), crease: new Float32Array(nT * 3) };
+  for (let i = 0; i < nVtx; i++) { M.fold.set(V0[i], i * 3); M.flat.set(FLAT[i], i * 3); M.uv.set(UV[i], i * 2); M.dly[i] = DL[i]; M.weld[i] = WELD[i]; }
+  for (let t = 0; t < nT; t++) { M.tri.set(TRI[t], t * 3); M.sgn[t] = SGN[t]; }
+  // adjacency by welded corner, and crease strength per triangle edge (angle between outward face normals; signed: +concave, -convex)
+  const nW = wmap.size, adj = Array.from({ length: nW }, () => []), emap = new Map(), fn = [], ctr = [];
+  for (let t = 0; t < nT; t++) {
+    const a = V0[TRI[t][0]], b = V0[TRI[t][1]], c = V0[TRI[t][2]], n = V.cross(V.sub(b, a), V.sub(c, a)), l = Math.hypot(...n);
+    fn.push(l < 1e-10 ? [0, 0, 0] : V.mul(n, SGN[t] / l)); ctr.push(V.mul(V.add(V.add(a, b), c), 1 / 3));
+    for (let k = 0; k < 3; k++) { adj[WELD[TRI[t][k]]].push(t); const w0 = WELD[TRI[t][(k + 1) % 3]], w1 = WELD[TRI[t][(k + 2) % 3]], key = Math.min(w0, w1) * 65536 + Math.max(w0, w1); (emap.get(key) || emap.set(key, []).get(key)).push([t, k]); }
+  }
+  emap.forEach((L) => {
+    if (L.length !== 2) return; const [[t1, k1], [t2, k2]] = L, d = V.dot(fn[t1], fn[t2]);
+    if (d === 0 && (!fn[t1][0] && !fn[t1][1] && !fn[t1][2])) return;
+    const ang = Math.acos(Math.max(-1, Math.min(1, d))), st = smooth01(0.55, 1.0, ang);
+    const conc = V.dot(fn[t1], V.sub(ctr[t2], ctr[t1])) > 0 ? 1 : -1;
+    M.crease[t1 * 3 + k1] = M.crease[t2 * 3 + k2] = st * conc;
+  });
+  M.adj = adj; M.fn = fn; if (patches.length === 1 && patches[0].portrait) M.asp = 2.4 / 1.7; if (patches.length === 1 && patches[0].live) { M.live = patches[0].live; M.lnu = patches[0].nu; M.lnv = patches[0].nv; }
+  return M;
+}
+
+/* ---------- printed CRA forms (texture) ---------- */
+const FORMS = {
+  T2: { code: 'T2 E (26)', title: 'T2 Corporation Income Tax Return', sub: 'Summary of tax and credits', lines: [['001', 'Business number (BN)'], ['060', 'Tax year start'], ['061', 'Tax year end'], ['300', 'Net income or (loss) for income tax purposes'], ['360', 'Taxable income'], ['400', 'Small business deduction'], ['550', 'Base amount of Part I tax'], ['700', 'Part I tax payable'], ['760', 'Total tax payable'], ['840', 'Instalments paid'], ['890', 'Total credits'], ['784', 'Refund code'], ['', 'Balance owing']] },
+  PD7A: { code: 'PD7A', title: 'Statement of Account for Current Source Deductions', sub: 'Remittance voucher – payroll', lines: [['', 'Gross payroll in remitting period'], ['', 'Number of employees in last pay period'], ['', 'CPP contributions – employee'], ['', 'CPP contributions – employer'], ['', 'EI premiums – employee'], ['', 'EI premiums – employer'], ['', 'Income tax deducted'], ['', 'Current source deductions'], ['', 'Amount of payment'], ['', 'Payroll account number'], ['', 'Remitting period ending'], ['', 'Due date'], ['', 'Penalty and interest']] },
+  T5018: { code: 'T5018 Summary', title: 'Summary of Contract Payments', sub: 'Construction subcontractors', lines: [['', 'Reporting period end'], ['', 'Payer’s program account number'], ['22', 'Recipient type'], ['24', 'Social insurance number'], ['26', 'Business number'], ['27', 'Contractor’s name'], ['82', 'Total contract payments'], ['', 'Number of T5018 slips'], ['', 'Address of payer'], ['', 'Contact person'], ['', 'Telephone number'], ['', 'Certification'], ['', 'Signature of authorized person']] },
+  T4SUM: { code: 'T4 Summary', title: 'Summary of Remuneration Paid', sub: 'Employer’s account number', lines: [['88', 'Total number of T4 slips filed'], ['14', 'Employment income'], ['16', 'Employees’ CPP contributions'], ['27', 'Employer’s CPP contributions'], ['18', 'Employees’ EI premiums'], ['19', 'Employer’s EI premiums'], ['22', 'Income tax deducted'], ['80', 'Total deductions reported'], ['82', 'Minus: remittances'], ['84', 'Overpayment'], ['86', 'Balance due'], ['76', 'Person to contact'], ['', 'Certification']] },
+  T1: { code: 'T1 2026', title: 'Income Tax and Benefit Return', sub: 'Step 2 – Total income', lines: [['10100', 'Employment income (box 14 of all T4 slips)'], ['12000', 'Taxable amount of dividends'], ['12100', 'Interest and other investment income'], ['13500', 'Business income – Net'], ['15000', 'Total income'], ['20800', 'RRSP deduction'], ['23600', 'Net income'], ['26000', 'Taxable income'], ['35000', 'Total federal non-refundable tax credits'], ['43500', 'Total payable'], ['48200', 'Total credits'], ['48400', 'Refund'], ['48500', 'Balance owing']] },
+  T2125: { code: 'T2125 E (26)', title: 'Statement of Business or Professional Activities', sub: 'Part 4 – Net income (loss) before adjustments', lines: [['8000', 'Adjusted gross sales'], ['8299', 'Gross business income'], ['8521', 'Advertising'], ['8523', 'Meals and entertainment'], ['8690', 'Insurance'], ['8810', 'Office expenses'], ['8811', 'Office stationery and supplies'], ['8860', 'Professional fees'], ['9200', 'Travel expenses'], ['9220', 'Utilities'], ['9281', 'Motor vehicle expenses'], ['9368', 'Total expenses'], ['9369', 'Net income (loss)']] },
+  GST34: { code: 'GST34-2 E (26)', title: 'Goods and Services Tax / Harmonized Sales Tax Return', sub: 'Reporting period', lines: [['101', 'Sales and other revenue'], ['103', 'GST/HST collected or collectible'], ['104', 'Adjustments'], ['105', 'Total GST/HST and adjustments'], ['106', 'Input tax credits (ITCs)'], ['107', 'Adjustments'], ['108', 'Total ITCs and adjustments'], ['109', 'Net tax'], ['110', 'Instalments and other annual filer payments'], ['111', 'Rebates'], ['113', 'Balance'], ['114', 'Refund claimed'], ['115', 'Payment enclosed']] },
+  NOA: { code: 'Notice of Assessment', title: 'Notice of Assessment – Tax year 2026', sub: 'Summary', lines: [['15000', 'Total income'], ['23600', 'Net income'], ['26000', 'Taxable income'], ['35000', 'Federal non-refundable tax credits'], ['42000', 'Net federal tax'], ['42100', 'CPP contributions payable'], ['42800', 'Net provincial tax'], ['43500', 'Total payable'], ['43700', 'Total income tax deducted'], ['48200', 'Total credits'], ['', 'Balance from this assessment'], ['', 'Amount previously refunded'], ['', 'Balance owing']] },
+  T4A: { code: 'T4A (26)', title: 'Statement of Pension, Retirement, Annuity, and Other Income', sub: 'Box 048 – Fees for services', lines: [['016', 'Pension or superannuation'], ['018', 'Lump-sum payments'], ['020', 'Self-employed commissions'], ['022', 'Income tax deducted'], ['024', 'Annuities'], ['028', 'Other income'], ['048', 'Fees for services'], ['105', 'Scholarships, bursaries'], ['107', 'Wage loss replacement'], ['130', 'Apprenticeship grants'], ['135', 'Premiums – private health'], ['197', 'Canada emergency benefit'], ['', 'Recipient’s name and address']] },
+};
+/* ---------- printed CRA forms (texture): small, dense print like a real tax form ---------- */
+const texCache = {};
+const FILL = ['Amount from line above', 'Subtotal (add lines above)', 'Total of the lines above', 'Enter on the next page', 'Adjustments, if applicable', 'Other income (specify)', 'Carried forward from last year', 'Eligible amount', 'Net of credits claimed', 'Percentage of the total', 'Balance', 'Instalments paid', 'Refund or balance owing', 'Amount from schedule 1', 'Business-use-of-home expenses', 'Add lines 1 and 2', 'Subtract line 3 from line 2', 'Multiply line 4 by the rate'];
+const PARTS = ['Part 2 – Adjustments and deductions', 'Part 3 – Credits and carryovers', 'Part 4 – Tax payable', 'Part 5 – Summary of amounts', 'Part 6 – Certification'];
+function formTexture(kind, S = 2048, page = 1, asp = 1) {
+  const key = kind + page + S + '/' + asp; if (texCache[key]) return texCache[key];
+  const F = FORMS[kind] || FORMS.T1, c = document.createElement('canvas'); c.width = S; c.height = Math.round(S * asp); const LH = 1024 * asp;
+  const g = c.getContext('2d'), r = rng(kind.length * 977 + 13 + page * 31), k = S / 1024;
+  if (page === 2) { g.translate(S, 0); g.scale(-1, 1); }
+  g.fillStyle = '#f7f4ee'; g.fillRect(0, 0, S, c.height);
+  for (let n = 0; n < 5000 * asp; n++) { g.fillStyle = `rgba(${r() < 0.5 ? '120,110,90' : '255,255,255'},${0.03 + r() * 0.05})`; g.fillRect(r() * S, r() * c.height, 1 + r() * 1.6 * k, 1 + r() * 1.6 * k); }
+  const ink = '#1f2124', mid = '#5f6368', rule = '#34363a', tint = '#e2e4df', red = '#d52b1e', sans = '"Helvetica Neue",Arial,sans-serif';
+  g.save(); g.scale(k, k);
+  const flag = (x, y, h, col = red, mid = '#fff') => {
+    const w = h * 2; g.fillStyle = col; g.fillRect(x, y, w / 4, h); g.fillRect(x + w * 0.75, y, w / 4, h);
+    g.fillStyle = mid; g.fillRect(x + w / 4, y, w / 2, h);
+    const cx = x + w / 2, cy = y + h * 0.52, s = h / 2.1;
+    const L = [[0, -1], [0.14, -0.72], [0.3, -0.8], [0.25, -0.42], [0.58, -0.62], [0.5, -0.44], [0.86, -0.4], [0.74, -0.26], [0.84, -0.06], [0.46, 0.1], [0.52, 0.3], [0.06, 0.24], [0.06, 0.62], [-0.06, 0.62], [-0.06, 0.24], [-0.52, 0.3], [-0.46, 0.1], [-0.84, -0.06], [-0.74, -0.26], [-0.86, -0.4], [-0.5, -0.44], [-0.58, -0.62], [-0.25, -0.42], [-0.3, -0.8], [-0.14, -0.72]];
+    g.fillStyle = col; g.beginPath(); L.forEach(([a, b], i) => (i ? g.lineTo : g.moveTo).call(g, cx + a * s, cy + b * s)); g.closePath(); g.fill();
+  };
+  if (kind === 'T2') { // page 1 of the real T2 return, drawn on a 774 x 1000 grid
+    g.scale(1024 / 774, 1024 / 774);
+    const T = (x, y, s, w = 400, al = 'left') => (t) => { g.fillStyle = ink; g.font = `${w} ${s}px ${sans}`; g.textAlign = al; g.fillText(t, x, y); g.textAlign = 'left'; };
+    const tx = (t, x, y, s = 8, w = 400, al = 'left') => T(x, y, s, w, al)(t);
+    const ln = (x, y, w, th = 0.8) => { g.fillStyle = ink; g.fillRect(x, y, w, th); };
+    const rc = (x, y, w, h, th = 0.9) => { g.strokeStyle = ink; g.lineWidth = th; g.strokeRect(x, y, w, h); };
+    const code = (c, x, y) => { g.fillStyle = ink; g.fillRect(x, y, 22, 13); g.fillStyle = '#fff'; g.font = `700 9px ${sans}`; g.textAlign = 'center'; g.fillText(c, x + 11, y + 10); g.textAlign = 'left'; };
+    const yn = (x, y) => { tx('Yes', x, y, 8); rc(x + 25, y - 10, 13, 13); tx('No', x + 62, y, 8); rc(x + 80, y - 10, 13, 13); };
+    const dots = (x, y, w) => { g.fillStyle = '#555'; for (let d = x; d < x + w; d += 4.6) g.fillRect(d, y - 1.5, 1.2, 1.2); };
+    flag(28, 22, 16, ink); tx('Canada Revenue', 66, 31, 7.6, 600); tx('Agency', 66, 41, 7.6, 600); tx('Agence du revenu', 148, 31, 7.6); tx('du Canada', 148, 41, 7.6);
+    g.fillStyle = ink; g.fillRect(734, 6, 34, 15); g.fillStyle = '#fff'; g.font = `700 11px ${sans}`; g.textAlign = 'center'; g.fillText('200', 751, 18); g.textAlign = 'left';
+    tx('Code 2201', 765, 40, 9.5, 400, 'right'); tx('Protected B', 765, 53, 9.5, 700, 'right'); tx('when completed', 765, 65, 8, 400, 'right');
+    tx('T2 Corporation Income Tax Return', 385, 62, 15.5, 700, 'center'); tx('(2022 and later tax years)', 385, 79, 15.5, 700, 'center');
+    ['This form serves as a federal, provincial, and territorial corporation income tax return, unless the corporation is located in', 'Quebec or Alberta. If the corporation is located in one of those provinces, you have to file a separate provincial', 'corporation return. A shorter version of the return, the T2SHORT, is available for eligible corporations.'].forEach((t, i) => tx(t, 30, 100 + i * 11.4, 8));
+    ['All legislative references on this return are to the federal Income Tax Act and Income Tax Regulations. This return may', 'contain changes that had not yet become law at the time of publication.'].forEach((t, i) => tx(t, 30, 139 + i * 11.4, 8));
+    ['Send one completed copy of this return, including schedules and the General Index of Financial Information (GIFI), to your', 'tax centre. You have to file the return within six months after the end of the corporation’s tax year.'].forEach((t, i) => tx(t, 30, 168 + i * 11.4, 8));
+    tx('For more information see canada.ca/taxes or Guide T4012, T2 Corporation – Income Tax Guide.', 30, 198, 8);
+    rc(585, 100, 169, 34); code('055', 585, 100); tx('Do not use this area', 620, 112, 8.5, 700);
+    // identification frame
+    const FX = 26, FR = 750, FT = 213, FB = 938, DV = 373;
+    ln(FX, FT, 4); ln(FX + 118, FT, FR - FX - 118); ln(FX, FT, 1, 1); g.fillStyle = ink; g.fillRect(FX, FT, 0.9, FB - FT); g.fillRect(FR, FT, 0.9, FB - FT); g.fillRect(DV, 244, 0.9, 640);
+    tx('Identification', 54, 217, 13, 700);
+    tx('Business number (BN) . . . . . . . . . . . . . . . . . . . . . . . . . . .', 30, 237, 8, 700); code('001', 303, 224);
+    for (let i = 0; i < 9; i++) ln(335 + i * 15, 230, 0.8, 8); rc(465, 224, 24, 14, 0.8); tx('R  C', 470, 235, 8, 700);
+    ln(FX, 244, FR - FX);
+    tx('Corporation’s name', 30, 253, 8, 700); code('002', 30, 258); ln(58, 273, 305);
+    tx('To which tax year does this return apply?', 378, 253, 8, 700); tx('Tax year start', 446, 266, 8, 400, 'center'); tx('Tax year-end', 698, 266, 8, 400, 'center'); tx('Year Month Day', 446, 281, 8, 400, 'center'); tx('Year Month Day', 698, 281, 8, 400, 'center');
+    code('060', 378, 287); code('061', 584, 287); ln(FX, 294, DV - FX);
+    tx('Address of head office', 30, 305, 8, 700); tx('Has this address changed since the', 30, 318, 8); tx('last time the CRA was notified? . . . .', 30, 328, 8); code('010', 205, 314); yn(252, 326); tx('If yes, complete lines 011 to 018.', 30, 338, 8);
+    code('011', 30, 350); code('012', 30, 364); ln(58, 358, 305); ln(58, 372, 305); tx('City', 60, 387, 8); tx('Province, territory, or state', 238, 387, 8); code('015', 30, 394); code('016', 205, 394); ln(58, 405, 140);
+    tx('Country (other than Canada)', 60, 420, 8); tx('Postal or ZIP code', 238, 420, 8); code('017', 30, 427); code('018', 205, 427); ln(FX, 438, DV - FX);
+    tx('Mailing address', 30, 449, 8, 700); tx('(if different from head office address)', 100, 449, 7.5); tx('Has this address changed since the', 30, 462, 8); tx('last time the CRA was notified? . . . .', 30, 472, 8); code('020', 205, 458); yn(252, 470); tx('If yes, complete lines 021 to 028.', 30, 482, 8);
+    code('021', 30, 490); tx('c/o', 62, 500, 8); ln(80, 503, 283); code('022', 30, 508); ln(58, 517, 305); code('023', 30, 522); ln(58, 532, 305); tx('City', 60, 548, 8); tx('Province, territory, or state', 238, 548, 8); code('025', 30, 556); code('026', 205, 556); ln(58, 566, 140);
+    tx('Country (other than Canada)', 60, 581, 8); tx('Postal or ZIP code', 238, 581, 8); code('027', 30, 588); code('028', 205, 588); ln(FX, 600, DV - FX);
+    tx('Location of books and records', 30, 611, 8, 700); tx('(if different from head office address)', 156, 611, 7.5); tx('Has this address changed since the', 30, 624, 8); tx('last time the CRA was notified? . . . .', 30, 634, 8); code('030', 205, 620); yn(252, 632); tx('If yes, complete lines 031 to 038.', 30, 650, 8);
+    code('031', 30, 658); code('032', 30, 672); ln(58, 666, 305); ln(58, 680, 305); tx('City', 60, 695, 8); tx('Province, territory, or state', 238, 695, 8); code('035', 30, 702); code('036', 205, 702); ln(58, 712, 140);
+    tx('Country (other than Canada)', 60, 727, 8); tx('Postal or ZIP code', 238, 727, 8); code('037', 30, 735); code('038', 205, 735); ln(FX, 748, DV - FX);
+    code('040', 30, 757); tx('Type of corporation at the end of the year', 60, 767, 8, 700); tx('(tick one)', 232, 767, 8);
+    ['1 Canadian-controlled private corporation (CCPC)', '2 Other private corporation', '3 Public corporation', '4 Corporation controlled by a public corporation', '5 Other corporation (specify)'].forEach((t, i) => { rc(40, 786 + i * 19.5, 14, 14); tx(t, 60, 797 + i * 19.5, 8); });
+    tx('If the type of corporation changed', 30, 888, 8); tx('during the tax year, provide the', 30, 898, 8); tx('effective date of the change . . . . . .', 30, 908, 8); rc(245, 886, 88, 26); tx('Year Month Day', 289, 896, 7.5, 400, 'center'); code('043', 245, 900);
+    // right column
+    const q = (lines, y, c, yy = true) => { lines.forEach((t, i) => tx(t, 378, y + i * 10.3, 8, 700)); if (c) code(c, 584, y + lines.length * 10.3 - 6); if (yy) yn(630, y + lines.length * 10.3 + 2); };
+    q(['Has there been an acquisition of control', 'resulting in the application of', 'subsection 249(4) since the tax year', 'start on line 060? . . . . . . . . . . . . . . . . . .'], 321, '063', false); yn(630, 363); ln(DV, 374, FR - DV);
+    tx('If yes, provide the date control was', 378, 384, 8); tx('acquired . . . . . . . . . . . . . . . . . . . . . . . . . .', 378, 394, 8); code('065', 584, 390); tx('Year Month Day', 698, 382, 7.5, 400, 'center'); rc(640, 386, 108, 14, 0.8); ln(DV, 406, FR - DV);
+    q(['Is the date on line 061 a deemed', 'tax year-end according to', 'subsection 249(3.1)? . . . . . . . . . . . . . . .'], 414, '066'); ln(DV, 449, FR - DV);
+    q(['Is the corporation a professional', 'corporation that is a member of a', 'partnership? . . . . . . . . . . . . . . . . . . . .'], 457, '067'); ln(DV, 497, FR - DV);
+    tx('Is this the first year of filing after:', 378, 508, 8, 700); tx('Incorporation? . . . . . . . . . . . . . . . . .', 385, 524, 8); tx('Amalgamation? . . . . . . . . . . . . . . . .', 385, 537, 8); code('070', 584, 515); code('071', 584, 528); yn(630, 522); yn(630, 536); tx('If yes, complete lines 030 to 038 and attach Schedule 24.', 378, 552, 8); ln(DV, 559, FR - DV);
+    q(['Has there been a wind-up of a', 'subsidiary under section 88 during the', 'current tax year? . . . . . . . . . . . . . . . . .'], 568, '072'); tx('If yes, complete and attach Schedule 24.', 378, 610, 8); ln(DV, 617, FR - DV);
+    q(['Is this the final tax year before', 'amalgamation? . . . . . . . . . . . . . . . . . . .'], 626, '076'); ln(DV, 654, FR - DV);
+    q(['Is this the final return up to', 'dissolution? . . . . . . . . . . . . . . . . . . . . .'], 663, '078'); ln(DV, 690, FR - DV);
+    tx('If an election was made under', 378, 700, 8, 700); tx('section 261, state the functional', 378, 710, 8, 700); tx('currency used . . . . . . . . . . . . . . . . . .', 378, 720, 8, 700); code('079', 584, 716); ln(610, 727, 138); ln(DV, 734, FR - DV);
+    tx('Is the corporation a resident of Canada? . . . . . .', 378, 748, 8, 700); code('080', 584, 744); yn(630, 748); ln(DV, 759, FR - DV);
+    tx('If no, give the country of residence on line 081 and complete and attach', 378, 770, 7.6); tx('Schedule 97.', 378, 780, 7.6); code('081', 378, 786); rc(402, 786, 346, 13, 0.8); ln(DV, 806, FR - DV);
+    ['Is the non-resident corporation claiming', 'an exemption under an income tax', 'treaty? . . . . . . . . . . . . . . . . . . . . . . . . . .'].forEach((t, i) => tx(t, 378, 816 + i * 10.3, 8, 700)); code('082', 584, 830); yn(630, 838); tx('If yes, complete and attach Schedule 91.', 378, 848, 8); ln(DV, 856, FR - DV);
+    tx('If the corporation is exempt from tax under section 149, tick one of the', 378, 868, 8, 700); tx('following boxes:', 378, 878, 8, 700); code('085', 378, 890);
+    ['1  Exempt under paragraph 149(1)(e) or (l)', '2  Exempt under paragraph 149(1)(j)', '4  Exempt under other paragraphs of section 149'].forEach((t, i) => { rc(420, 886 + i * 15, 12, 12); tx(t, 440, 896 + i * 15, 8); });
+    ln(FX, 938, FR - FX); ln(FX, 940, FR - FX, 0.6);
+    tx('Do not use this area', 385, 950, 8, 700, 'center'); code('095', 28, 958); code('096', 262, 958); code('898', 496, 958);
+    tx('T2 E (23)', 28, 990, 7.5); tx('(Ce formulaire est disponible en français.)', 385, 990, 7.5, 400, 'center'); tx('Page 1 of 9', 585, 990, 7.5); // the Canada wordmark in solid black: Garamond bold outlines (font units, y down), flag inset above the last 'a' beside the d
+    { const sc = 96 / 3117; g.save(); g.translate(654 - 29 * sc, 992); g.scale(sc, sc); g.fillStyle = ink; g.fill(new Path2D('M405 14Q327 14 259 -9.5Q191 -33 139 -76.5Q87 -120 58 -181Q29 -242 29 -316Q29 -385 56.5 -447.5Q84 -510 137 -558.5Q190 -607 264.5 -635.5Q339 -664 433 -664Q465 -664 497.5 -659.5Q530 -655 560.5 -647Q591 -639 616 -630Q625 -626 631.5 -619.5Q638 -613 639 -601Q643 -568 645 -537Q647 -506 647 -481Q647 -470 639 -466Q631 -462 621.5 -465.5Q612 -469 608 -481Q601 -504 591.5 -527Q582 -550 563 -567Q543 -587 507.5 -600Q472 -613 422 -613Q371 -613 329.5 -591Q288 -569 258.5 -531Q229 -493 213 -445Q197 -397 197 -345Q197 -279 211 -222.5Q225 -166 254 -125Q283 -84 325 -61Q367 -38 424 -38Q498 -38 544 -69.5Q590 -101 621 -166Q629 -184 643.5 -183Q658 -182 658 -166Q658 -153 655.5 -134.5Q653 -116 648 -95Q643 -74 636 -52Q632 -40 625.5 -33.5Q619 -27 609 -22Q571 -6 519 4Q467 14 405 14ZM838 14Q811 14 788 1Q765 -12 751.5 -33Q738 -54 738 -79Q738 -113 759.5 -136Q781 -159 823 -177L912 -216Q932 -225 936.5 -232Q941 -239 941 -258L942 -315Q943 -343 932 -359.5Q921 -376 899 -376Q886 -376 873 -370.5Q860 -365 853 -358Q850 -354 848.5 -348.5Q847 -343 847 -337Q847 -331 848 -322.5Q849 -314 849 -308Q849 -302 833 -292.5Q817 -283 796 -275.5Q775 -268 760 -268Q753 -268 747.5 -274Q742 -280 742 -289Q742 -305 753 -320.5Q764 -336 789 -356Q815 -378 846 -395Q877 -412 907.5 -422Q938 -432 959 -432Q1013 -432 1045 -397.5Q1077 -363 1075 -306L1070 -104Q1069 -81 1078 -65Q1087 -49 1100 -49Q1119 -49 1133 -62Q1136 -65 1139 -65Q1144 -65 1147.5 -62Q1151 -59 1151 -54Q1151 -42 1133 -23Q1114 -5 1093 4.5Q1072 14 1049 14Q993 14 956 -43H954Q921 -13 894.5 0.5Q868 14 838 14ZM898 -51Q909 -51 916 -54.5Q923 -58 930 -66Q933 -70 935 -76.5Q937 -83 937 -92L940 -164Q940 -174 937 -177Q934 -180 930 -180Q928 -180 925 -179Q922 -178 918 -176Q889 -162 875 -147.5Q861 -133 861 -101Q861 -72 873 -61.5Q885 -51 898 -51ZM1188 3Q1181 3 1174.5 -0.5Q1168 -4 1168 -11Q1168 -19 1175 -23.5Q1182 -28 1191 -31Q1206 -36 1217.5 -42.5Q1229 -49 1229 -69V-298Q1229 -320 1222.5 -335Q1216 -350 1198 -354Q1194 -355 1190.5 -359Q1187 -363 1187 -372Q1187 -386 1197 -389Q1231 -397 1271.5 -410.5Q1312 -424 1341 -439Q1345 -441 1350 -444Q1355 -447 1359 -447Q1365 -447 1366.5 -443.5Q1368 -440 1368 -435Q1368 -427 1365.5 -409.5Q1363 -392 1363 -378Q1363 -374 1363.5 -369Q1364 -364 1365 -363Q1399 -396 1434 -414Q1469 -432 1515 -432Q1567 -432 1602.5 -393.5Q1638 -355 1638 -289V-69Q1638 -49 1649.5 -42.5Q1661 -36 1676 -31Q1684 -28 1690 -23.5Q1696 -19 1696 -11Q1696 -4 1690.5 -0.5Q1685 3 1679 3Q1659 3 1641.5 1.5Q1624 0 1607.5 -1Q1591 -2 1573 -2Q1556 -2 1539 -1Q1522 0 1505 1.5Q1488 3 1468 3Q1462 3 1456.5 -0.5Q1451 -4 1451 -11Q1451 -19 1457 -23.5Q1463 -28 1471 -31Q1486 -36 1496 -42.5Q1506 -49 1506 -69V-268Q1506 -306 1488.5 -327.5Q1471 -349 1442 -350Q1420 -350 1403 -343Q1386 -336 1368 -324Q1364 -320 1362 -315Q1360 -310 1360 -305V-69Q1360 -49 1371 -42.5Q1382 -36 1396 -31Q1416 -25 1416 -11Q1416 -5 1411 -1Q1406 3 1399 3Q1379 3 1362 1.5Q1345 0 1330 -1Q1315 -2 1297 -2Q1280 -2 1262.5 -1Q1245 0 1226.5 1.5Q1208 3 1188 3ZM1842 14Q1815 14 1792 1Q1769 -12 1755.5 -33Q1742 -54 1742 -79Q1742 -113 1763.5 -136Q1785 -159 1827 -177L1916 -216Q1936 -225 1940.5 -232Q1945 -239 1945 -258L1946 -315Q1947 -343 1936 -359.5Q1925 -376 1903 -376Q1890 -376 1877 -370.5Q1864 -365 1857 -358Q1854 -354 1852.5 -348.5Q1851 -343 1851 -337Q1851 -331 1852 -322.5Q1853 -314 1853 -308Q1853 -302 1837 -292.5Q1821 -283 1800 -275.5Q1779 -268 1764 -268Q1757 -268 1751.5 -274Q1746 -280 1746 -289Q1746 -305 1757 -320.5Q1768 -336 1793 -356Q1819 -378 1850 -395Q1881 -412 1911.5 -422Q1942 -432 1963 -432Q2017 -432 2049 -397.5Q2081 -363 2079 -306L2074 -104Q2073 -81 2082 -65Q2091 -49 2104 -49Q2123 -49 2137 -62Q2140 -65 2143 -65Q2148 -65 2151.5 -62Q2155 -59 2155 -54Q2155 -42 2137 -23Q2118 -5 2097 4.5Q2076 14 2053 14Q1997 14 1960 -43H1958Q1925 -13 1898.5 0.5Q1872 14 1842 14ZM1902 -51Q1913 -51 1920 -54.5Q1927 -58 1934 -66Q1937 -70 1939 -76.5Q1941 -83 1941 -92L1944 -164Q1944 -174 1941 -177Q1938 -180 1934 -180Q1932 -180 1929 -179Q1926 -178 1922 -176Q1893 -162 1879 -147.5Q1865 -133 1865 -101Q1865 -72 1877 -61.5Q1889 -51 1902 -51ZM2509 19Q2506 19 2500.5 12.5Q2495 6 2495 2Q2497 -13 2498.5 -26.5Q2500 -40 2500 -51V-57Q2480 -26 2444.5 -6Q2409 14 2368 14Q2312 14 2268.5 -14Q2225 -42 2200 -90Q2175 -138 2175 -195Q2175 -263 2205 -316Q2235 -369 2289 -399.5Q2343 -430 2414 -430Q2429 -430 2445.5 -427.5Q2462 -425 2476 -421Q2490 -418 2489 -418Q2493 -418 2493 -431V-550Q2493 -586 2484 -602Q2475 -618 2454 -622Q2442 -625 2442 -637Q2442 -650 2453 -652Q2490 -660 2529.5 -672.5Q2569 -685 2594 -696Q2607 -702 2612 -703.5Q2617 -705 2618 -705Q2629 -705 2629 -693Q2629 -696 2628 -685.5Q2627 -675 2626 -658Q2625 -641 2624 -624L2619 -120Q2619 -86 2624 -71Q2629 -56 2642 -56Q2647 -56 2652.5 -57Q2658 -58 2681 -59Q2695 -60 2695 -49Q2695 -41 2689 -32Q2683 -23 2678 -23Q2642 -19 2602.5 -10Q2563 -1 2526 13Q2520 16 2516 17.5Q2512 19 2509 19ZM2419 -54Q2434 -54 2456.5 -62Q2479 -70 2493 -85L2492 -306Q2492 -324 2478.5 -341.5Q2465 -359 2444.5 -371Q2424 -383 2404 -383Q2380 -383 2359.5 -363.5Q2339 -344 2326.5 -308.5Q2314 -273 2314 -222Q2314 -181 2322.5 -150Q2331 -119 2346 -97.5Q2361 -76 2380 -65Q2399 -54 2419 -54ZM2833 14Q2806 14 2783 1Q2760 -12 2746.5 -33Q2733 -54 2733 -79Q2733 -113 2754.5 -136Q2776 -159 2818 -177L2907 -216Q2927 -225 2931.5 -232Q2936 -239 2936 -258L2937 -315Q2938 -343 2927 -359.5Q2916 -376 2894 -376Q2881 -376 2868 -370.5Q2855 -365 2848 -358Q2845 -354 2843.5 -348.5Q2842 -343 2842 -337Q2842 -331 2843 -322.5Q2844 -314 2844 -308Q2844 -302 2828 -292.5Q2812 -283 2791 -275.5Q2770 -268 2755 -268Q2748 -268 2742.5 -274Q2737 -280 2737 -289Q2737 -305 2748 -320.5Q2759 -336 2784 -356Q2810 -378 2841 -395Q2872 -412 2902.5 -422Q2933 -432 2954 -432Q3008 -432 3040 -397.5Q3072 -363 3070 -306L3065 -104Q3064 -81 3073 -65Q3082 -49 3095 -49Q3114 -49 3128 -62Q3131 -65 3134 -65Q3139 -65 3142.5 -62Q3146 -59 3146 -54Q3146 -42 3128 -23Q3109 -5 3088 4.5Q3067 14 3044 14Q2988 14 2951 -43H2949Q2916 -13 2889.5 0.5Q2863 14 2833 14ZM2893 -51Q2904 -51 2911 -54.5Q2918 -58 2925 -66Q2928 -70 2930 -76.5Q2932 -83 2932 -92L2935 -164Q2935 -174 2932 -177Q2929 -180 2925 -180Q2923 -180 2920 -179Q2917 -178 2913 -176Q2884 -162 2870 -147.5Q2856 -133 2856 -101Q2856 -72 2868 -61.5Q2880 -51 2893 -51Z')); flag(2806, -705, 170, ink, '#f7f4ee'); g.restore(); }
+    g.restore(); return (texCache[key] = c);
+  }
+  flag(30, 24, 15);
+  g.fillStyle = ink; g.font = `700 8px ${sans}`; g.fillText('Canada Revenue', 68, 33); g.fillText('Agency', 68, 43);
+  g.font = `400 8px ${sans}`; g.fillText('Agence du revenu', 150, 33); g.fillText('du Canada', 150, 43);
+  g.fillStyle = red; g.font = `700 7.5px ${sans}`; g.fillText('Protected B when completed', 800, 32);
+  g.fillStyle = ink; g.font = `700 7px ${sans}`; g.fillText(F.code, 916, 43);
+  g.font = `700 26px ${sans}`; g.fillText(F.code.replace(/ E \(\d+\)|\s*\(\d+\)/, ''), 30, 78);
+  g.font = `600 12px ${sans}`; g.fillText(F.title.length > 70 ? F.title.slice(0, 70).replace(/\s\S*$/, '') : F.title, 30, 96);
+  g.fillStyle = rule; g.fillRect(30, 104, 964, 1.6);
+  // identification strip of small labelled boxes
+  const box = (x, y, w, h, label) => { g.strokeStyle = rule; g.lineWidth = 0.7; g.strokeRect(x, y, w, h); g.fillStyle = mid; g.font = `400 5.6px ${sans}`; g.fillText(label, x + 3, y + 7); };
+  [['First name and initial', 200], ['Last name', 220], ['Social insurance number (SIN)', 160], ['Business number (BN)', 190], ['Tax year end', 194]].reduce((x, [l, w]) => { box(x, 110, w, 24, l); return x + w; }, 30);
+  [['Mailing address', 330], ['City', 190], ['Prov./Terr.', 80], ['Postal code', 120], ['Telephone', 244]].reduce((x, [l, w]) => { box(x, 134, w, 24, l); return x + w; }, 30);
+  // two columns of sections and ruled lines
+  const base = F.lines, cols = [30, 524], CW = 470, pitch = 14.2;
+  let n = 0, part = 0;
+  cols.forEach((cx, ci) => {
+    let y = 178, rowInSec = 0;
+    const band = (txt) => { g.fillStyle = tint; g.fillRect(cx, y - 9, CW, 12); g.fillStyle = ink; g.font = `700 7.4px ${sans}`; g.fillText(txt, cx + 4, y); y += 16; rowInSec = 0; };
+    band(ci === 0 ? F.sub : PARTS[part++ % PARTS.length]);
+    while (y < LH - 32) {
+      if (rowInSec === 9) band(PARTS[part++ % PARTS.length]);
+      const row = n < base.length ? base[n] : [r() < 0.7 ? String(100 + Math.floor(r() * 900) + (r() < 0.4 ? 1000 * (1 + Math.floor(r() * 8)) : 0)) : '', FILL[(n * 5 + ci * 3) % FILL.length]];
+      const [code, txt] = row; n++; rowInSec++;
+      g.fillStyle = ink; g.font = `400 7.6px ${sans}`; const t = txt.length > 56 ? txt.slice(0, 56) : txt; g.fillText(t, cx + 4, y);
+      const tw = g.measureText(t).width; g.fillStyle = '#9a9c98'; for (let x = cx + 8 + tw; x < cx + 316; x += 5) g.fillRect(x, y - 2, 1.1, 1.1);
+      if (code) { g.fillStyle = ink; g.font = `700 8.4px ${sans}`; g.fillText(code, cx + 318, y); }
+      g.fillStyle = '#3a3c40'; g.fillRect(cx + 312, y - 9, 0.9, 12.2);
+      g.fillStyle = '#3a3c40'; g.fillRect(cx, y + 3.2, CW, 0.9);
+      g.strokeStyle = rule; g.lineWidth = 1; g.strokeRect(cx + 352, y - 9, CW - 352, 12);
+      g.beginPath(); g.moveTo(cx + CW - 28, y - 9); g.lineTo(cx + CW - 28, y + 3); g.stroke();
+      if (r() < 0.22) { g.fillStyle = ink; g.font = `400 7px ${sans}`; g.textAlign = 'right'; g.fillText(String(Math.floor(r() * 90000) / 100).replace(/(\.\d)$/, '$10'), cx + CW - 31, y); g.textAlign = 'left'; }
+      y += pitch;
+    }
+  });
+  g.fillStyle = rule; g.fillRect(cols[1] - 12, 170, 1.2, LH - 210);
+  g.fillStyle = mid; g.font = `400 6px ${sans}`; g.fillText('See the privacy notice on your return.   Do not use this area.', 30, LH - 16); g.font = `700 6.4px ${sans}`; g.fillText(`Page ${page} of 8`, 940, LH - 16);
+  g.restore();
+  return (texCache[key] = c);
+}
+
+/* ---------- WebGL2 renderer (one shared offscreen context, results are copied into each scene's 2D canvas) ---------- */
+const VS_CAM = `
+uniform vec3 uE,uF,uR,uUp; uniform float uFoc; uniform vec2 uO,uWH;
+vec4 proj(vec3 p){ vec3 d=p-uE; float z=dot(d,uF); vec2 s=vec2(uO.x+uFoc*dot(d,uR)/z, uO.y-uFoc*dot(d,uUp)/z);
+  float n=0.1,f=80.; return vec4(vec2(s.x/uWH.x*2.-1., 1.-s.y/uWH.y*2.)*z, (z*(f+n)-2.*f*n)/(f-n), z); }`;
+const SRC = {
+  main_vs: `#version 300 es
+precision highp float; in vec3 aPos,aN,aBary,aCrease; in vec2 aUV; ${VS_CAM}
+out vec3 vPos,vN,vBary,vCrease; out vec2 vUV;
+void main(){ vPos=aPos; vN=aN; vUV=aUV; vBary=aBary; vCrease=aCrease; gl_Position=proj(aPos); }`,
+  main_fs: `#version 300 es
+precision highp float; precision highp sampler2DShadow;
+in vec3 vPos,vN,vBary,vCrease; in vec2 vUV; out vec4 oC;
+uniform sampler2D uT0,uT1,uT2; uniform sampler2DShadow uSM;
+uniform float uMix,uWashB,uK,uCalm,uBright,uAO,uLR,uSM_px,uSheen,uPlanar,uAmb,uKey; uniform vec2 uSheet; uniform vec3 uTint,uL,uE,uBounce,uSky,uLC,uLX,uLY;
+float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y); }
+void main(){
+  vec3 N=normalize(vN); bool fr=gl_FrontFacing; if(!fr) N=-N;
+  vec3 alb; if(fr){ alb=texture(uT0,vUV).rgb; if(uMix>0.) alb=mix(alb,texture(uT2,vUV).rgb,uMix); } else { alb=texture(uT1,vUV).rgb; if(uWashB>0.) alb=mix(alb,texture(uT2,vUV).rgb,uWashB); }
+  if(uPlanar>0.){ vec2 pu=vPos.xz/uSheet+.5; vec3 pa=texture(uT0,pu).rgb; if(uMix>0.) pa=mix(pa,texture(uT2,pu).rgb,uMix); alb=mix(alb,pa,uPlanar); }
+  alb*=uTint;
+  float g=vn(vUV*700.)*.55+vn(vUV*1900.)*.45; alb*=.965+.075*g;               // paper tooth
+  float ndl=dot(N,uL), wrap=clamp((ndl+.08)/1.08,0.,1.); wrap=wrap*wrap*(3.-2.*wrap);
+  // shadow map, normal-offset, 3x3 taps of hardware PCF
+  vec3 d=vPos+N*.014-uLC; vec2 suv=vec2(dot(d,uLX),dot(d,uLY))/(2.*uLR)+.5; float sd=.5-.5*dot(d,uL)/uLR-.0012, sh=0.;
+  for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++) sh+=texture(uSM,vec3(suv+vec2(float(i),float(j))*uSM_px*1.4,sd));
+  sh/=9.;
+  vec3 amb=mix(uBounce,uSky,N.y*.5+.5);
+  float ao=mix(1.,.55+.45*smoothstep(0.,.5,vPos.y),uAO*(1.-uCalm));
+  // concave creases and the soft occlusion tucked into them
+  float cr=0.; vec3 w=fwidth(vBary), e=smoothstep(vec3(0.),w*1.6,vBary);
+  for(int i=0;i<3;i++){ float c=vCrease[i]; float line=(1.-e[i]); cr+= c>0. ? c*line*.30 : c*line*.16; }
+  float fade=1.-smoothstep(.9,1.,uK);
+  vec3 col=alb*(amb*uAmb*ao + vec3(1.,.975,.94)*wrap*sh*uKey);
+  col+=alb*vec3(1.,.93,.82)*.06*max(0.,-ndl)*(1.-sh*0.);                        // light leaking through thin paper
+  vec3 H=normalize(uL+normalize(uE-vPos)); col+=vec3(1.,.98,.95)*pow(max(dot(N,H),0.),36.)*uSheen*sh;
+  col*=1.-cr*fade;
+  col=mix(col,alb*1.04,clamp(max(uCalm*.8,uBright),0.,1.));
+  oC=vec4(clamp(col,0.,1.),1.);
+}`,
+  depth_vs: `#version 300 es
+precision highp float; in vec3 aPos; uniform vec3 uLC,uLX,uLY,uL; uniform float uLR;
+void main(){ vec3 d=aPos-uLC; gl_Position=vec4(dot(d,uLX)/uLR,dot(d,uLY)/uLR,-dot(d,uL)/uLR,1.); }`,
+  depth_fs: `#version 300 es
+precision highp float; out vec4 o; void main(){ o=vec4(1.); }`,
+  gnd_vs: `#version 300 es
+precision highp float; in vec3 aPos; uniform vec3 uL; ${VS_CAM} out float vH;
+void main(){ vH=max(aPos.y,0.); vec3 p=aPos-uL*(aPos.y/uL.y); p.y=0.; gl_Position=proj(p); }`,
+  gnd_fs: `#version 300 es
+precision highp float; in float vH; out vec4 o; uniform float uCon; void main(){ o=vec4(1.,exp(-vH*uCon),0.,1.); }`,
+  quad_vs: `#version 300 es
+precision highp float; const vec2 P[3]=vec2[3](vec2(-1,-1),vec2(3,-1),vec2(-1,3)); void main(){ gl_Position=vec4(P[gl_VertexID],0.,1.); }`,
+  blur_fs: `#version 300 es
+precision highp float; uniform sampler2D uT; uniform vec2 uDir,uR,uSz; out vec4 o;
+void main(){ vec2 uv=gl_FragCoord.xy/uSz; vec2 a=vec2(0.); float ws=0.;
+  for(int i=-6;i<=6;i++){ float w=exp(-float(i*i)/(2.*5.5)); vec2 off=uDir*float(i)/6./uSz; a+=vec2(texture(uT,uv+off*uR.x).r,texture(uT,uv+off*uR.y).g)*w; ws+=w; }
+  a/=ws; o=vec4(a,0.,1.); }`,
+  comp_fs: `#version 300 es
+precision highp float; uniform sampler2D uT; uniform vec2 uSz,uAmt; uniform vec4 uCol; out vec4 o;
+void main(){ vec2 s=texture(uT,gl_FragCoord.xy/uSz).rg; float a=clamp(s.r*uAmt.x+s.g*uAmt.y,0.,1.)*uCol.a; o=vec4(uCol.rgb*a,a); }`,
+};
+let GLS = null;
+function getGL() {
+  if (GLS) return GLS.fail ? null : GLS;
+  GLS = { fail: true };
+  const cv = document.createElement('canvas'); cv.width = cv.height = 64;
+  const gl = cv.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: false });
+  if (!gl) return null;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o), s.slice(0, 80)); return o; };
+  const prog = (v, f) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, SRC[v])); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, SRC[f])); gl.bindAttribLocation(p, 0, 'aPos'); gl.bindAttribLocation(p, 1, 'aN'); gl.bindAttribLocation(p, 2, 'aUV'); gl.bindAttribLocation(p, 3, 'aBary'); gl.bindAttribLocation(p, 4, 'aCrease'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(p)); p.u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const nm = gl.getActiveUniform(p, i).name; p.u[nm] = gl.getUniformLocation(p, nm); } return p; };
+  GLS = { cv, gl, main: prog('main_vs', 'main_fs'), depth: prog('depth_vs', 'depth_fs'), gnd: prog('gnd_vs', 'gnd_fs'), blur: prog('quad_vs', 'blur_fs'), comp: prog('quad_vs', 'comp_fs'), vao: gl.createVertexArray(), tex: new Map(), aniso: gl.getExtension('EXT_texture_filter_anisotropic'), SM: 2048 };
+  // shadow map
+  const g = GLS; g.smTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, g.smTex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, g.SM, g.SM);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL);
+  g.smFbo = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, g.smFbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, g.smTex, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE);
+  g.fw = 0; g.fh = 0; g.fb = [0, 1].map(() => ({ tex: gl.createTexture(), fbo: gl.createFramebuffer() }));
+  return g;
+}
+function texFor(g, canvas) {
+  let t = g.tex.get(canvas); if (t) return t;
+  const gl = g.gl; t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvas); gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  if (g.aniso) gl.texParameterf(gl.TEXTURE_2D, g.aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(g.aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+  g.tex.set(canvas, t); return t;
+}
+function ensureFB(g, w, h) {
+  const gl = g.gl; if (g.fw >= w && g.fh >= h) return; g.fw = Math.max(g.fw, w); g.fh = Math.max(g.fh, h);
+  g.fb.forEach((f) => { gl.bindTexture(gl.TEXTURE_2D, f.tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, g.fw, g.fh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.bindFramebuffer(gl.FRAMEBUFFER, f.fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, f.tex, 0); });
+}
+function parseCol(c) {
+  if (!c) return null; if (Array.isArray(c)) return c;
+  let m = /rgba?\(([^)]+)\)/.exec(c); if (m) { const p = m[1].split(',').map(Number); return [p[0] / 255, p[1] / 255, p[2] / 255, p.length > 3 ? p[3] : 1]; }
+  m = /^#([0-9a-f]{6})$/i.exec(c); if (m) { const n = parseInt(m[1], 16); return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255, 1]; }
+  return null;
+}
+const SMOOTH_COS = Math.cos(24 * Math.PI / 180);
+
+/* ---------- scene ---------- */
+const meshCache = {};
+const mesh = (k) => meshCache[k] || (meshCache[k] = (() => { const m = buildMesh(MODELS[k]()); m.name = k; return m; })());
+const BARY = new Float32Array([1, 0, 0, 0, 1, 0, 0, 0, 1]);
+function Geo(m) { this.m = m; this.n = m.nT * 3; this.buf = new Float32Array(this.n * 14); this.pos = new Float32Array(m.nVtx * 3); this.fnr = new Float32Array(m.nT * 3); this.vbo = null; }
+function Layer(creature, form, tint) { this.creature = creature; this.form = form; this.tint = tint || null; this.m = mesh(creature); this.gc = new Geo(this.m); this.act = this.gc; const asp = this.m.asp || FORM_ASP; this.tex = formTexture(form, 2048, 1, asp); this.texB = formTexture(form, 2048, 2, asp); this.tex2 = null; }
+/* unfolding: every point swings outward and down about the ground below it (a stalk tipping over), so legs, wings and petals open flat;
+   the opened shape then spreads to fill the portrait sheet, direction by direction, and the print settles into the whole form. */
+function unfoldOf(m) {
+  if (m.uf) return m.uf;
+  const n = m.nVtx, F = m.fold, NB = 96; let cx = 0, cz = 0;
+  for (let i = 0; i < n; i++) { cx += F[i * 3]; cz += F[i * 3 + 2]; } cx /= n; cz /= n;
+  const ang = new Float32Array(n), rho = new Float32Array(n), mx = new Float32Array(NB);
+  for (let i = 0; i < n; i++) { const x = F[i * 3] - cx, z = F[i * 3 + 2] - cz; ang[i] = Math.atan2(z, x); rho[i] = Math.hypot(x, z) + 0.6 * Math.max(0, F[i * 3 + 1]); const b = ((Math.floor((ang[i] + Math.PI) / TAU * NB) % NB) + NB) % NB; mx[b] = Math.max(mx[b], rho[i]); }
+  // per-direction reach, filled and smoothed round the circle, so the opened shape maps onto the rectangle without gaps
+  let sm = mx; for (let it = 0; it < 6; it++) { const o = new Float32Array(NB); for (let b = 0; b < NB; b++) o[b] = Math.max(sm[b], 0.5 * (sm[(b + NB - 1) % NB] + sm[(b + 1) % NB]), 0.92 * Math.max(sm[(b + NB - 2) % NB], sm[(b + 2) % NB])); sm = o; }
+  const rect = new Float32Array(n * 3); let rmin = 1e9; for (let i = 0; i < n; i++) rmin = Math.min(rmin, rho[i]); rmin *= 0.97;
+  for (let i = 0; i < n; i++) {
+    const a = ang[i], c = Math.cos(a), s2 = Math.sin(a), bf = (a + Math.PI) / TAU * NB - 0.5, b0 = ((Math.floor(bf) % NB) + NB) % NB, t = bf - Math.floor(bf), R = mix(sm[b0], sm[(b0 + 1) % NB], t) || 1;
+    const bd = Math.min(SHEET_W / 2 * PK_X * 0.84 / Math.max(1e-6, Math.abs(c)), SHEET / 2 * PK_Z * 0.84 / Math.max(1e-6, Math.abs(s2))), q = Math.min(1, Math.pow(Math.max(0, rho[i] - rmin) / Math.max(1e-6, R - rmin), 0.85)) * bd;
+    rect[i * 3] = c * q; rect[i * 3 + 1] = 0; rect[i * 3 + 2] = s2 * q;
+  }
+  // extent of the fully tipped-over shape: the creature folds up from its own outline
+  let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
+  for (let i = 0; i < n; i++) { const x = F[i * 3] - cx, z = F[i * 3 + 2] - cz, r = Math.hypot(x, z), k2 = r > 1e-6 ? (r + 0.6 * Math.max(0, F[i * 3 + 1])) / r : 1, tx = cx + x * k2, tz = cz + z * k2; x0 = Math.min(x0, tx); x1 = Math.max(x1, tx); z0 = Math.min(z0, tz); z1 = Math.max(z1, tz); }
+  // its packet matches the form's packet (so the flaps hand over with no jump) unless the outline is too small to fold that far.
+  // Long limbs are folded in half first (extra creases further out), so the closed stack lands inside the packet instead of overhanging it.
+  const hx = (x1 - x0) / 2, hz = (z1 - z0) / 2, ox = (x0 + x1) / 2, oz = (z0 + z1) / 2;
+  const pkx = Math.min(SHEET_W / 2 * PK_X * PKS, 0.62 * hx), pkz = Math.min(SHEET / 2 * PK_Z * PKS, 0.62 * hz);
+  const base = foldsFor(pkx / PK_X, pkz / PK_Z, ox, oz, 0), ex = (ax, pk, h) => { const o2 = []; for (let c = pk * (1 + 2 * Math.ceil(Math.max(0, h - pk) / (2 * pk) - 1)); c > pk * 1.5; c -= 2 * pk) for (const sg of [-1, 1]) o2.push({ p: ax ? [ox, oz + sg * c] : [ox + sg * c, oz], n: ax ? [0, sg] : [sg, 0] }); return o2; };
+  const ez = ex(1, pkz, hz), exx = ex(0, pkx, hx);
+  const fc = [...(ez.length ? [ez] : []), ...(exx.length ? [exx] : []), [base[0][0], base[1][0]], base[2], base[3], base[4], [{ p: [ox, oz], n: [1, 0] }]]; // the creature's packet gets the same last fold in half
+  return (m.uf = { cx, cz, rect, fc, ox, oz, rx: SHEET_W / 2 * PK_X * PKS / pkx, rz: SHEET / 2 * PK_Z * PKS / pkz });
+}
+function Scene(canvas, opt = {}) {
+  this.c = canvas; this.g = canvas.getContext('2d');
+  this.o = Object.assign({ creature: 'dragon', form: 'T1', fov: 1.25, yaw: -0.5, flatYaw: 0.5, cx: 0.5, cy: 0.56, zoom: 1, shadow: null, light: [-0.5, 0.85, 0.5], fps: 30, sway: 1, ao: 1, sheen: 0.05, bounce: [0.62, 0.7, 0.92], sky: [1, 0.99, 0.97] }, opt);
+  if (this.o.layers) this.layers = this.o.layers.map((l) => new Layer(l.creature, l.form, l.tint)); else this.layers = [new Layer(this.o.creature, this.o.form, this.o.tint)];
+}
+Scene.prototype.next = function (form) { this.layers[0].tex2 = form ? formTexture(form, 2048, 1, this.layers[0].m.asp || FORM_ASP) : null; };
+Scene.prototype.set = function (creature, form) { this.o.creature = creature; this.o.form = form; this.layers = [new Layer(creature, form, this.o.tint)]; };
+Scene.prototype.size = function () {
+  const r = this.c.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1, Math.sqrt(3.0e6 / Math.max(1, r.width * r.height)));
+  const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+  if (this.c.width !== w || this.c.height !== h) { this.c.width = w; this.c.height = h; }
+  return [w, h];
+};
+// k: 0 = folded creature, 1 = flat sheet
+Scene.prototype.drawOnce = function (k, frame = 0) {
+  const G = getGL(); if (!G) return; const gl = G.gl;
+  const [W, H] = this.size(), o = this.o, calm = sstep(0.82, 1, k), st = frame / o.fps, sw = o.sway || 0;
+  const yaw = mix(o.yaw, o.flatYaw, sstep(0.15, 0.95, k)), pitch = o.pitch != null ? o.pitch : mix(0.36, o.flatPitch || 0.62, sstep(0.2, 1, k));
+  const dist = mix(4.1 / o.zoom, 4.1 * (o.flatDist || SHEET / 2.05) / 0.9, sstep(0.2, 1, k)); // the flat form's distance ignores the creature's zoom, so it never changes size between creatures
+  const tgt = [0, o.tgtY != null ? o.tgtY : mix(0.62, 0.05, sstep(0.1, 1, k)), 0];
+  const E = [tgt[0] + Math.sin(yaw) * Math.cos(pitch) * dist, tgt[1] + Math.sin(pitch) * dist, tgt[2] + Math.cos(yaw) * Math.cos(pitch) * dist];
+  const f = V.norm(V.sub(tgt, E)), r = V.norm(V.cross(f, [0, 1, 0])), up = V.cross(r, f), foc = Math.min(W, H * 1.35) * o.fov;
+  let ox = W * o.cx, oy = H * o.cy;
+  const L = V.norm(o.light), fa = o.flatRot || 0, fca = Math.cos(fa), fsa = Math.sin(fa), fo = o.flatOff || [0, 0, 0];
+  // morph every layer on the CPU: staggered unfold, sway, a little lift while paper is in the air
+  const sa = Math.sin(st * 1.35) * 0.075 * sw, sc = Math.cos(sa), ss = Math.sin(sa), lean = Math.sin(st * 1.35 - 0.7) * 0.045 * sw, breath = 1 + Math.sin(st * 2.7) * 0.012 * sw;
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  // one unbroken fold sequence: legs and wings tip over (0-0.30), the flat creature folds itself up flap by flap (0.12-0.40),
+  // and those same flaps open straight into the form (from 0.40), so something is always folding and nothing shrinks or pauses
+  const KS = 0.4, useSheet = o.origami && (o.forceSheet != null ? o.forceSheet : k > KS), kA = o.origami ? clamp(k / 0.3) : 0, swB = sw * (1 - kA);
+  const fc = clamp((k - 0.12) / (0.4 - XFW - 0.12)), ffAt = 1 - clamp((k - 0.4 - XFW) / (0.6 - XFW)), gS = mix(PKS, 1, sstep(1, 0.7, ffAt));
+  let LY = this.layers;
+  const sgm = this.sg || (this.sg = new Geo(mesh('sheet')));
+  for (const ly of LY) ly.act = useSheet ? sgm : ly.gc;
+  if (o.time != null) for (const ly of LY) { const m = ly.m; if (!m.live) continue; for (let i = 0; i <= m.lnu; i++) for (let j = 0; j <= m.lnv; j++) m.fold.set(m.live(i / m.lnu, j / m.lnv, o.time), (i * (m.lnv + 1) + j) * 3); }
+  for (const ly of LY) {
+    const A = ly.act, m = A.m, P = A.pos, fold = m.fold, flat = m.flat;
+    if (A === sgm) { // the packet opens flap by flap into the flat portrait form
+      const q = [0, 0, 0];
+      for (let i = 0; i < m.nVtx; i++) { sheetFoldPoint(flat[i * 3], flat[i * 3 + 2], ffAt, q); P[i * 3] = q[0] * gS; P[i * 3 + 1] = q[1]; P[i * 3 + 2] = q[2] * gS; }
+    } else if (o.origami) { // unfold: tip everything outward onto the ground, fold that outline up flap by flap, and let those flaps open into the sheet
+      const U = unfoldOf(m), q = [0, 0, 0], q3 = [0, 0, 0];
+      // where vertex i sits for unfold progress kAv, fold progress fcv: tip outward, fold the outline up flap by flap, grow to the form's packet footprint
+      const place = (i, kAv, fcv, swBv, out) => {
+        const sa2 = Math.sin(st * 1.35) * 0.075 * swBv, sc2 = Math.cos(sa2), ss2 = Math.sin(sa2), lean2 = lean * (1 - kAv), br2 = 1 + (breath - 1) * (1 - kAv);
+        const d = m.dly[i], e = clamp(kAv * 1.35 - d * 0.35), ee = e * e * (3 - 2 * e), i3 = i * 3; // gentle ease, less stagger: the legs don't whip out
+        let fx = fold[i3], fy = fold[i3 + 1], fz = fold[i3 + 2];
+        if (o.lift) fy *= 1 + o.lift;
+        if (swBv) { const nx = fx * sc2 - fz * ss2 + lean2 * fy, nz = fx * ss2 + fz * sc2; fy *= br2; fx = nx; fz = nz; }
+        const x = fx - U.cx, z = fz - U.cz, r = Math.hypot(x, z), ph = ee * Math.PI / 2, h = Math.max(0, fy), rr = r + 0.45 * h * Math.sin(ph), sc3 = r > 1e-6 ? rr / r : 0;
+        let px = U.cx + x * sc3, py = fy - h + h * Math.cos(ph), pz = U.cz + z * sc3;
+        if (r <= 1e-6) { const a = i * 2.39996; px = U.cx + Math.cos(a) * 0.6 * h * Math.sin(ph); pz = U.cz + Math.sin(a) * 0.6 * h * Math.sin(ph); }
+        sheetFoldPoint(px, pz, fcv, out, U.fc, py);
+        { const fs = sstep(0.6, 1, fcv); out[0] = U.ox + (out[0] - U.ox) * (1 + (U.rx - 1) * fs); out[2] = U.oz + (out[2] - U.oz) * (1 + (U.rz - 1) * fs); } // the closed creature packet grows to exactly the form's packet footprint
+        return out;
+      };
+      /* silhouette match: tables of the closed creature packet's outline and of the form's packet outline, built from the very same placement code, so the creature packet can be warped
+         onto the form's outline (angle by angle) before the swap and the two overlap cleanly */
+      if (!U.sil) {
+        const NB = 72, cp = new Float32Array(m.nVtx * 3), SM = sgm.m, sp = new Float32Array(SM.nVtx * 3);
+        for (let i = 0; i < m.nVtx; i++) { place(i, 1, 1, 0, q3); cp[i * 3] = q3[0]; cp[i * 3 + 2] = q3[2]; }
+        for (let i = 0; i < SM.nVtx; i++) { sheetFoldPoint(SM.flat[i * 3], SM.flat[i * 3 + 2], 1, q3); sp[i * 3] = q3[0] * PKS; sp[i * 3 + 2] = q3[2] * PKS; }
+        const box = (A, n) => { let a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9; for (let i = 0; i < n; i++) { a0 = Math.min(a0, A[i * 3]); a1 = Math.max(a1, A[i * 3]); b0 = Math.min(b0, A[i * 3 + 2]); b1 = Math.max(b1, A[i * 3 + 2]); } return [(a0 + a1) / 2, (b0 + b1) / 2]; };
+        const rad = (A, n, c) => { const R = new Float32Array(NB); for (let i = 0; i < n; i++) { const dx = A[i * 3] - c[0], dz = A[i * 3 + 2] - c[1], b = Math.floor((Math.atan2(dz, dx) + Math.PI) / (2 * Math.PI) * NB) % NB; R[b] = Math.max(R[b], Math.hypot(dx, dz)); } return R; };
+        const cc = box(cp, m.nVtx), cs = box(sp, SM.nVtx), rc = rad(cp, m.nVtx, cc), rs = rad(sp, SM.nVtx, cs), ratio = new Float32Array(NB);
+        for (let b = 0; b < NB; b++) ratio[b] = rc[b] > 1e-4 && rs[b] > 1e-4 ? clamp(0.96 * rs[b] / rc[b], 0.6, 1.6) : 1;
+        for (let pass = 0; pass < 3; pass++) { const c2 = ratio.slice(); for (let b = 0; b < NB; b++) ratio[b] = (c2[(b + NB - 1) % NB] + c2[b] * 2 + c2[(b + 1) % NB]) / 4; }
+        U.sil = { cc, cs, ratio, NB };
+      }
+      for (let i = 0; i < m.nVtx; i++) {
+        const i3 = i * 3; place(i, kA, fc, swB, q);
+        { const w = sstep(0.5, 1, fc); if (w > 0) { const S2 = U.sil, dx = q[0] - S2.cc[0], dz = q[2] - S2.cc[1], bf = (Math.atan2(dz, dx) + Math.PI) / (2 * Math.PI) * S2.NB, b0 = Math.floor(bf) % S2.NB, rt = mix(S2.ratio[b0], S2.ratio[(b0 + 1) % S2.NB], bf - Math.floor(bf)); q[0] += (S2.cs[0] + dx * rt - q[0]) * w; q[2] += (S2.cs[1] + dz * rt - q[2]) * w; } }
+        P[i3] = q[0]; P[i3 + 1] = q[1]; P[i3 + 2] = q[2];
+      }
+    } else for (let i = 0; i < m.nVtx; i++) {
+      const d = m.dly[i], e = clamp(k * 1.45 - d * 0.45), ee = e < 0.5 ? 4 * e * e * e : 1 - Math.pow(-2 * e + 2, 3) / 2, i3 = i * 3;
+      let fx = fold[i3], fy = fold[i3 + 1], fz = fold[i3 + 2];
+      if (o.lift) fy *= 1 + o.lift;
+      if (sw) { const nx = fx * sc - fz * ss + lean * fy, nz = fx * ss + fz * sc; fy *= breath; fx = nx; fz = nz; }
+      let lx = flat[i3], lz = flat[i3 + 2], ly2 = 0;
+      if (fa || o.flatOff) { const px = lx * fca - lz * fsa + fo[0], pz = lx * fsa + lz * fca + fo[2]; lx = px; lz = pz; ly2 = fo[1]; }
+      P[i3] = fx + (lx - fx) * ee; P[i3 + 1] = fy + (ly2 - fy) * ee + Math.sin(Math.PI * ee) * 0.22 * (1 - d * 0.5); P[i3 + 2] = fz + (lz - fz) * ee;
+    }
+    if (o.center) for (let i = 0; i < m.nVtx; i++) { const d0 = [P[i * 3] - E[0], P[i * 3 + 1] - E[1], P[i * 3 + 2] - E[2]], z = V.dot(d0, f), px = W * o.cx + foc * V.dot(d0, r) / z, py = H * o.cy - foc * V.dot(d0, up) / z; if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py; }
+  }
+  if (o.center) {
+    const ca = o.centerAmt == null ? 1 : o.centerAmt; let dx = W * (o.centerX || 0.5) - (x0 + x1) / 2, dy = H * (o.centerY || 0.5) - (y0 + y1) / 2;
+    this._raw = [dx, dy];
+    // once the creature is standing, the swaying legs must not nudge the framing every frame: low-pass the centring there
+    const sd = this._cs, near = sd && frame - sd.f > 0 && frame - sd.f <= 3, al = k < 0.05 && near ? 0.04 : 1;
+    if (near) { dx = sd.x + (dx - sd.x) * al; dy = sd.y + (dy - sd.y) * al; }
+    this._cs = { f: frame, x: dx, y: dy };
+    ox += dx * ca; oy += dy * ca;
+  }
+  // face normals, then per-corner normals smoothed only across shallow angles so folds stay crisp
+  for (const ly of LY) {
+    const A = ly.act, m = A.m, P = A.pos, tri = m.tri, B = A.buf, fnr = A.fnr;
+    for (let t = 0; t < m.nT; t++) {
+      const a = tri[t * 3] * 3, b = tri[t * 3 + 1] * 3, c = tri[t * 3 + 2] * 3, ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2];
+      const s = m.sgn[t]; fnr[t * 3] = (uy * vz - uz * vy) * s; fnr[t * 3 + 1] = (uz * vx - ux * vz) * s; fnr[t * 3 + 2] = (ux * vy - uy * vx) * s;
+    }
+    for (let t = 0; t < m.nT; t++) {
+      const nx = fnr[t * 3], ny = fnr[t * 3 + 1], nz = fnr[t * 3 + 2], nl = Math.hypot(nx, ny, nz) || 1, s = m.sgn[t];
+      for (let c = 0; c < 3; c++) {
+        const vi = tri[t * 3 + c], list = m.adj[m.weld[vi]]; let sx = 0, sy = 0, sz = 0;
+        for (let q = 0; q < list.length; q++) { const t2 = list[q], x = fnr[t2 * 3], y = fnr[t2 * 3 + 1], z = fnr[t2 * 3 + 2], l2 = Math.hypot(x, y, z); if (l2 > 1e-12 && (x * nx + y * ny + z * nz) / (l2 * nl) > SMOOTH_COS) { sx += x / l2; sy += y / l2; sz += z / l2; } }
+        let sl = Math.hypot(sx, sy, sz); if (sl < 1e-9) { sx = nx; sy = ny; sz = nz; sl = nl; }
+        const o14 = (t * 3 + c) * 14, i3 = vi * 3;
+        B[o14] = P[i3]; B[o14 + 1] = P[i3 + 1]; B[o14 + 2] = P[i3 + 2];
+        B[o14 + 3] = sx / sl * s; B[o14 + 4] = sy / sl * s; B[o14 + 5] = sz / sl * s;
+        B[o14 + 6] = m.uv[vi * 2]; B[o14 + 7] = m.uv[vi * 2 + 1];
+        B[o14 + 8] = BARY[c * 3]; B[o14 + 9] = BARY[c * 3 + 1]; B[o14 + 10] = BARY[c * 3 + 2];
+        B[o14 + 11] = m.crease[t * 3]; B[o14 + 12] = m.crease[t * 3 + 1]; B[o14 + 13] = m.crease[t * 3 + 2];
+      }
+    }
+  }
+  // ---- GL ----
+  const cv = G.cv; if (cv.width < W || cv.height < H) { cv.width = Math.max(cv.width, W); cv.height = Math.max(cv.height, H); }
+  ensureFB(G, W, H);
+  gl.bindVertexArray(G.vao);
+  for (const ly of LY) { const A = ly.act; if (!A.vbo) A.vbo = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, A.vbo); gl.bufferData(gl.ARRAY_BUFFER, A.buf, gl.DYNAMIC_DRAW); }
+  const attr = (ly, full) => {
+    gl.bindBuffer(gl.ARRAY_BUFFER, ly.act.vbo); const S = 56;
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, S, 0);
+    for (const i of [1, 2, 3, 4]) { if (full) { gl.enableVertexAttribArray(i); } else gl.disableVertexAttribArray(i); }
+    if (full) { gl.vertexAttribPointer(1, 3, gl.FLOAT, false, S, 12); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, S, 24); gl.vertexAttribPointer(3, 3, gl.FLOAT, false, S, 32); gl.vertexAttribPointer(4, 3, gl.FLOAT, false, S, 44); }
+  };
+  const cam = (p) => { const u = p.u; gl.uniform3fv(u.uE, E); gl.uniform3fv(u.uF, f); gl.uniform3fv(u.uR, r); gl.uniform3fv(u.uUp, up); gl.uniform1f(u.uFoc, foc); gl.uniform2f(u.uO, ox, oy); gl.uniform2f(u.uWH, W, H); };
+  // light basis
+  const LR = 2.7, LC = [0, 0.7, 0], lx = V.norm(V.cross([0, 1, 0], L)), ly_ = V.cross(L, lx);
+  gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.colorMask(true, true, true, true); gl.disable(gl.CULL_FACE);
+  // 1. shadow map
+  gl.bindFramebuffer(gl.FRAMEBUFFER, G.smFbo); gl.viewport(0, 0, G.SM, G.SM); gl.colorMask(false, false, false, false); gl.depthMask(true); gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(G.depth); { const u = G.depth.u; gl.uniform3fv(u.uLC, LC); gl.uniform3fv(u.uLX, lx); gl.uniform3fv(u.uLY, ly_); gl.uniform3fv(u.uL, L); gl.uniform1f(u.uLR, LR); }
+  gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 2);
+  for (const ly of LY) { attr(ly, false); gl.drawArrays(gl.TRIANGLES, 0, ly.act.n); }
+  gl.disable(gl.POLYGON_OFFSET_FILL); gl.colorMask(true, true, true, true);
+  // 2. ground shadow: projected silhouette (R) and contact term (G), blurred
+  const sc4 = parseCol(o.shadow);
+  if (sc4) {
+    const A = G.fb[0], Bf = G.fb[1];
+    gl.bindFramebuffer(gl.FRAMEBUFFER, A.fbo); gl.viewport(0, 0, W, H); gl.disable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.enable(gl.BLEND); gl.blendEquation(gl.MAX); gl.blendFunc(gl.ONE, gl.ONE);
+    gl.useProgram(G.gnd); cam(G.gnd); gl.uniform3fv(G.gnd.u.uL, L); gl.uniform1f(G.gnd.u.uCon, 5);
+    for (const ly of LY) { attr(ly, false); gl.drawArrays(gl.TRIANGLES, 0, ly.act.n); }
+    gl.blendEquation(gl.FUNC_ADD); gl.disable(gl.BLEND);
+    const blur = (src, dst, dir, rw, rc) => { gl.bindFramebuffer(gl.FRAMEBUFFER, dst.fbo); gl.viewport(0, 0, W, H); gl.useProgram(G.blur); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, src.tex); gl.uniform1i(G.blur.u.uT, 0); gl.uniform2f(G.blur.u.uDir, dir[0], dir[1]); gl.uniform2f(G.blur.u.uR, rw, rc); gl.uniform2f(G.blur.u.uSz, G.fw, G.fh); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    const bw = (o.shadowBlur || W / 70), bc = bw * 0.28;
+    blur(A, Bf, [1, 0], bw, bc); blur(Bf, A, [0, 1], bw, bc);
+  }
+  // 3. main
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.depthMask(true); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  if (sc4) {
+    gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.useProgram(G.comp); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, G.fb[0].tex); gl.uniform1i(G.comp.u.uT, 0); gl.uniform2f(G.comp.u.uSz, G.fw, G.fh);
+    const soft = mix(1, 0.35, calm); gl.uniform2f(G.comp.u.uAmt, 0.5 * soft, 0.7 * soft); gl.uniform4fv(G.comp.u.uCol, sc4); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST);
+  }
+  gl.useProgram(G.main); cam(G.main); { const u = G.main.u;
+    gl.uniform3fv(u.uL, L); gl.uniform3fv(u.uLC, LC); gl.uniform3fv(u.uLX, lx); gl.uniform3fv(u.uLY, ly_); gl.uniform1f(u.uLR, LR); gl.uniform1f(u.uSM_px, 1 / G.SM);
+    gl.uniform3fv(u.uBounce, o.bounce); gl.uniform3fv(u.uSky, o.sky); gl.uniform1f(u.uK, k); gl.uniform1f(u.uCalm, calm); gl.uniform1f(u.uBright, o.bright || 0); gl.uniform1f(u.uAO, o.ao * (1 - sstep(0.2, 0.7, o.origami ? clamp(k / 0.4) : 0))); gl.uniform1f(u.uSheen, o.sheen); gl.uniform1f(u.uAmb, o.amb == null ? 0.52 : o.amb); gl.uniform1f(u.uKey, o.key == null ? 0.46 : o.key); gl.uniform1f(u.uPlanar, 0); gl.uniform2f(u.uSheet, SHEET_W, SHEET);
+    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, G.smTex); gl.uniform1i(u.uSM, 3); gl.uniform1i(u.uT0, 0); gl.uniform1i(u.uT1, 1); gl.uniform1i(u.uT2, 2); }
+  const texMix = o.texMix || 0;
+  for (const ly of LY) {
+    const u = G.main.u; gl.uniform3fv(u.uTint, ly.tint ? parseCol(ly.tint).slice(0, 3) : [1, 1, 1]);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texFor(G, ly.tex)); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texFor(G, ly.texB));
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, texFor(G, ly.tex2 || ly.tex)); gl.uniform1f(u.uMix, ly.tex2 ? (ly.act === this.sg ? (o.sheetMix || 0) : texMix) : 0); gl.uniform1f(u.uWashB, o.washB || 0);
+    attr(ly, true); gl.drawArrays(gl.TRIANGLES, 0, ly.act.n);
+  }
+  // copy into this scene's canvas
+  const g2 = this.g; g2.clearRect(0, 0, W, H); g2.drawImage(G.cv, 0, G.cv.height - H, W, H, 0, 0, W, H);
+};
+// the creature's packet and the form's packet swap at k = 0.4; across a short window both are drawn and cross-faded so the swap never shows
+const WASH = 0.7; // how far each print is washed toward plain paper at the swap: <1 keeps a faint print so the sheet never reads as blank
+Scene.prototype.draw = function (k, frame = 0) {
+  const o = this.o, XW = XFW, a = o.origami ? (k - (0.4 - XW)) / (2 * XW) : -1;
+  if (a <= 0 || a >= 1) { o.forceSheet = null; return this.drawOnce(k, frame); }
+  const t = a * a * (3 - 2 * a), g = this.g, sm = (x, y, v) => { const q = Math.max(0, Math.min(1, (v - x) / (y - x))); return q * q * (3 - 2 * q); };
+  // the two packets carry different prints, so each is washed out to plain paper before they blend: at the midpoint both are identical blank paper
+  const blank = this._blank || (this._blank = (() => { const b = document.createElement('canvas'); b.width = b.height = 64; const bg = b.getContext('2d'); bg.fillStyle = '#f7f4ee'; bg.fillRect(0, 0, 64, 64); return b; })());
+  const saved = this.layers.map((l) => l.tex2), tm = o.texMix; this.layers.forEach((l) => { l.tex2 = blank; });
+  o.texMix = WASH * sm(0, 0.5, t); o.sheetMix = 0; o.washB = o.texMix;
+  o.forceSheet = false; this.drawOnce(k, frame);
+  const c = this.c, tmp = this._xf || (this._xf = document.createElement('canvas')); if (tmp.width !== c.width || tmp.height !== c.height) { tmp.width = c.width; tmp.height = c.height; }
+  const tg = tmp.getContext('2d'); tg.clearRect(0, 0, tmp.width, tmp.height); tg.drawImage(c, 0, 0);
+  o.sheetMix = WASH * (1 - sm(0.5, 1, t)); o.washB = o.sheetMix;
+  o.forceSheet = true; this.drawOnce(k, frame); o.forceSheet = null; o.sheetMix = 0; o.washB = 0; o.texMix = tm; this.layers.forEach((l, i) => { l.tex2 = saved[i]; });
+  const keep = g.getTransform ? g.getTransform() : null; g.setTransform(1, 0, 0, 1, 0, 0);
+  const sheet = this._xs || (this._xs = document.createElement('canvas')); if (sheet.width !== c.width || sheet.height !== c.height) { sheet.width = c.width; sheet.height = c.height; }
+  const sg = sheet.getContext('2d'); sg.clearRect(0, 0, sheet.width, sheet.height); sg.drawImage(c, 0, 0);
+  g.clearRect(0, 0, c.width, c.height); g.globalAlpha = 1 - t; g.drawImage(tmp, 0, 0);
+  g.globalCompositeOperation = 'lighter'; g.globalAlpha = t; g.drawImage(sheet, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+  if (keep) g.setTransform(keep);
+};
+window.Origami = { Scene, MODELS, FORMS, formTexture, mesh, warm(list) { list.forEach(([c, f]) => { mesh(c); formTexture(f, 2048); formTexture(f, 2048, 2); }); } };
+
+})();
+</script>
+<script>
+(function(){
+const CLIP = location.hash.includes('clip');
+if (CLIP) document.documentElement.classList.add('clip');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- hero: each creature sways, unfolds, lies perfectly still while its print turns into the next CRA form, then refolds into the next creature ---------- */
+const SEQ = [
+  { c: 'spider', z: 0.9, yaw: -0.8, f: 'T2', name: 'The T2 spider', form: 'T2 Corporation Income Tax Return' },
+];
+const HOLD = 1.5, DUR = 5.4, FLAT = 1.4, REFOLD = 5.4, SEG = HOLD + DUR + FLAT + REFOLD, TOTAL = SEG * SEQ.length;
+const stage = document.getElementById('stage');
+// the half-folded wedge barely changes between k = 0.3 and 0.52, so time runs faster through it: dt/dk dips to 22% at its middle (table-inverted so k stays monotone)
+const KW = (() => { const N = 400, T = [0]; for (let i = 1; i <= N; i++) { const k = (i - 0.5) / N, b = Math.max(0, 1 - Math.abs(k - 0.41) / 0.16); T.push(T[i - 1] + 1 - 0.78 * b * b * (3 - 2 * b)); } const L = T[N]; return (u) => { const x = u * L; let lo = 0, hi = N; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (T[m] <= x) lo = m; else hi = m; } return Math.min(1, (lo + (x - T[lo]) / (T[hi] - T[lo] || 1)) / N); }; })();
+const mobile = () => innerWidth <= 820;
+const heroOpt = () => mobile() ? { cx: 0.5, cy: 0.6, fov: 1.25, flatDist: 1.6, centerX: 0.5, centerY: 0.62 } : { centerX: innerWidth < 1400 ? 0.74 : 0.72, centerY: 0.55, cx: innerWidth < 1400 ? 0.755 : 0.74, cy: 0.53, fov: innerWidth < 1400 ? 1.2 : 1.24, zoom: 1, flatDist: 1.86 };
+const scene = new Origami.Scene(stage, Object.assign({ creature: 'spider', form: 'T2', shadow: null, bounce: [0.66, 0.76, 1], yaw: -0.42, flatYaw: 0.5, flatPitch: 0.8, origami: true }, heroOpt()));
+let cur = -1, T = 0, playing = false, lastF = -1, prev = 0, loop = true, speed = 1;
+function show(t) {
+  t = ((t % TOTAL) + TOTAL) % TOTAL;
+  const i = Math.floor(t / SEG), lt = t - i * SEG, n = (i + 1) % SEQ.length;
+  const T1 = HOLD, T2 = T1 + DUR, T3 = T2 + FLAT;
+  const refold = lt >= T3, key = refold ? n + 100 : i;
+  // on the refold the sheet keeps its current form until it is folded up, then the next form takes over
+  if (key !== cur) { cur = key; const c = refold ? SEQ[n] : SEQ[i]; scene.set(c.c, refold ? SEQ[i].f : c.f); scene.o.zoom = c.z || 1; scene.o.yaw = c.yaw || -0.42; scene.next(refold ? SEQ[n].f : null); stage.setAttribute('aria-label', `Paper animation: ${c.name}, folded from a CRA ${c.form}, unfolds into a flat sheet and refolds into the spider`); }
+  const k = lt < T1 ? 0 : lt < T2 ? KW((lt - T1) / DUR) : lt < T3 ? 1 : KW(1 - (lt - T3) / REFOLD);
+  scene.o.texMix = refold && k <= 0.4 ? 1 : 0; // the form changes only inside the closed packet, never as a fade on the flat sheet
+  const fr = t * 30; // continuous time: the sway is drawn every display frame, so uneven 30fps steps can't judder it
+  scene.o.center = true; scene.o.centerAmt = 1 - Math.min(1, Math.max(0, k) * 1.6); scene.draw(Math.max(0, Math.min(1, k)), fr);
+  lastF = fr;
+}
+function tick(now) {
+  if (!playing) return;
+  T += (now - prev) / 1000 * speed; prev = now;
+  if (!loop && T >= rb.end) { T = rb.end; playing = false; }
+  show(T);
+  requestAnimationFrame(tick);
+}
+const rb = window.__rb = {
+  end: TOTAL,
+  play(o = {}) { if (o.from != null) T = o.from; speed = o.speed || 1; loop = o.loop !== false; rb.end = o.to || TOTAL * 99; playing = true; prev = performance.now(); show(T); requestAnimationFrame(tick); },
+  pause() { playing = false; },
+  seek(t) { T = t; show(t); },
+};
+window.__pp = rb;
+addEventListener('resize', () => { Object.assign(scene.o, heroOpt()); lastF = -1; show(T); });
+show(0);
+const vis = new IntersectionObserver((es) => es.forEach((e) => { if (CLIP) return; if (e.isIntersecting && !reduce) { if (!playing) rb.play(); } else rb.pause(); }), { threshold: 0.15 });
+document.fonts && document.fonts.ready.then(() => show(T));
+if (!CLIP) vis.observe(stage); else rb.seek(0);
+if (reduce && !CLIP) rb.seek(0);
+
+/* ---------- article cards: each creature shown folded and still ---------- */
+(function(){
+  document.querySelectorAll('.art').forEach((a) => {
+    const ill = a.querySelector('.ill'), cv = a.querySelector('canvas');
+    ill.style.background = a.dataset.bg;
+    const cam = (a.dataset.cam || '0.5,0.5,1.95').split(',').map(Number);
+    const bg = (a.dataset.bg.match(/\w\w/g) || []).slice(0, 3).map((h) => parseInt(h, 16) / 255), sc = new Origami.Scene(cv, { creature: a.dataset.c, form: a.dataset.f, shadow: [bg[0] * 0.2, bg[1] * 0.2, bg[2] * 0.3, 0.5], bounce: bg.map((c) => 0.5 + c * 0.5), shadowBlur: cv.width / 90, cx: cam[0], cy: cam[1], fov: cam[2], center: !a.dataset.bleed, centerY: 0.52, yaw: -0.42, flatYaw: -0.42, sway: 0 });
+    const draw = () => sc.draw(0, 0);
+    draw(); addEventListener('resize', draw); document.fonts && document.fonts.ready.then(draw);
+  });
+})();
+
+/* ---------- features: a slideshow of the four features, each with its own Wave UI cards, over a slowly blooming paper lotus ---------- */
+(function(){
+  const box = document.getElementById('lotus'), cv = box.querySelector('canvas'), its = [...document.querySelectorAll('#slides .it')], uis = [...box.querySelectorAll('.ui')];
+  const DUR = 6; let cur = 0, t0 = performance.now(), vis = false;
+  const pick = (i) => { cur = i; t0 = performance.now(); its.forEach((e, n) => { e.classList.toggle('on', n === i); e.setAttribute('aria-selected', n === i); e.firstChild.style.height = '0'; }); uis.forEach((u, n) => u.classList.toggle('on', n === i)); };
+  its.forEach((e, n) => e.onclick = () => pick(n));
+  pick(0);
+  // lotus: one long, eased breath: opens flat, blooms, rests while turning slowly, then opens again
+  const cam = () => mobile() ? { cx: 0.64, cy: 0.84, fov: 0.95 } : { cx: 0.72, cy: 0.8, fov: 1.05 };
+  const sc = new Origami.Scene(cv, Object.assign({ creature: 'lotus', form: 'T2125', origami: true, shadow: 'rgba(40,20,90,.22)', bounce: [0.8, 0.76, 0.9], bright: 0.5, yaw: -0.3, flatYaw: -0.3, pitch: 1.0, tgtY: 0.12, light: [-0.55, 0.9, 0.6], fps: 60, sway: 0.5 }, cam()));
+  const F = 1.4, B = 4.2, H = 7, U = 4.2, LOOP = F + B + H + U, ease = (x) => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, x)));
+  const kAt = (t) => { t %= LOOP; if (t < F) return 1; if (t < F + B) return 1 - ease((t - F) / B); if (t < F + B + H) return 0; return ease((t - F - B - H) / U); };
+  const SHAPES = ['lotus', 'lotus2', 'lotus3']; let shape = 'lotus';
+  const draw = (t) => { const want = SHAPES[Math.floor(Math.max(0, t) / LOOP) % SHAPES.length]; if (want !== shape) { shape = want; sc.set(shape, 'T2125'); } sc.o.yaw = sc.o.flatYaw = -0.3 + t * 0.045; sc.draw(kAt(t), Math.floor(t * 60)); };
+  let l0 = null, lt = (reduce || CLIP) ? F + B + 1 : 0;
+  draw(lt);
+  const step = (now) => {
+    if (!vis) return;
+    const p = Math.min(1, (now - t0) / 1000 / DUR); its[cur].firstChild.style.height = `calc(${p * 100}% - ${p * 24}px)`;
+    if (p >= 1) pick((cur + 1) % its.length);
+    lt = (now - l0) / 1000; draw(lt);
+    requestAnimationFrame(step);
+  };
+  new IntersectionObserver((es) => es.forEach((e) => { if (reduce || CLIP) return; const was = vis; vis = e.isIntersecting; if (vis && !was) { l0 = performance.now() - lt * 1000; t0 = performance.now(); requestAnimationFrame(step); } }), { threshold: 0.3 }).observe(box);
+  addEventListener('resize', () => { Object.assign(sc.o, cam()); draw(lt); });
+  window.__lotus = { seek: (t) => draw(t), pick };
+})();
+
+/* ---------- closing CTA: three CRA forms, pink flat, blue half-lifted, white lifted only slightly; they lie still ---------- */
+(function(){
+  const cv = document.getElementById('ftart'); if (!cv) return;
+  const sc = new Origami.Scene(cv, { layers: [{ creature: 'curl0', form: 'T2125', tint: '#f2b6ff' }, { creature: 'curl1', form: 'GST34', tint: '#a9d6ff' }, { creature: 'curl2', form: 'T4SUM' }], shadow: 'rgba(0,12,100,.4)', bounce: [0.45, 0.58, 1], cx: 0.6, cy: 0.56, fov: 1.0, yaw: -1.12, flatYaw: -1.12, pitch: 0.3, tgtY: 0.45, sway: 0, light: [-0.4, 1, 0.5], bright: 0.6 });
+  // all three share one frame offset (taken from the top sheet, which spans the most) so they stay stacked
+  const draw = (t) => {
+    if (getComputedStyle(cv).display === 'none') return;
+    const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    sc.o.time = t; sc.draw(0, 0); // the curls slowly lift and settle; no sway or breathing, so the edges never stretch
+  };
+  let vis = false, t0 = performance.now();
+  const step = (now) => { if (!vis) return; draw((now - t0) / 1000); requestAnimationFrame(step); };
+  const now0 = () => (performance.now() - t0) / 1000;
+  draw(0); addEventListener('resize', () => draw(now0())); document.fonts && document.fonts.ready.then(() => draw(now0()));
+  new IntersectionObserver((es) => es.forEach((e) => { if (reduce || CLIP) return; const was = vis; vis = e.isIntersecting; if (vis && !was) requestAnimationFrame(step); }), { threshold: 0.1 }).observe(cv);
+  window.__ft = { seek: draw };
+})();
+
+/* ---------- pricing toggle ---------- */
+document.querySelectorAll('.pill button').forEach((b) => b.onclick = () => {
+  document.querySelectorAll('.pill button').forEach((x) => x.classList.toggle('on', x === b));
+  document.getElementById('proPrice').innerHTML = b.dataset.p === 'a' ? '$250<small>CAD/year</small><em>Billed annually</em>' : '$25<small>CAD/month</small><em>Billed monthly</em>';
+});
+
+/* ---------- FAQ ---------- */
+const QA = [
+  ['What does “tax-ready” bookkeeping mean for small business owners?', 'It means your income and expenses are recorded, categorized and reconciled as you go, with receipts attached, so the reports your accountant or the CRA needs are ready when you are.'],
+  ['How can Wave help me get my business ready for tax season?', 'Wave imports and categorizes your transactions, stores your receipts and builds the key reports, so most of the work is done before tax season starts.'],
+  ['Can Wave automatically categorize my transactions for easier tax preparation?', 'Yes. On the Pro Plan, Wave auto-imports, merges and categorizes bank transactions, and you can review or change any category.'],
+  ['Does Wave generate the financial statements I need for tax filing?', 'Wave generates profit and loss statements, balance sheets and cash flow reports in seconds.'],
+  ['Can Wave help me track deductible expenses throughout the year?', 'Yes. Categorize expenses as they happen and attach a receipt to each one so every deduction is backed up.'],
+  ['How does receipt scanning in Wave make my business more tax-ready?', 'Snap a photo and Wave reads the details with OCR, stores the receipt and links it to the expense.'],
+  ['What if I need professional help? Does Wave offer bookkeeping or tax support?', 'Wave Advisors offers a dedicated bookkeeper, monthly statements and optional one-on-one coaching.'],
+  ['How early should small business owners start preparing for tax season?', 'Now. Keeping books up to date every month means tax season is a review, not a scramble.'],
+];
+const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="#001b65" stroke-width="2"><circle cx="12" cy="12" r="10.5"/><path d="M12 7v10M7 12h10"/></svg>';
+document.getElementById('qs').innerHTML = QA.map(([q, a]) => `<details><summary>${q}${plus}</summary><p>${a}</p></details>`).join('');
+})();
+</script>
+</body>
+</html>
