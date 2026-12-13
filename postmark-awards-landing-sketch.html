@@ -137,12 +137,16 @@ h1,h1.cond{margin-top:20px;color:var(--ink);font-family:var(--black);font-weight
 
 
 /* ===== closing ===== */
-.close{background:var(--purple);color:var(--ink);padding:64px var(--pad) 72px}
+.close{position:relative;overflow:hidden;background:var(--ink);color:#fff;padding:64px var(--pad) 72px}
 .close h2{font-size:42px;line-height:.9}
 .close h2,.close h2.cond{font-family:var(--black);font-weight:400;letter-spacing:-.04em} /* same face as the hero headline */
-.yearc{display:block;width:100%;max-width:640px;aspect-ratio:4/3;margin:34px 0 0;border:0;background:transparent;color-scheme:normal;pointer-events:none}
+.stack{position:relative;height:640px;margin:20px calc(var(--pad)*-1) -72px;pointer-events:none}
+.yearc{position:absolute;left:50%;top:calc(50% - 210px + var(--o,0)*262px);width:560px;max-width:none;aspect-ratio:4/3;transform:translateX(-50%);border:0;background:transparent;color-scheme:normal;pointer-events:none}
 .close .btns{margin-top:0}
-footer{background:var(--ink);color:#fff;padding:44px var(--pad) 40px}
+.close .btn{background:#fff;color:var(--ink)}
+.close .btn.w{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.close .btn:hover,.close .btn:focus-visible{background:var(--purple);color:#fff;box-shadow:none}
+footer{background:var(--ink);color:#fff;padding:44px var(--pad) 40px;border-top:1px solid rgba(255,255,255,.18)}
 footer .logoc{width:200px;height:124px}
 footer nav{display:flex;flex-wrap:wrap;gap:14px 26px;margin:34px 0 28px}
 footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
@@ -173,7 +177,8 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
  .track{grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 44px;padding-bottom:40px}
  .close{padding:100px var(--pad) 100px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:center}
  .close h2{font-size:84px}
- .yearc{margin:0 0 0 auto;max-width:none}
+ .stack{position:absolute;top:0;bottom:0;right:0;width:52%;height:auto;margin:0}
+ .yearc{width:640px;top:calc(50% - 240px + var(--o,0)*292px);left:58%}
  footer{padding:64px var(--pad) 56px;display:grid;grid-template-columns:1fr auto;gap:28px 48px;align-items:end}
  footer nav{margin:0;justify-content:flex-end}
 }
@@ -224,7 +229,11 @@ footer nav a{text-decoration:none;opacity:.8}footer nav a:hover{opacity:1}
   <h2 class="cond">Your mail<br>deserves<br>a medal.</h2>
   <div class="btns" style="margin-top:34px"><a class="btn k" href="#top">Enter the awards</a><a class="btn w" href="#about">Read the rules</a></div>
  </div>
- <iframe class="yearc" title="The Postmark Awards glass porcupine award, slowly swaying" src="postmark-awards-unboxing-sketch.html#award" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+ <div class="stack" aria-hidden="true">
+  <iframe class="yearc" style="--o:-1" title="The Postmark Awards glass porcupine award" src="postmark-awards-unboxing-sketch.html#award&nospark&still" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+  <iframe class="yearc" style="--o:0" title="The Postmark Awards glass porcupine award" src="postmark-awards-unboxing-sketch.html#award&nospark&still" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+  <iframe class="yearc" style="--o:1" title="The Postmark Awards glass porcupine award" src="postmark-awards-unboxing-sketch.html#award&nospark&still" loading="lazy" scrolling="no" tabindex="-1"></iframe>
+ </div>
 </section>
 
 <footer>
