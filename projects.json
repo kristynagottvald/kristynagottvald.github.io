@@ -546,6 +546,17 @@
           "Role: Creative strategy, copywriting, art direction, brand identity, mascot illustration, motion design, web design, 3D design, social creative, creative coding"
         ],
         "type": "text"
+      },
+      {
+        "aspect": "16 / 9",
+        "bg": "#0B0B0B",
+        "fixedWidth": 1440,
+        "hintLabel": "Ebook landing page",
+        "locked": true,
+        "noPreview": true,
+        "src": "postmark-awards-ebook-sketch.html",
+        "title": "Postmark Awards ebook landing page",
+        "type": "sketch"
       }
     ],
     "category": "Art direction",
