@@ -1818,7 +1818,7 @@
       },
       {
         "aspect": "16 / 9",
-        "bg": "#fdf392",
+        "bg": "#faf3dc",
         "noHint": true,
         "src": "wave-weave-demo/index.html",
         "title": "Wave Weave flow",
@@ -2013,7 +2013,7 @@
       },
       {
         "aspect": "16 / 9",
-        "bg": "#fdf392",
+        "bg": "#faf3dc",
         "noHint": true,
         "src": "thread-live-session-sketch.html#demo",
         "title": "Thread live session generator",
