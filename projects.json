@@ -1456,6 +1456,81 @@
     "hidden": true
   },
   {
+    "client": "",
+    "hideTitle": true,
+    "mediaType": "image",
+    "noLine": true,
+    "summary": "",
+    "caseStudyContent": [
+      {
+        "aspect": "1440 / 714",
+        "bg": "#1d1c4d",
+        "noHint": true,
+        "src": "brickana-demo/index.html",
+        "title": "Brickana enterprise visuals",
+        "type": "sketch"
+      },
+      {
+        "body": [
+          "Brickana is a project record for construction. It reads project files and keeps track of agreements, decisions and open questions, from tender to production and on to the next project. It needed to scale its identity to an enterprise look.",
+          "I led a full rebrand: a new logo, a new visual identity and a cohesive look that shows how the product appears alongside the visual style, so product and brand read as one. Startup-style language gave way to direct, confident messaging built around one promise: “One project record. Every team. Full control.”",
+          "Role: Brand strategy, messaging and positioning, copywriting, brand identity, logo design, visual identity, product UI design, web design, illustration, creative coding"
+        ],
+        "heading": "One project record. Every team. Full control.",
+        "type": "text"
+      },
+      {
+        "type": "sketch",
+        "src": "brickana-hero-sketch.html",
+        "title": "Brickana hero",
+        "aspect": "16 / 9",
+        "bg": "#f7f4f0",
+        "noHint": true,
+        "locked": true,
+        "fixedWidth": 1440
+      },
+      {
+        "type": "pair",
+        "images": [
+          {
+            "src": "brickana-memory.webp",
+            "alt": "Brickana project memory: everything your team knows, in one place"
+          },
+          {
+            "src": "brickana-trust.webp",
+            "alt": "Brickana: your data stays yours"
+          }
+        ]
+      },
+      {
+        "type": "image",
+        "src": "brickana-cost.webp",
+        "alt": "Brickana: you cant run a big project on lost knowledge"
+      },
+      {
+        "type": "image",
+        "src": "brickana-logos.webp",
+        "alt": "The Brickana logo on navy, coral, brown and light blue"
+      },
+      {
+        "type": "image",
+        "src": "brickana-pattern.webp",
+        "alt": "Brickana pattern built from the mark, coral on navy"
+      }
+    ],
+    "category": "Brand identity",
+    "id": "821000000000000003",
+    "cardTitle": "Brickana",
+    "cardSub": "A project record for construction",
+    "pageTitle": "Brickana",
+    "thumbnail": "brickana-cover.webp",
+    "title": "Brickana",
+    "year": 2025,
+    "squareThumbnail": "brickana-enterprise-square.webp",
+    "clientName": "Brickana",
+    "archived": true
+  },
+  {
     "caseStudyContent": [
       {
         "alt": "The State of Remote Engineering",
@@ -1902,76 +1977,6 @@
     "year": 2025,
     "squareThumbnail": "wave-square.webp",
     "clientName": "Wave",
-    "archived": true
-  },
-  {
-    "client": "",
-    "hideTitle": true,
-    "mediaType": "image",
-    "noLine": true,
-    "summary": "",
-    "caseStudyContent": [
-      {
-        "aspect": "1440 / 714",
-        "bg": "#1d1c4d",
-        "noHint": true,
-        "src": "brickana-demo/index.html",
-        "title": "Brickana enterprise visuals",
-        "type": "sketch"
-      },
-      {
-        "body": [
-          "Brickana is a project record for construction. It reads project files and keeps track of agreements, decisions and open questions, from tender to production and on to the next project. It needed to scale its identity to an enterprise look.",
-          "I led a full rebrand: a new logo, a new visual identity and a cohesive look that shows how the product appears alongside the visual style, so product and brand read as one. Startup-style language gave way to direct, confident messaging built around one promise: “One project record. Every team. Full control.”",
-          "Role: Brand strategy, messaging and positioning, copywriting, brand identity, logo design, visual identity, product UI design, web design, illustration, creative coding"
-        ],
-        "heading": "One project record. Every team. Full control.",
-        "type": "text"
-      },
-      {
-        "alt": "Brickana home page hero",
-        "src": "brickana-enterprise-02.webp",
-        "type": "image"
-      },
-      {
-        "type": "pair",
-        "images": [
-          {
-            "src": "brickana-memory.webp",
-            "alt": "Brickana project memory: everything your team knows, in one place"
-          },
-          {
-            "src": "brickana-trust.webp",
-            "alt": "Brickana: your data stays yours"
-          }
-        ]
-      },
-      {
-        "type": "image",
-        "src": "brickana-cost.webp",
-        "alt": "Brickana: you cant run a big project on lost knowledge"
-      },
-      {
-        "type": "image",
-        "src": "brickana-logos.webp",
-        "alt": "The Brickana logo on navy, coral, brown and light blue"
-      },
-      {
-        "type": "image",
-        "src": "brickana-pattern.webp",
-        "alt": "Brickana pattern built from the mark, coral on navy"
-      }
-    ],
-    "category": "Brand identity",
-    "id": "821000000000000003",
-    "cardTitle": "Brickana",
-    "cardSub": "A project record for construction",
-    "pageTitle": "Brickana",
-    "thumbnail": "brickana-cover.webp",
-    "title": "Brickana",
-    "year": 2025,
-    "squareThumbnail": "brickana-enterprise-square.webp",
-    "clientName": "Brickana",
     "archived": true
   },
   {
