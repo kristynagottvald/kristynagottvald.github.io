@@ -464,14 +464,6 @@
         "type": "text"
       },
       {
-        "aspect": "16 / 9",
-        "bg": "#2A1568",
-        "noHint": true,
-        "src": "postmark-awards-unboxing-sketch.html",
-        "title": "Postmark Awards unboxing",
-        "type": "sketch"
-      },
-      {
         "type": "pair",
         "images": [
           {
@@ -504,6 +496,14 @@
             "bg": "#F2442E"
           }
         ]
+      },
+      {
+        "aspect": "16 / 9",
+        "bg": "#2A1568",
+        "noHint": true,
+        "src": "postmark-awards-unboxing-sketch.html",
+        "title": "Postmark Awards unboxing",
+        "type": "sketch"
       },
       {
         "type": "pair",
