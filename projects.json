@@ -2154,16 +2154,6 @@
         "fixedWidth": 1440
       },
       {
-        "type": "sketch",
-        "src": "nocode-bottom-sketch.html",
-        "title": "See No-Code in action and call to action",
-        "aspect": "16 / 9",
-        "bg": "#3F32E8",
-        "noHint": true,
-        "locked": true,
-        "fixedWidth": 1440
-      },
-      {
         "type": "image",
         "src": "nocode-social.webp",
         "alt": "No-Code Design Suite social posts"
