@@ -131,8 +131,10 @@
   }
   function placeShield() {
     const nav = document.querySelector('.site-nav');
-    navH = nav ? Math.round(nav.getBoundingClientRect().bottom + scrollY) : 80;
+    // no visible nav (the tool fills the whole frame): nothing is inset, so no rounded mask is drawn either
+    navH = nav && nav.getBoundingClientRect().height > 0 ? Math.round(nav.getBoundingClientRect().bottom + scrollY) : 0;
     shield.style.top = Math.max(0, navH - Math.min(scrollY, navH)) + 'px';
+    frame.style.display = navH ? '' : 'none';
     frame.style.top = navH + 'px'; frame.style.height = Math.max(0, innerHeight - navH) + 'px';   // the tool sits inside a rounded, inset mask
   }
 
