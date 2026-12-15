@@ -391,7 +391,11 @@ function initApp() {
     function updateGridDimensions() {
       cols = p.round(p.width / baseCellSize);
       cellSize = p.width / cols;
-      rows = p.ceil(p.height / cellSize);
+      // a whole number of rows: the section is sized to the grid, so the bottom row is never clipped
+      rows = p.max(1, p.round(Math.max(window.innerHeight, 700) / cellSize));
+      let gridH = rows * cellSize, sec = document.querySelector('.interactive-grid-section');
+      if (sec) { sec.style.height = gridH + 'px'; sec.style.minHeight = '0'; }
+      if (p.height !== gridH) p.resizeCanvas(p.width, gridH);
       let imgKeys = Object.keys(overlayImages);
       gridMap = [];
       let sweep = p.map(p.mouseX, 0, p.width, 0, p.width + p.height);
