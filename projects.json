@@ -2162,7 +2162,7 @@
         "type": "pair",
         "images": [
           {
-            "sketch": "nocode-post-connector-sketch.html?v=3",
+            "sketch": "nocode-post-connector-sketch.html?v=4",
             "title": "Use a connector that matches how you already create: InDesign and Figma social post",
             "aspect": "1 / 1",
             "bg": "#16183A",
@@ -2178,7 +2178,7 @@
             "fixedWidth": 768
           },
           {
-            "sketch": "nocode-post-headstart-sketch.html?v=3",
+            "sketch": "nocode-post-headstart-sketch.html?v=4",
             "title": "Give yourself a head start on your next campaign: Design Library social post",
             "aspect": "1 / 1",
             "bg": "#16183A",
@@ -2201,16 +2201,6 @@
         "body": [
           "I built Banner Template Studio specifically for the No-Code Design Suite launch. It is an AI-built banner creator that helps teams outside Brand Design produce visuals faster. Typography, grid, and layout rules stay locked into the template, so everyone moves quickly while design keeps control of quality."
         ]
-      },
-      {
-        "type": "sketch",
-        "src": "nocode-hands-sketch.html?v=2",
-        "title": "Dithered hands animation",
-        "aspect": "16 / 9",
-        "bg": "#141735",
-        "noHint": true,
-        "locked": true,
-        "fixedWidth": 1440
       },
       {
         "type": "video",

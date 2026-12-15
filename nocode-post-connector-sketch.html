@@ -5,7 +5,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
 </head><body><main></main>
 <script>
-/* Static social post drawn in code (864 x 864 reference). */
+/* Social post: the Creation of Adam hands animation (same blocks, order and timing as the standalone animation) with the post copy on top.
+   800 x 800 canvas on a 16-column grid: one cell = 50px, one dither dot = 5px, so every edge lands on a whole pixel. */
 const C = { navy: "#16183A", panel: "#1F2461", coral: "#FF6F5B", pink: "#DF5FF0", yellow: "#E6EA9C", lavender: "#A18BFF", blue: "#3F30F2", ink: "#16183A", white: "#FFFFFF" };
 const bayer = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
 const SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
@@ -51,101 +52,136 @@ function headline(parts, x, y, size, color) {   // parts: [[text, italic], ...] 
   ctx.restore();
 }
 
-/* Everything sits on a 22 x 22 grid (one unit = 864 / 22 px). Cells are snapped to whole pixels so neighbours meet with no hairline gaps. */
-const G = 864 / 22, X = (u) => Math.round(u * G);
-function realCell(c, r, w, h, col) { noStroke(); fill(col); rect(X(c), X(r), X(c + w) - X(c), X(r + h) - X(r)); }
-// dither tile on the same lattice everywhere: 6 dots per grid unit
-function realDith(c, r, w, h, bg, fg, dir) {
-  realCell(c, r, w, h, bg); fill(fg); noStroke();
-  const dots = 6, cols = w * dots, rows = h * dots;
-  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-    const u = i / cols, v = j / rows;
-    let fade;
-    if (dir === "L") fade = 1.0 - u * 1.05; else if (dir === "R") fade = u * 1.05; else if (dir === "BL") fade = (1.0 - u) * 0.55 + v * 0.55; else fade = (u + v) / 2;
-    if (fade > bayer[j % 4][i % 4] / 16 + 0.04) {
-      const x0 = X(c + i / dots), x1 = X(c + (i + 1) / dots), y0 = X(r + j / dots), y1 = X(r + (j + 1) / dots);
-      rect(x0, y0, x1 - x0, y1 - y0);
-    }
-  }
-}
-
-let REG = null;   // while building the artwork, blocks are collected instead of drawn
-const cell = (...a) => (REG ? REG.push({ o: a[0] + a[1], f: () => realCell(...a) }) : realCell(...a));
-const dith = (...a) => (REG ? REG.push({ o: a[0] + a[1], f: () => realDith(...a) }) : realDith(...a));
-
+const GRID = 16, CELL = 50, DOT = CELL / 10, ICON = CELL;
+let allBlocks = [], animState = 'DOWN', blockIdx = 0, timer = 0;   // 'DOWN', 'PAUSE_BOTTOM', 'UP', 'PAUSE_TOP'
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let blocks = [], idx = 0, state = 'DOWN', timer = 0;
-
-function art() {
-  // top-left cluster
-  cell(0, 0, 10, 6, C.pink);
-  dith(0, 0, 6, 2, C.pink, C.yellow, "L");
-  dith(6, 2, 2, 2, C.blue, C.pink, "L");
-  dith(8, 2, 2, 2, C.blue, C.pink, "R");
-  cell(6, 4, 2, 2, C.blue);
-  dith(8, 4, 2, 2, C.pink, C.blue, "L");
-  dith(4, 5, 2, 1, C.blue, C.pink, "BL");
-  // diagonal trail
-  cell(10, 3, 2, 2, C.pink);
-  dith(12, 4, 2, 2, C.yellow, C.pink, "L");
-  cell(10, 5, 1, 1, C.lavender);
-  cell(15, 5, 1, 1, C.pink);
-  cell(13, 6, 1, 1, C.blue);
-  cell(14, 6, 1, 1, C.pink);
-  cell(11, 7, 2, 1, C.blue);
-  cell(12, 8, 1, 1, C.blue);
-  cell(13, 8, 1, 1, C.lavender);
-  dith(15, 7, 1, 1, C.blue, C.pink, "L");
-  cell(16, 7, 2, 1, C.pink);
-  dith(16, 8, 1, 1, C.blue, C.pink, "L");
-  cell(14, 9, 1, 2, C.yellow);
-  cell(15, 10, 1, 1, C.pink);
-  cell(16, 9, 1, 1, C.pink);
-  cell(17, 10, 1, 1, C.pink);
-  cell(18, 9, 1, 1, C.yellow);
-  // bottom-right cluster
-  dith(18, 10, 4, 2, C.yellow, C.pink, "L");
-  cell(18, 12, 2, 2, C.yellow);
-  cell(20, 12, 2, 2, C.pink);
-  cell(18, 14, 2, 2, C.pink);
-  dith(20, 14, 2, 2, C.blue, C.pink, "L");
-}
 
 function setup() {
-  const cv = createCanvas(864, 864); cv.parent(document.querySelector('main')); pixelDensity(2); frameRate(30);
-  REG = []; art(); blocks = REG; REG = null;
-  blocks.sort((p, q) => p.o - q.o);   // builds from the top-left corner down to the bottom-right, like the Creation of Adam hands
-  if (reduced) { idx = blocks.length; state = 'HOLD'; timer = -1e9; }
+  const cv = createCanvas(800, 800); cv.parent(document.querySelector('main')); pixelDensity(2); frameRate(30);
+  initBlocks();
+  if (reduced) { blockIdx = allBlocks.length; animState = 'PAUSE_BOTTOM'; timer = -1e9; }
+}
+
+// Records block instructions into an array to be sequenced later
+function initBlocks() {
+  allBlocks = [];
+  const recordBlock = (col, row, type, col1, col2, dir, flipX = false, size = 1) => {
+    allBlocks.push({ col, row, type, col1, col2, dir, flipX, size, order: col + row });   // sort key: diagonal distance from top-left
+  };
+  const recordHandCluster = (startCol, startRow) => {
+    // Row 0
+    recordBlock(startCol + 0, startRow + 0, 'dither', C.yellow, C.pink, 'LR');
+    recordBlock(startCol + 1, startRow + 0, 'dither', C.yellow, C.pink, 'LR', true);
+    recordBlock(startCol + 2, startRow + 0, 'dither', C.yellow, C.pink, 'LR');
+    recordBlock(startCol + 3, startRow + 0, 'dither', C.yellow, C.pink, 'LR', true);
+    recordBlock(startCol + 4, startRow + 0, 'solid', C.pink);
+    recordBlock(startCol + 5, startRow + 0, 'solid', C.pink);
+    recordBlock(startCol + 6, startRow + 0, 'solid', C.pink);
+    // Row 1
+    recordBlock(startCol + 0, startRow + 1, 'solid', C.yellow);
+    recordBlock(startCol + 1, startRow + 1, 'solid', C.pink);
+    recordBlock(startCol + 2, startRow + 1, 'solid', C.pink);
+    recordBlock(startCol + 3, startRow + 1, 'solid', C.pink);
+    recordBlock(startCol + 4, startRow + 1, 'solid', C.pink);
+    recordBlock(startCol + 5, startRow + 1, 'dither', C.blue, C.pink, 'LR');
+    recordBlock(startCol + 6, startRow + 1, 'dither', C.blue, C.pink, 'LR', true);
+    // Row 2
+    recordBlock(startCol + 0, startRow + 2, 'solid', C.yellow);
+    recordBlock(startCol + 1, startRow + 2, 'solid', C.pink);
+    recordBlock(startCol + 2, startRow + 2, 'solid', C.pink);
+    recordBlock(startCol + 3, startRow + 2, 'solid', C.pink);
+    recordBlock(startCol + 4, startRow + 2, 'solid', C.pink);
+    recordBlock(startCol + 5, startRow + 2, 'solid', C.blue);
+    recordBlock(startCol + 6, startRow + 2, 'solid', C.blue);
+    // Row 3
+    recordBlock(startCol + 0, startRow + 3, 'solid', C.pink);
+    recordBlock(startCol + 1, startRow + 3, 'solid', C.pink);
+    recordBlock(startCol + 2, startRow + 3, 'dither', C.blue, C.pink, 'LR', true);
+    recordBlock(startCol + 3, startRow + 3, 'solid', C.pink);
+    recordBlock(startCol + 4, startRow + 3, 'solid', C.pink);
+    recordBlock(startCol + 5, startRow + 3, 'solid', C.blue);
+    recordBlock(startCol + 6, startRow + 3, 'dither', C.pink, C.blue, 'LR', true);
+  };
+
+  recordHandCluster(0, 0);   // left hand
+
+  // middle fingers
+  recordBlock(7.0, 3.5, 'solid', C.blue, null, null, false, 0.5);
+  recordBlock(7.5, 3.5, 'solid', C.pink, null, null, false, 0.5);
+  recordBlock(7.0, 4.0, 'solid', C.blue, null, null, false, 0.5);
+  recordBlock(7.5, 4.0, 'solid', C.lavender, null, null, false, 0.5);
+  recordBlock(8.0, 4.0, 'solid', C.blue, null, null, false, 0.5);
+  recordBlock(8.5, 4.0, 'dither', C.blue, C.pink, 'LR', false, 0.5);
+  recordBlock(9.0, 4.0, 'solid', C.pink, null, null, false, 0.5);
+  recordBlock(7.0, 4.5, 'dither', C.blue, C.pink, 'LR', false, 0.5);
+  recordBlock(7.5, 4.5, 'solid', C.yellow, null, null, false, 0.5);
+  recordBlock(8.5, 4.5, 'solid', C.pink, null, null, false, 0.5);
+  recordBlock(7.5, 5.0, 'solid', C.pink, null, null, false, 0.5);
+  recordBlock(8.5, 5.5, 'solid', C.yellow, null, null, false, 0.5);
+
+  recordHandCluster(9, 6);   // right hand
+
+  allBlocks.sort((a, b) => a.order - b.order);   // top-left to bottom-right
 }
 
 function draw() {
   background(C.navy);
-  // the same build-up / clear-down rhythm as the dithered hands animation
-  switch (state) {
-    case 'DOWN': idx += 0.8; if (idx >= blocks.length) { idx = blocks.length; state = 'HOLD'; timer = 0; } break;
-    case 'HOLD': timer++; if (timer > 60) state = 'UP'; break;
-    case 'UP': idx -= 1.5; if (idx <= 0) { idx = 0; state = 'REST'; timer = 0; } break;
-    case 'REST': timer++; if (timer > 30) state = 'DOWN'; break;
+
+  // animation state machine
+  switch (animState) {
+    case 'DOWN':
+      blockIdx += 0.8;   // speed of block trickling
+      if (blockIdx >= allBlocks.length) { blockIdx = allBlocks.length; animState = 'PAUSE_BOTTOM'; timer = 0; }
+      break;
+    case 'PAUSE_BOTTOM':
+      timer++; if (timer > 30) animState = 'UP';
+      break;
+    case 'UP':
+      blockIdx -= 1.5;   // slightly quicker reverse
+      if (blockIdx <= 0) { blockIdx = 0; animState = 'PAUSE_TOP'; timer = 0; }
+      break;
+    case 'PAUSE_TOP':
+      timer++; if (timer > 30) animState = 'DOWN';
+      break;
   }
-  for (let i = 0; i < Math.floor(idx); i++) blocks[i].f();
-  // app icons, one grid unit each, stepping diagonally
-  cell(3, 11, 1, 1, C.pink);
-  label("Id", X(3) + 9, X(11) + 26, 21, 700, 0, "#FFFFFF");
-  cell(4, 12, 1, 1, C.blue);
-  // Figma mark: 2 x 3 shapes, 9px each, centred in the tile
-  const m = 9, fx = X(4) + Math.round((X(5) - X(4) - 2 * m) / 2), fy = X(12) + Math.round((X(13) - X(12) - 3 * m) / 2);
+  for (let i = 0; i < Math.floor(blockIdx); i++) renderStoredBlock(allBlocks[i]);
+
+  // app icons, one grid cell each, stepping diagonally
+  R(2 * CELL, 8 * CELL, ICON, ICON, C.pink);
+  label("Id", 2 * CELL + 12, 8 * CELL + 34, 24, 700, 0, "#FFFFFF");
+  R(3 * CELL, 9 * CELL, ICON, ICON, C.blue);
+  const m = 10, fx = 3 * CELL + (ICON - 2 * m) / 2, fy = 9 * CELL + (ICON - 3 * m) / 2;   // Figma mark: 2 x 3 shapes centred in the tile
   noStroke();
   fill("#F24E1E"); rect(fx, fy, m, m, m / 2, 0, 0, m / 2);
   fill("#FF7262"); rect(fx + m, fy, m, m, 0, m / 2, m / 2, 0);
   fill("#A259FF"); rect(fx, fy + m, m, m, m / 2, 0, 0, m / 2);
   fill("#1ABCFE"); circle(fx + m * 1.5, fy + m * 1.5, m);
   fill("#0ACF83"); rect(fx, fy + 2 * m, m, m, m / 2, 0, m / 2, m / 2);
-  // label centred on the Figma tile
-  label("INDESIGN & FIGMA", X(5.5), X(12) + 25, 15.5, 500, 1.6, "#FFFFFF");
-  // headline: left edge on the icon column, baselines on a 1.75-unit rhythm
-  const s = fitSize("that matches how", 300, 464), lx = X(3), b0 = G * 15.5, lh = G * 1.75;
+  label("INDESIGN & FIGMA", 4.25 * CELL, 9 * CELL + ICON / 2 + 5.5, 14.5, 500, 1.5, "#FFFFFF");
+
+  // headline: left edge on column 2, baselines on a 1.25-cell rhythm
+  const s = fitSize("that matches how", 300, 430), lx = 2 * CELL, b0 = 11.4 * CELL, lh = 1.25 * CELL;
   headline([["Use a connector", false]], lx, b0, s, "#FFFFFF");
   headline([["that matches how", false]], lx, b0 + lh, s, "#FFFFFF");
   headline([["you ", false], ["already", true], [" create", false]], lx, b0 + lh * 2, s, "#FFFFFF");
+}
+
+function renderStoredBlock(b) {
+  const x = b.col * CELL, y = b.row * CELL, w = CELL * b.size, h = CELL * b.size;
+  if (b.type === 'solid') { fill(b.col1); noStroke(); rect(x, y, w, h); }
+  else { fill(b.col2); noStroke(); rect(x, y, w, h); drawDitherGradient(x, y, w, h, b.col1, b.dir, DOT, b.flipX, false); }
+}
+
+function drawDitherGradient(x, y, w, h, dotColor, direction, res, flipX, flipY) {
+  fill(dotColor); noStroke();
+  for (let dy = 0; dy < h; dy += res) {
+    for (let dx = 0; dx < w; dx += res) {
+      const matrixX = Math.floor(flipX ? (w - dx - res) / res : dx / res), matrixY = Math.floor(flipY ? (h - dy - res) / res : dy / res);
+      const threshold = bayer[matrixY % 4][matrixX % 4] / 16.0;
+      let fade = (direction === 'LR') ? 1.0 - (dx / w) : dx / w;
+      if (flipX) fade = 1.0 - fade;
+      if (fade > threshold) rect(x + dx, y + dy, res, res);
+    }
+  }
 }
 </script></body></html>
