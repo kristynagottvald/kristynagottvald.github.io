@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No-Code Design Suite: head start post</title>
+<style>html,body{margin:0;height:100%;background:#16183A;overflow:hidden}main{height:100%;display:flex;align-items:center;justify-content:center}canvas{display:block;width:min(100vw,100vh)!important;height:min(100vw,100vh)!important}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+</head><body><main></main>
+<script>
+/* Static social post drawn in code (864 x 864 reference). */
+const C = { navy: "#16183A", panel: "#1F2461", coral: "#FF6F5B", pink: "#DF5FF0", yellow: "#E6EA9C", lavender: "#A18BFF", blue: "#3F30F2", ink: "#16183A", white: "#FFFFFF" };
+const bayer = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+const SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
+
+function R(x, y, w, h, c) { noStroke(); fill(c); rect(x, y, w, h); }
+
+// ordered-dither tile: fg dots on bg, thinning out in direction `dir`
+function dither(x, y, w, h, bg, fg, dir, res) {
+  noStroke(); fill(bg); rect(x, y, w, h); fill(fg);
+  const cols = ceil(w / res), rows = ceil(h / res);
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const u = c / cols, v = r / rows;
+    let fade;
+    if (dir === "L") fade = 1.0 - u * 1.05; else if (dir === "R") fade = u * 1.05; else if (dir === "T") fade = 1.0 - v * 1.05; else if (dir === "B") fade = v * 1.05; else if (dir === "BL") fade = (1.0 - u) * 0.55 + v * 0.55; else fade = (u + v) / 2;
+    const th = bayer[r % 4][c % 4] / 16;
+    if (fade > th + 0.04) { const px = x + c * res, py = y + r * res; rect(px, py, min(res, x + w - px), min(res, y + h - py)); }
+  }
+}
+
+// selection box with four corner handles
+function selector(x, y, w, h) {
+  const n = 10;
+  noFill(); stroke("#FFFFFF"); strokeWeight(2); strokeJoin(MITER); rect(x, y, w, h);
+  fill(C.white); stroke(C.ink); strokeWeight(1.5);
+  rect(x - n / 2, y - n / 2, n, n); rect(x + w - n / 2, y - n / 2, n, n); rect(x - n / 2, y + h - n / 2, n, n); rect(x + w - n / 2, y + h - n / 2, n, n);
+}
+
+// a line of text whose size is solved so the line is exactly `targetW` wide (keeps the post's type scale on any machine)
+function fitSize(str, weight, targetW) {
+  const ctx = drawingContext; ctx.save(); ctx.font = weight + " 100px " + SANS; const w = ctx.measureText(str).width; ctx.restore();
+  return 100 * targetW / w;
+}
+function label(str, x, y, size, weight, spacing, color) {
+  const ctx = drawingContext; ctx.save();
+  ctx.font = weight + " " + size + "px " + SANS; ctx.fillStyle = color; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  if ("letterSpacing" in ctx) ctx.letterSpacing = spacing + "px";
+  ctx.fillText(str, x, y); ctx.restore();
+}
+function headline(parts, x, y, size, color) {   // parts: [[text, italic], ...] on one baseline
+  const ctx = drawingContext; ctx.save(); ctx.fillStyle = color; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  let px = x;
+  for (const [t, it] of parts) { ctx.font = (it ? "italic " : "") + "300 " + size + "px " + SANS; ctx.fillText(t, px, y); px += ctx.measureText(t).width; }
+  ctx.restore();
+}
+
+function setup() {
+  const cv = createCanvas(864, 864); cv.parent(document.querySelector('main')); pixelDensity(2); noLoop();
+}
+function draw() {
+  background(C.navy);
+  // headline
+  const s = fitSize("head start on your", 300, 488);
+  headline([["Give yourself a", false]], 92, 152, s, "#FFFFFF");
+  headline([["head start on your", false]], 92, 152 + s * 1.2, s, "#FFFFFF");
+  headline([["next campaign", false]], 92, 152 + s * 2.4, s, "#FFFFFF");
+  // layout artwork with crop marks
+  R(228, 412, 429, 260, C.coral);
+  R(399, 586, 258, 86, C.blue);
+  dither(228, 412, 258, 87, C.coral, C.blue, "R", 6.5);
+  dither(487, 499, 100, 87, C.coral, C.blue, "L", 6.5);
+  stroke("#8F96C9"); strokeWeight(1.5);
+  line(203, 412, 224, 412); line(228, 390, 228, 408); line(203, 670, 224, 670); line(228, 676, 228, 700);
+  line(661, 670, 684, 670); line(657, 676, 657, 700);
+  // selected tile
+  dither(326, 535, 86, 86, C.blue, C.pink, "L", 5.5);
+  selector(326, 535, 86, 86);
+  // assets panel
+  noStroke(); fill(C.panel); rect(556, 297, 320, 326);
+  stroke("#3A4180"); strokeWeight(1); noFill(); rect(556.5, 297.5, 320, 326);
+  label("ASSETS: ALL LIBRARIES", 594, 332, 7.5, 600, 1.2, "#8F96C9");
+  const tiles = [
+    [594, 365, 88, 88, C.blue, C.pink, "L"], [694, 365, 88, 88, C.pink, C.yellow, "B"], [793, 365, 88, 88, C.coral, C.pink, "L"],
+    [594, 465, 88, 86, C.lavender, C.yellow, "L"], [694, 465, 88, 86, "#FFC84A", C.coral, "B"], [793, 465, 88, 86, C.coral, "#FFC84A", "L"]
+  ];
+  const ctx = drawingContext; ctx.save(); ctx.beginPath(); ctx.rect(556, 297, 308, 326); ctx.clip();
+  for (const [x, y, w, h, bg, fg, d] of tiles) dither(x, y, w, h, bg, fg, d, 5.5);
+  ctx.restore();
+  selector(594, 365, 88, 88);
+  stroke("#8F96C9"); strokeWeight(1.5); noFill(); rect(594, 588, 11, 11, 2); rect(594, 591, 11, 8, 2); rect(622, 588, 10, 12, 2);
+  label("175 COMPONENTS", 653, 598, 7.5, 600, 1.2, "#8F96C9");
+  // footer
+  R(90, 762, 14, 14, C.pink);
+  label("NO-CODE DESIGN SUITE", 113, 775, 17, 500, 2.4, "#FFFFFF");
+}
+</script></body></html>

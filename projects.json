@@ -2162,8 +2162,12 @@
         "type": "pair",
         "images": [
           {
-            "src": "nocode-post-connector.webp",
-            "alt": "Use a connector that matches how you already create: InDesign and Figma social post"
+            "sketch": "nocode-post-connector-sketch.html",
+            "title": "Use a connector that matches how you already create: InDesign and Figma social post",
+            "aspect": "1 / 1",
+            "bg": "#16183A",
+            "locked": true,
+            "fixedWidth": 800
           },
           {
             "sketch": "nocode-field-mapping-sketch.html",
@@ -2174,8 +2178,12 @@
             "fixedWidth": 800
           },
           {
-            "src": "nocode-post-headstart.webp",
-            "alt": "Give yourself a head start on your next campaign: Design Library social post"
+            "sketch": "nocode-post-headstart-sketch.html",
+            "title": "Give yourself a head start on your next campaign: Design Library social post",
+            "aspect": "1 / 1",
+            "bg": "#16183A",
+            "locked": true,
+            "fixedWidth": 800
           }
         ],
         "stack": "right"
@@ -2193,26 +2201,6 @@
         "body": [
           "I built Banner Template Studio specifically for the No-Code Design Suite launch. It is an AI-built banner creator that helps teams outside Brand Design produce visuals faster. Typography, grid, and layout rules stay locked into the template, so everyone moves quickly while design keeps control of quality."
         ]
-      },
-      {
-        "type": "sketch",
-        "src": "nocode-hands-sketch.html",
-        "title": "Dithered hands animation",
-        "aspect": "16 / 9",
-        "bg": "#141735",
-        "noHint": true,
-        "locked": true,
-        "fixedWidth": 1440
-      },
-      {
-        "type": "sketch",
-        "src": "nocode-grid-sketch.html?v=4",
-        "title": "Interactive design grid animation",
-        "aspect": "16 / 9",
-        "bg": "#E6EB99",
-        "noHint": true,
-        "locked": true,
-        "fixedWidth": 1440
       },
       {
         "type": "video",

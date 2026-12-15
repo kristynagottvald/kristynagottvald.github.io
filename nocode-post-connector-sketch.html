@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No-Code Design Suite: connector post</title>
+<style>html,body{margin:0;height:100%;background:#16183A;overflow:hidden}main{height:100%;display:flex;align-items:center;justify-content:center}canvas{display:block;width:min(100vw,100vh)!important;height:min(100vw,100vh)!important}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+</head><body><main></main>
+<script>
+/* Static social post drawn in code (864 x 864 reference). */
+const C = { navy: "#16183A", panel: "#1F2461", coral: "#FF6F5B", pink: "#DF5FF0", yellow: "#E6EA9C", lavender: "#A18BFF", blue: "#3F30F2", ink: "#16183A", white: "#FFFFFF" };
+const bayer = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+const SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
+
+function R(x, y, w, h, c) { noStroke(); fill(c); rect(x, y, w, h); }
+
+// ordered-dither tile: fg dots on bg, thinning out in direction `dir`
+function dither(x, y, w, h, bg, fg, dir, res) {
+  noStroke(); fill(bg); rect(x, y, w, h); fill(fg);
+  const cols = ceil(w / res), rows = ceil(h / res);
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const u = c / cols, v = r / rows;
+    let fade;
+    if (dir === "L") fade = 1.0 - u * 1.05; else if (dir === "R") fade = u * 1.05; else if (dir === "T") fade = 1.0 - v * 1.05; else if (dir === "B") fade = v * 1.05; else if (dir === "BL") fade = (1.0 - u) * 0.55 + v * 0.55; else fade = (u + v) / 2;
+    const th = bayer[r % 4][c % 4] / 16;
+    if (fade > th + 0.04) { const px = x + c * res, py = y + r * res; rect(px, py, min(res, x + w - px), min(res, y + h - py)); }
+  }
+}
+
+// selection box with four corner handles
+function selector(x, y, w, h) {
+  const n = 10;
+  noFill(); stroke("#FFFFFF"); strokeWeight(2); strokeJoin(MITER); rect(x, y, w, h);
+  fill(C.white); stroke(C.ink); strokeWeight(1.5);
+  rect(x - n / 2, y - n / 2, n, n); rect(x + w - n / 2, y - n / 2, n, n); rect(x - n / 2, y + h - n / 2, n, n); rect(x + w - n / 2, y + h - n / 2, n, n);
+}
+
+// a line of text whose size is solved so the line is exactly `targetW` wide (keeps the post's type scale on any machine)
+function fitSize(str, weight, targetW) {
+  const ctx = drawingContext; ctx.save(); ctx.font = weight + " 100px " + SANS; const w = ctx.measureText(str).width; ctx.restore();
+  return 100 * targetW / w;
+}
+function label(str, x, y, size, weight, spacing, color) {
+  const ctx = drawingContext; ctx.save();
+  ctx.font = weight + " " + size + "px " + SANS; ctx.fillStyle = color; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  if ("letterSpacing" in ctx) ctx.letterSpacing = spacing + "px";
+  ctx.fillText(str, x, y); ctx.restore();
+}
+function headline(parts, x, y, size, color) {   // parts: [[text, italic], ...] on one baseline
+  const ctx = drawingContext; ctx.save(); ctx.fillStyle = color; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  let px = x;
+  for (const [t, it] of parts) { ctx.font = (it ? "italic " : "") + "300 " + size + "px " + SANS; ctx.fillText(t, px, y); px += ctx.measureText(t).width; }
+  ctx.restore();
+}
+
+function setup() {
+  const cv = createCanvas(864, 864); cv.parent(document.querySelector('main')); pixelDensity(2); noLoop();
+}
+function draw() {
+  background(C.navy);
+  // top-left cluster
+  R(0, 0, 396, 238, C.pink);
+  dither(0, 0, 238, 80, C.pink, C.yellow, "L", 6.5);
+  dither(238, 80, 78, 78, C.blue, C.pink, "L", 6.5);
+  dither(316, 80, 78, 78, C.blue, C.pink, "R", 6.5);
+  R(238, 158, 78, 78, C.blue);
+  dither(316, 158, 78, 78, C.pink, C.blue, "L", 6.5);
+  dither(158, 190, 78, 46, C.blue, C.pink, "BL", 6.5);
+  // diagonal trail
+  R(394, 118, 78, 79, C.pink);
+  dither(472, 158, 78, 79, C.yellow, C.pink, "L", 6.5);
+  R(394, 197, 39, 39, C.lavender);
+  R(590, 197, 39, 39, C.pink);
+  R(512, 236, 39, 39, C.blue);
+  R(551, 236, 39, 39, C.pink);
+  R(433, 276, 79, 39, C.blue);
+  R(472, 315, 40, 40, C.blue);
+  R(512, 315, 39, 39, C.lavender);
+  dither(590, 276, 39, 39, C.blue, C.pink, "L", 4);
+  R(629, 276, 80, 39, C.pink);
+  dither(629, 315, 39, 39, C.blue, C.pink, "L", 4);
+  R(551, 355, 39, 78, C.yellow);
+  R(590, 394, 39, 39, C.pink);
+  R(629, 355, 39, 39, C.pink);
+  R(669, 394, 39, 39, C.pink);
+  R(710, 355, 39, 39, C.yellow);
+  // bottom-right cluster
+  dither(710, 394, 154, 79, C.yellow, C.pink, "L", 6.5);
+  R(710, 473, 78, 79, C.yellow);
+  R(788, 473, 76, 79, C.pink);
+  R(710, 552, 78, 82, C.pink);
+  dither(788, 552, 76, 82, C.blue, C.pink, "L", 6.5);
+  // app icons: InDesign (pink) and Figma (blue)
+  R(100, 441, 40, 40, C.pink);
+  label("Id", 109, 470, 21, 700, 0, "#FFFFFF");
+  R(140, 481, 40, 40, C.blue);
+  const f = (x, y, w, h, r, c) => { noStroke(); fill(c); rect(x, y, w, h, r); };
+  f(151, 490, 9, 11, 5, "#F24E1E"); f(160, 490, 9, 11, 5, "#FF7262"); f(151, 501, 9, 11, 5, "#A259FF"); f(160, 501, 9, 11, 5.5, "#1ABCFE"); f(151, 512, 9, 11, 5, "#0ACF83");
+  label("INDESIGN & FIGMA", 206, 509, 15.5, 500, 1.6, "#FFFFFF");
+  // headline
+  const s = fitSize("that matches how", 300, 464);
+  headline([["Use a connector", false]], 98, 612, s, "#FFFFFF");
+  headline([["that matches how", false]], 98, 612 + s * 1.17, s, "#FFFFFF");
+  headline([["you ", false], ["already", true], [" create", false]], 98, 612 + s * 2.34, s, "#FFFFFF");
+}
+</script></body></html>
