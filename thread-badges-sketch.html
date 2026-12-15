@@ -88,7 +88,7 @@ const THEMES = {
   ink:    { name: 'Ink',    bg: '#141414', fg: '#fff383', accent: '#fff383', paper: '#faf4de' },
   cream:  { name: 'Cream',  bg: '#faf4de', fg: '#141414', accent: '#fff383', paper: '#ffffff' },
 };
-const SHAPE_DEFAULTS = { arch: 'Early Bird', circle: 'Speaker', scallop: 'Sold Out', hexagon: 'Workshop', shield: 'VIP' };
+const SHAPE_DEFAULTS = { arch: 'Early Bird', circle: 'Speaker', scallop: 'Sponsor', hexagon: 'Workshop', shield: 'VIP' };
 /* badge names: always one line, Title Case (short all-caps words like VIP stay as typed) */
 const titleCase = (str) => String(str || '').replace(/\s+/g, ' ').trim().split(' ').map((w) => (w && w === w.toUpperCase() && w.length <= 4 ? w : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())).join(' ');
 const SHAPE_RATIO = { arch: 0.76, circle: 1, scallop: 1, hexagon: 1.1, shield: 0.84 };
