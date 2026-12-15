@@ -1242,7 +1242,7 @@
         "aspect": "16 / 9",
         "bg": "#fff383",
         "noHint": true,
-        "src": "thread-badges-sketch.html",
+        "src": "thread-badges-sketch.html?v=2",
         "title": "Thread badges",
         "type": "sketch",
         "locked": true,
