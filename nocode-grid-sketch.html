@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>No-Code Design Suite: interactive grid</title>
-<style>html,body{margin:0;height:100%;background:#141735;overflow:hidden}canvas{display:block}</style>
+<style>html,body{margin:0;height:100%;background:#E6EB99;overflow:hidden}canvas{display:block}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
 </head><body>
 <script>
@@ -55,7 +57,7 @@ function setup() {
   createCanvas(windowWidth, windowHeight);
   textAlign(CENTER, CENTER);
   textStyle(NORMAL);
-  textFont('Arial');
+  textFont('Inter, "Helvetica Neue", Arial, sans-serif');
 
   cycleStartTime = millis();
   updateGridDimensions();
@@ -336,7 +338,7 @@ function draw() {
   }
 
   // 2. Render the Background and Grid Map
-  background("#141735");
+  background("#E6EB99");
 
   for (let j = 0; j < rows; j++) {
     for (let i = 0; i < cols; i++) {
@@ -507,7 +509,7 @@ function draw() {
       alpha = map(elapsed, 8400, 9200, 255, 0);
     }
 
-    fill(230, 235, 153, alpha);
+    fill(20, 23, 53, alpha);
     text(phrases[i], textX, startY + (i * lineHeight));
   }
   pop();

@@ -2205,10 +2205,10 @@
       },
       {
         "type": "sketch",
-        "src": "nocode-grid-sketch.html",
+        "src": "nocode-grid-sketch.html?v=2",
         "title": "Interactive design grid animation",
         "aspect": "16 / 9",
-        "bg": "#141735",
+        "bg": "#E6EB99",
         "noHint": true,
         "locked": true,
         "fixedWidth": 1440
