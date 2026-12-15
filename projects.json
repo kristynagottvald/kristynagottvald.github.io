@@ -2203,6 +2203,16 @@
         ]
       },
       {
+        "type": "sketch",
+        "src": "nocode-hands-sketch.html?v=2",
+        "title": "Dithered hands animation",
+        "aspect": "16 / 9",
+        "bg": "#141735",
+        "noHint": true,
+        "locked": true,
+        "fixedWidth": 1440
+      },
+      {
         "type": "video",
         "src": "nocode-audit-clip.mp4",
         "poster": "nocode-audit-poster.jpg",
