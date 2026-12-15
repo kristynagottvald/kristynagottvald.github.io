@@ -8,12 +8,9 @@
 .panel{position:absolute;left:50%;top:229px;width:1024px;height:576px;transform:translateX(-50%);background:#161836 url(nocode-video.webp) center/cover no-repeat;overflow:hidden}
 .play{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;background:#fff;box-shadow:0 8px 30px rgba(10,10,40,.35)}
 .play::after{content:"";position:absolute;left:50%;top:50%;margin:-22px 0 0 -14px;border-style:solid;border-width:22px 0 22px 38px;border-color:transparent transparent transparent #161836}
-.cta{background:#161836;height:726px;position:relative}
-.cta .in{position:absolute;left:161px;right:161px;top:0}
-.cta h3{margin:0;padding-top:118px;max-width:880px;font:400 45px/1.14 "Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
-.btn{display:inline-block;margin-top:60px;background:#E6EA9C;color:#161836;font:500 16px/1 "Inter","Helvetica Neue",Arial,sans-serif;padding:19px 31px;border-radius:5px}
-.rule{position:absolute;left:161px;right:161px;top:438px;height:1px;background:#8B72F0}
-.cta img{position:absolute;left:167px;top:518px;width:104px;height:auto}
+.cta{background:#161836;height:462px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 40px;box-sizing:border-box}
+.cta h3{margin:0;max-width:840px;font:400 45px/1.14 "Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:-.025em;color:#fff}
+.btn{display:inline-block;margin-top:56px;background:#E6EA9C;color:#161836;font:500 22px/1 "Inter","Helvetica Neue",Arial,sans-serif;padding:26px 42px;border-radius:6px}
 </style>
 </head><body>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
@@ -131,7 +128,7 @@ function initApp() {
       </div>
     </section>
     <section class="see"><h2>See No-Code in action</h2><div class="panel" role="img" aria-label="No-Code Design Suite video"><span class="play"></span></div></section>
-<section class="cta"><div class="in"><h3>Ready to mail at digital speeds with fewer handoffs and zero developer support?</h3><span class="btn">Book a demo</span></div><div class="rule"></div><img src="nocode-logo.png" alt="Lob"></section>
+<section class="cta"><h3>Ready to mail at digital speeds with fewer handoffs and zero developer support?</h3><span class="btn">Book a demo</span></section>
   `;
 
   const heroSketch = (p) => {

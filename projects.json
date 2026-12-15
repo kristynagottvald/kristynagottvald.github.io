@@ -2144,7 +2144,7 @@
       },
       {
         "type": "sketch",
-        "src": "nocode-landing-sketch.html",
+        "src": "nocode-landing-sketch.html?v=2",
         "title": "Lob No-Code Design Suite landing page",
         "aspect": "16 / 9",
         "bg": "#141735",
