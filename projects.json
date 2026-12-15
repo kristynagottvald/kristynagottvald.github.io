@@ -1240,6 +1240,16 @@
       },
       {
         "aspect": "16 / 9",
+        "bg": "#fff383",
+        "noHint": true,
+        "src": "thread-badges-sketch.html",
+        "title": "Thread badges",
+        "type": "sketch",
+        "locked": true,
+        "fixedWidth": 1440
+      },
+      {
+        "aspect": "16 / 9",
         "bg": "#faf3dc",
         "noHint": true,
         "src": "thread-live-session-sketch.html#demo",
