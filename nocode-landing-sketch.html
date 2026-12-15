@@ -411,11 +411,12 @@ function initApp() {
         gridMap.push(rowMap);
       }
       let coreBoxCols = p.min(10, p.max(1, cols - 2));
+      if ((cols - coreBoxCols) % 2 !== 0 && coreBoxCols > 1) coreBoxCols--;   // same number of grid cells on the left and the right
       let coreBoxRows = p.min(5, p.max(1, rows - 4));
       let startCol = p.floor((cols - coreBoxCols) / 2);
       let startRow = p.floor((rows - coreBoxRows) / 2);
       coreBoxX = offsetX + (startCol * cellSize); coreBoxY = offsetY + (startRow * cellSize);
-      coreBoxW = (coreBoxCols + 1) * cellSize; coreBoxH = (coreBoxRows + 1) * cellSize;
+      coreBoxW = coreBoxCols * cellSize; coreBoxH = (coreBoxRows + 1) * cellSize;
       let overlay = document.querySelector('.grid-overlay-box');
       if (overlay) {
         overlay.style.left = coreBoxX + 'px'; overlay.style.top = coreBoxY + 'px';
