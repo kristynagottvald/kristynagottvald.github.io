@@ -2119,12 +2119,12 @@
     "year": 2025,
     "squareThumbnail": "nocode-square2.webp",
     "clientName": "Lob",
-    "pageTitle": "Lob's No-Code Design Suite",
+    "pageTitle": "No-Code Design Suite",
     "caseStudyContent": [
       {
         "type": "image",
         "src": "nocode-cover2.webp",
-        "alt": "Lob's No-Code Design Suite"
+        "alt": "No-Code Design Suite"
       },
       {
         "type": "text",
