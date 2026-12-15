@@ -2204,6 +2204,16 @@
         "fixedWidth": 1440
       },
       {
+        "type": "sketch",
+        "src": "nocode-grid-sketch.html",
+        "title": "Interactive design grid animation",
+        "aspect": "16 / 9",
+        "bg": "#141735",
+        "noHint": true,
+        "locked": true,
+        "fixedWidth": 1440
+      },
+      {
         "type": "video",
         "src": "nocode-audit-clip.mp4",
         "poster": "nocode-audit-poster.jpg",
