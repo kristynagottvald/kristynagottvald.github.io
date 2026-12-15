@@ -1180,7 +1180,7 @@
         "aspect": "16 / 9",
         "bg": "#faf3dc",
         "noHint": false,
-        "src": "thread-landing-sketch.html",
+        "src": "thread-landing-sketch.html?v=2",
         "title": "Thread 2026 conference landing page",
         "type": "sketch",
         "hintLabel": "Landing page",

@@ -30,14 +30,14 @@ nav.back span{color:#6e6e6e}nav.back b{font-weight:500}
 .btn.o:hover{background:var(--ink);color:var(--yellow)}
 /* header */
 header.site{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:26px;height:76px;padding:0 var(--gut);background:var(--cream);border-bottom:1.5px solid var(--ink)}
-header.site .logo svg{height:44px;width:auto;display:block}
+header.site .logo svg{height:44px;width:auto;display:block;position:relative;top:-5px}
 header.site .links{display:flex;gap:4px}
 header.site .links a{text-decoration:none;padding:9px 11px;border:1.5px solid transparent;font:700 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase}
 header.site .links a:hover{border-color:var(--ink)}
 header.site .r{margin-left:auto;display:flex;align-items:center;gap:14px}
 header.site .r a.t{font:700 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
 header.site .btn{padding:11px 16px}
-@media (max-width:760px){header.site{height:64px}header.site .logo svg{height:34px}header.site .links,header.site .r a.t{display:none}}
+@media (max-width:760px){header.site{height:64px}header.site .logo svg{height:34px;top:-4px}header.site .links,header.site .r a.t{display:none}}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(14px,2vw,26px);padding:clamp(14px,2vw,26px) var(--gut)}
 .frame{border:1.5px solid var(--ink);background:var(--yellow);box-shadow:10px 10px 0 var(--ink);padding:clamp(14px,2vw,26px);display:flex;flex-direction:column;gap:clamp(14px,1.8vw,22px)}
