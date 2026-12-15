@@ -21,7 +21,6 @@ main{flex:1;display:flex;align-items:center;width:100%;max-width:1760px;margin:0
 .grid{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,40px)}
 figure{display:block}
 figure canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;background:var(--ink)}
-figcaption{margin-top:14px;padding:18px 22px;background:var(--cream);color:var(--ink);font:700 clamp(12px,1.15vw,16px)/1.2 "Inter","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
 @media (max-width:820px){.grid{grid-template-columns:1fr}}
 
 /* sandbox project bar: the home page nav's 72px height, SANDBOX / PROJECT NAME in its all-caps label style, any controls on the right */
@@ -42,9 +41,9 @@ html body nav.back,html body nav.back.sb-panel{display:none!important}
 <nav class="back" aria-label="Sandbox"><a href="../">Sandbox</a><span>/</span><b>Thread Brand Visuals</b></nav>
 <main>
 <div class="grid">
-  <figure><canvas id="cNum" role="img" aria-label="A calligraphic number with a yellow extrusion that turns through 2, 0, 2, 6, A, B, C"></canvas><figcaption>3D Capital</figcaption></figure>
-  <figure><canvas id="cFw" role="img" aria-label="A Thread post with its frame lines drawing on and its measurements"></canvas><figcaption>Framework illustrations</figcaption></figure>
-  <figure><canvas id="cCal" role="img" aria-label="Calligraphy loops writing themselves on and un-writing, mirrored left and right"></canvas><figcaption>Looping calligraphy</figcaption></figure>
+  <figure><canvas id="cNum" role="img" aria-label="A calligraphic number with a yellow extrusion that turns through 2, 0, 2, 6, A, B, C"></canvas></figure>
+  <figure><canvas id="cFw" role="img" aria-label="A Thread post with its frame lines drawing on and its measurements"></canvas></figure>
+  <figure><canvas id="cCal" role="img" aria-label="Calligraphy loops writing themselves on and un-writing, mirrored left and right"></canvas></figure>
 </div>
 </main>
 <script>

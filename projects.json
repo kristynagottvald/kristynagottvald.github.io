@@ -1199,7 +1199,7 @@
         "aspect": "16 / 9",
         "bg": "#ffee6e",
         "noHint": true,
-        "src": "thread-brand-visuals-sketch.html",
+        "src": "thread-brand-visuals-sketch.html?v=2",
         "title": "Thread brand visuals",
         "type": "sketch",
         "locked": true,
