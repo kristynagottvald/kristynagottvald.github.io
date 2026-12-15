@@ -130,11 +130,16 @@ function draw() {
   for (let i = 0; i < Math.floor(idx); i++) blocks[i].f();
   // app icons, one grid unit each, stepping diagonally
   cell(3, 11, 1, 1, C.pink);
-  label("Id", X(3) + 9, X(11) + 29, 21, 700, 0, "#FFFFFF");
+  label("Id", X(3) + 9, X(11) + 26, 21, 700, 0, "#FFFFFF");
   cell(4, 12, 1, 1, C.blue);
-  const f = (x, y, w, h, r, c) => { noStroke(); fill(c); rect(X(4) + x, X(12) + y, w, h, r); };
-  f(9, 8, 10, 12, 5, "#F24E1E"); f(19, 8, 10, 12, 5, "#FF7262"); f(9, 20, 10, 12, 5, "#A259FF"); f(19, 20, 10, 12, 6, "#1ABCFE");
-  f(9, 32, 10, 12, 5, "#0ACF83");
+  // Figma mark: 2 x 3 shapes, 9px each, centred in the tile
+  const m = 9, fx = X(4) + Math.round((X(5) - X(4) - 2 * m) / 2), fy = X(12) + Math.round((X(13) - X(12) - 3 * m) / 2);
+  noStroke();
+  fill("#F24E1E"); rect(fx, fy, m, m, m / 2, 0, 0, m / 2);
+  fill("#FF7262"); rect(fx + m, fy, m, m, 0, m / 2, m / 2, 0);
+  fill("#A259FF"); rect(fx, fy + m, m, m, m / 2, 0, 0, m / 2);
+  fill("#1ABCFE"); circle(fx + m * 1.5, fy + m * 1.5, m);
+  fill("#0ACF83"); rect(fx, fy + 2 * m, m, m, m / 2, 0, m / 2, m / 2);
   // label centred on the Figma tile
   label("INDESIGN & FIGMA", X(5.5), X(12) + 25, 15.5, 500, 1.6, "#FFFFFF");
   // headline: left edge on the icon column, baselines on a 1.75-unit rhythm
