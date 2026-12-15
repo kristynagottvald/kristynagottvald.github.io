@@ -3,7 +3,7 @@
 <title>No-Code Design Suite: interactive grid</title>
 <style>html,body{margin:0;height:100%;background:#E6EB99;overflow:hidden}canvas{display:block}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
 </head><body>
 <script>
@@ -513,6 +513,23 @@ function draw() {
     fill(20, 23, 53, alpha);
     text(phrases[i], textX, startY + (i * lineHeight));
   }
+  pop();
+
+  // No-Code Design Suite lockup, top right, in dark navy
+  push();
+  let s = width / 1440, lockRight = width - 44 * s, lockTop = 44 * s, ic = 22 * s;
+  textFont('Inter, "Helvetica Neue", Arial, sans-serif');
+  textAlign(LEFT, CENTER);
+  textSize(17 * s);
+  noStroke();
+  drawingContext.font = '600 ' + (17 * s) + 'px Inter, "Helvetica Neue", Arial, sans-serif';
+  if ('letterSpacing' in drawingContext) drawingContext.letterSpacing = (2 * s) + 'px';
+  let label = "NO-CODE DESIGN SUITE", tw = textWidth(label);
+  let lx = lockRight - tw - 12 * s - ic;
+  fill("#D768EB"); rect(lx, lockTop - ic / 2, ic, ic);
+  if (overlayImages.purpSmall) image(overlayImages.purpSmall, lx, lockTop - ic / 2, ic, ic);
+  fill("#141735");
+  text(label, lx + ic + 12 * s, lockTop + 1 * s);
   pop();
 }
 
