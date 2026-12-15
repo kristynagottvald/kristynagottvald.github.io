@@ -1252,7 +1252,7 @@
         "aspect": "16 / 9",
         "bg": "#faf3dc",
         "noHint": true,
-        "src": "thread-live-session-sketch.html#demo",
+        "src": "thread-live-session-sketch.html?v=2#demo",
         "title": "Thread live session generator",
         "type": "sketch",
         "locked": true,
