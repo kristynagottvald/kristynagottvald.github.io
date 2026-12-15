@@ -336,7 +336,7 @@
         return `<figure class="block-media"><div class="embed" data-vimeo="${id}"${hash} data-title="${esc(b.title || 'Video')}"></div></figure>`;
       }
       case 'pair':
-        return `<div class="pair-row cols-${b.images.length}">${b.images.map((m) => m.sketch
+        return `<div class="pair-row cols-${b.images.length}${b.stack === 'right' ? ' stack-right' : ''}">${b.images.map((m) => m.sketch
           ? `<figure class="block-media"><div class="embed sketch${m.locked ? ' locked' : ''}"${m.locked ? ` data-fw="${+m.fixedWidth || 1440}"` : ''} style="aspect-ratio: ${esc(m.aspect || '16 / 9')}; --ar: ${arNum(m.aspect || '16 / 9')}${m.bg ? `; background: ${esc(m.bg)}` : ''}"><iframe data-src="${esc(m.sketch)}" title="${esc(m.title || 'Interactive sketch')}" allow="autoplay"${m.locked ? ' tabindex="-1" inert aria-hidden="true"' : ''}></iframe></div></figure>`
           : `<figure class="block-media"><img src="${esc(m.src)}" alt="${esc(m.alt || '')}" loading="lazy"></figure>`).join('')}</div>`;
       case 'sketch':

@@ -2177,7 +2177,8 @@
             "src": "nocode-post-headstart.webp",
             "alt": "Give yourself a head start on your next campaign: Design Library social post"
           }
-        ]
+        ],
+        "stack": "right"
       },
       {
         "type": "video",
@@ -2205,7 +2206,7 @@
       },
       {
         "type": "sketch",
-        "src": "nocode-grid-sketch.html?v=2",
+        "src": "nocode-grid-sketch.html?v=3",
         "title": "Interactive design grid animation",
         "aspect": "16 / 9",
         "bg": "#E6EB99",

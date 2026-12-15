@@ -193,7 +193,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }   /* two images side by side, same split as the half-width blocks */
 .pair-row .block-media { width: 100%; margin: 0; }
 .pair-row.cols-3 { grid-template-columns: repeat(3, 1fr); }   /* three posts in one row */
-@media (max-width: 700px) { .pair-row, .pair-row.cols-3 { grid-template-columns: 1fr; gap: var(--pad); } }
+.pair-row.stack-right { grid-template-columns: 1fr; width: calc(50% - 6px); margin-left: calc(50% + 6px); }   /* posts stacked in one column on the right half of the page */
+@media (max-width: 700px) { .pair-row, .pair-row.cols-3 { grid-template-columns: 1fr; gap: var(--pad); } .pair-row.stack-right { width: 100%; margin-left: 0; } }
 .figcap { color: var(--grey); padding-top: 8px; }
 .embed { position: relative; aspect-ratio: 16 / 9; background: var(--off-black); border-radius: var(--r-md); overflow: hidden; }
 .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }

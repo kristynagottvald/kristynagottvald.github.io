@@ -496,6 +496,7 @@ function draw() {
   textAlign(LEFT, CENTER);
   textSize(48);
   noStroke();
+  if ('letterSpacing' in drawingContext) drawingContext.letterSpacing = '-2.4px';   // tight tracking, like the landing page headlines
 
   for (let i = 0; i < phrases.length; i++) {
     let startTime = i * (fadeDuration + holdDuration);
