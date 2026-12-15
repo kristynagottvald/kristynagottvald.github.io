@@ -51,43 +51,80 @@ function headline(parts, x, y, size, color) {   // parts: [[text, italic], ...] 
   ctx.restore();
 }
 
-function setup() {
-  const cv = createCanvas(864, 864); cv.parent(document.querySelector('main')); pixelDensity(2); noLoop();
+/* On a 22 x 22 grid (one unit = 864 / 22 px), snapped to whole pixels. The Design Library selector steps through the assets and the mailer cell takes on the asset it lands on. */
+const G = 864 / 22, X = (u) => Math.round(u * G);
+function cell(c, r, w, h, col) { noStroke(); fill(col); rect(X(c), X(r), X(c + w) - X(c), X(r + h) - X(r)); }
+function dithPx(x, y, w, h, bg, fg, dir) {
+  noStroke(); fill(bg); rect(x, y, w, h); fill(fg);
+  const res = G / 6, cols = Math.round(w / res), rows = Math.round(h / res);
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    const u = i / cols, v = j / rows;
+    let fade;
+    if (dir === "L") fade = 1.0 - u * 1.05; else if (dir === "R") fade = u * 1.05; else if (dir === "B") fade = v * 1.05; else fade = (u + v) / 2;
+    if (fade > bayer[j % 4][i % 4] / 16 + 0.04) {
+      const x0 = Math.round(x + i * w / cols), x1 = Math.round(x + (i + 1) * w / cols), y0 = Math.round(y + j * h / rows), y1 = Math.round(y + (j + 1) * h / rows);
+      rect(x0, y0, x1 - x0, y1 - y0);
+    }
+  }
 }
+function dith(c, r, w, h, bg, fg, dir) { dithPx(X(c), X(r), X(c + w) - X(c), X(r + h) - X(r), bg, fg, dir); }
+
+const ASSETS = [
+  { bg: C.blue, fg: C.pink, dir: "L" }, { bg: C.pink, fg: C.yellow, dir: "B" }, { bg: C.coral, fg: C.pink, dir: "L" },
+  { bg: C.lavender, fg: C.yellow, dir: "L" }, { bg: "#FFC84A", fg: C.coral, dir: "B" }, { bg: C.coral, fg: "#FFC84A", dir: "L" }
+];
+const TILE = 2.25, PITCH = 2.5, GX = 15, GY = 9.5;   // asset tiles in the panel, in grid units
+const tilePos = (i) => ({ c: GX + (i % 3) * PITCH, r: GY + Math.floor(i / 3) * PITCH });
+const STEP = 1700, MOVE = 380;                        // ms per asset, ms the selector takes to travel
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease = (t) => { t = constrain(t, 0, 1); return -(cos(PI * t) - 1) / 2; };
+
+function setup() {
+  const cv = createCanvas(864, 864); cv.parent(document.querySelector('main')); pixelDensity(2); frameRate(30);
+}
+
 function draw() {
   background(C.navy);
+  const t = reduced ? 0 : millis(), n = Math.floor(t / STEP), k = n % ASSETS.length, prev = (k + ASSETS.length - 1) % ASSETS.length;
+  const u = reduced ? 1 : (t - n * STEP) / MOVE, e = ease(u);
+  const A = tilePos(prev), B = tilePos(k), sel = { c: lerp(A.c, B.c, e), r: lerp(A.r, B.r, e) };
+  const cur = ASSETS[u >= 0.55 || reduced ? k : prev];   // the mailer cell swaps as the selector reaches the new asset
+
   // headline
-  const s = fitSize("head start on your", 300, 488);
-  headline([["Give yourself a", false]], 92, 152, s, "#FFFFFF");
-  headline([["head start on your", false]], 92, 152 + s * 1.2, s, "#FFFFFF");
-  headline([["next campaign", false]], 92, 152 + s * 2.4, s, "#FFFFFF");
-  // layout artwork with crop marks
-  R(228, 412, 429, 260, C.coral);
-  R(399, 586, 258, 86, C.blue);
-  dither(228, 412, 258, 87, C.coral, C.blue, "R", 6.5);
-  dither(487, 499, 100, 87, C.coral, C.blue, "L", 6.5);
+  const s = fitSize("head start on your", 300, 488), lx = X(2.5), b0 = G * 3.5, lh = G * 1.8;
+  headline([["Give yourself a", false]], lx, b0, s, "#FFFFFF");
+  headline([["head start on your", false]], lx, b0 + lh, s, "#FFFFFF");
+  headline([["next campaign", false]], lx, b0 + lh * 2, s, "#FFFFFF");
+
+  // the mailer layout with crop marks
+  cell(6, 10.5, 11, 6.5, C.coral);
+  cell(10, 15, 7, 2, C.blue);
+  dith(6, 10.5, 6.5, 2, C.coral, C.blue, "R");
+  dith(12.5, 12.5, 2.5, 2, C.coral, C.blue, "L");
   stroke("#8F96C9"); strokeWeight(1.5);
-  line(203, 412, 224, 412); line(228, 390, 228, 408); line(203, 670, 224, 670); line(228, 676, 228, 700);
-  line(661, 670, 684, 670); line(657, 676, 657, 700);
-  // selected tile
-  dither(326, 535, 86, 86, C.blue, C.pink, "L", 5.5);
-  selector(326, 535, 86, 86);
-  // assets panel
-  noStroke(); fill(C.panel); rect(556, 297, 320, 326);
-  stroke("#3A4180"); strokeWeight(1); noFill(); rect(556.5, 297.5, 320, 326);
-  label("ASSETS: ALL LIBRARIES", 594, 332, 7.5, 600, 1.2, "#8F96C9");
-  const tiles = [
-    [594, 365, 88, 88, C.blue, C.pink, "L"], [694, 365, 88, 88, C.pink, C.yellow, "B"], [793, 365, 88, 88, C.coral, C.pink, "L"],
-    [594, 465, 88, 86, C.lavender, C.yellow, "L"], [694, 465, 88, 86, "#FFC84A", C.coral, "B"], [793, 465, 88, 86, C.coral, "#FFC84A", "L"]
-  ];
-  const ctx = drawingContext; ctx.save(); ctx.beginPath(); ctx.rect(556, 297, 308, 326); ctx.clip();
-  for (const [x, y, w, h, bg, fg, d] of tiles) dither(x, y, w, h, bg, fg, d, 5.5);
+  const hx = (c1, c2, r) => line(X(c1), X(r), X(c2), X(r)), vy = (c, r1, r2) => line(X(c), X(r1), X(c), X(r2));
+  hx(5, 5.6, 10.5); vy(6, 9.5, 10.1); hx(5, 5.6, 17); vy(6, 17.4, 18.2); hx(17.4, 18.2, 17); vy(17, 17.4, 18.2);
+
+  // the mailer cell that follows the selection (pops in as it changes)
+  const pp = reduced ? 1 : ease((t - n * STEP - MOVE * 0.55) / 260), sc = 0.9 + 0.1 * pp;
+  const mx = X(8.5), my = X(13.5), ms = X(10.5) - X(8.5);
+  push(); translate(mx + ms / 2, my + ms / 2); scale(sc); translate(-ms / 2, -ms / 2);
+  dithPx(0, 0, ms, ms, cur.bg, cur.fg, cur.dir); pop();
+  selector(mx, my, ms, ms);
+
+  // Design Library panel
+  noStroke(); fill(C.panel); rect(X(14), X(7.5), width, X(16) - X(7.5));
+  stroke("#3A4180"); strokeWeight(1); noFill(); rect(X(14) + 0.5, X(7.5) + 0.5, width, X(16) - X(7.5));
+  label("ASSETS: ALL LIBRARIES", X(15), X(8.5), 7.5, 600, 1.2, "#8F96C9");
+  const ctx = drawingContext; ctx.save(); ctx.beginPath(); ctx.rect(X(14), X(7.5), width - X(14), X(16) - X(7.5)); ctx.clip();
+  for (let i = 0; i < ASSETS.length; i++) { const p = tilePos(i), d = ASSETS[i]; dithPx(X(p.c), X(p.r), X(p.c + TILE) - X(p.c), X(p.r + TILE) - X(p.r), d.bg, d.fg, d.dir); }
+  const sx = X(sel.c), sy = X(sel.r); selector(sx, sy, X(sel.c + TILE) - sx, X(sel.r + TILE) - sy);
   ctx.restore();
-  selector(594, 365, 88, 88);
-  stroke("#8F96C9"); strokeWeight(1.5); noFill(); rect(594, 588, 11, 11, 2); rect(594, 591, 11, 8, 2); rect(622, 588, 10, 12, 2);
-  label("175 COMPONENTS", 653, 598, 7.5, 600, 1.2, "#8F96C9");
+  stroke("#8F96C9"); strokeWeight(1.5); noFill(); rect(X(15), X(15) - 5, 11, 11, 2); rect(X(15), X(15) - 2, 11, 8, 2); rect(X(16) + 4, X(15) - 5, 10, 12, 2);
+  label("175 COMPONENTS", X(17) + 8, X(15) + 4, 7.5, 600, 1.2, "#8F96C9");
+
   // footer
-  R(90, 762, 14, 14, C.pink);
-  label("NO-CODE DESIGN SUITE", 113, 775, 17, 500, 2.4, "#FFFFFF");
+  cell(2.25, 19.25, 0.35, 0.35, C.pink);
+  label("NO-CODE DESIGN SUITE", X(3), X(20) - 2, 17, 500, 2.4, "#FFFFFF");
 }
 </script></body></html>

@@ -51,54 +51,96 @@ function headline(parts, x, y, size, color) {   // parts: [[text, italic], ...] 
   ctx.restore();
 }
 
-function setup() {
-  const cv = createCanvas(864, 864); cv.parent(document.querySelector('main')); pixelDensity(2); noLoop();
+/* Everything sits on a 22 x 22 grid (one unit = 864 / 22 px). Cells are snapped to whole pixels so neighbours meet with no hairline gaps. */
+const G = 864 / 22, X = (u) => Math.round(u * G);
+function realCell(c, r, w, h, col) { noStroke(); fill(col); rect(X(c), X(r), X(c + w) - X(c), X(r + h) - X(r)); }
+// dither tile on the same lattice everywhere: 6 dots per grid unit
+function realDith(c, r, w, h, bg, fg, dir) {
+  realCell(c, r, w, h, bg); fill(fg); noStroke();
+  const dots = 6, cols = w * dots, rows = h * dots;
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    const u = i / cols, v = j / rows;
+    let fade;
+    if (dir === "L") fade = 1.0 - u * 1.05; else if (dir === "R") fade = u * 1.05; else if (dir === "BL") fade = (1.0 - u) * 0.55 + v * 0.55; else fade = (u + v) / 2;
+    if (fade > bayer[j % 4][i % 4] / 16 + 0.04) {
+      const x0 = X(c + i / dots), x1 = X(c + (i + 1) / dots), y0 = X(r + j / dots), y1 = X(r + (j + 1) / dots);
+      rect(x0, y0, x1 - x0, y1 - y0);
+    }
+  }
 }
+
+let REG = null;   // while building the artwork, blocks are collected instead of drawn
+const cell = (...a) => (REG ? REG.push({ o: a[0] + a[1], f: () => realCell(...a) }) : realCell(...a));
+const dith = (...a) => (REG ? REG.push({ o: a[0] + a[1], f: () => realDith(...a) }) : realDith(...a));
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let blocks = [], idx = 0, state = 'DOWN', timer = 0;
+
+function art() {
+  // top-left cluster
+  cell(0, 0, 10, 6, C.pink);
+  dith(0, 0, 6, 2, C.pink, C.yellow, "L");
+  dith(6, 2, 2, 2, C.blue, C.pink, "L");
+  dith(8, 2, 2, 2, C.blue, C.pink, "R");
+  cell(6, 4, 2, 2, C.blue);
+  dith(8, 4, 2, 2, C.pink, C.blue, "L");
+  dith(4, 5, 2, 1, C.blue, C.pink, "BL");
+  // diagonal trail
+  cell(10, 3, 2, 2, C.pink);
+  dith(12, 4, 2, 2, C.yellow, C.pink, "L");
+  cell(10, 5, 1, 1, C.lavender);
+  cell(15, 5, 1, 1, C.pink);
+  cell(13, 6, 1, 1, C.blue);
+  cell(14, 6, 1, 1, C.pink);
+  cell(11, 7, 2, 1, C.blue);
+  cell(12, 8, 1, 1, C.blue);
+  cell(13, 8, 1, 1, C.lavender);
+  dith(15, 7, 1, 1, C.blue, C.pink, "L");
+  cell(16, 7, 2, 1, C.pink);
+  dith(16, 8, 1, 1, C.blue, C.pink, "L");
+  cell(14, 9, 1, 2, C.yellow);
+  cell(15, 10, 1, 1, C.pink);
+  cell(16, 9, 1, 1, C.pink);
+  cell(17, 10, 1, 1, C.pink);
+  cell(18, 9, 1, 1, C.yellow);
+  // bottom-right cluster
+  dith(18, 10, 4, 2, C.yellow, C.pink, "L");
+  cell(18, 12, 2, 2, C.yellow);
+  cell(20, 12, 2, 2, C.pink);
+  cell(18, 14, 2, 2, C.pink);
+  dith(20, 14, 2, 2, C.blue, C.pink, "L");
+}
+
+function setup() {
+  const cv = createCanvas(864, 864); cv.parent(document.querySelector('main')); pixelDensity(2); frameRate(30);
+  REG = []; art(); blocks = REG; REG = null;
+  blocks.sort((p, q) => p.o - q.o);   // builds from the top-left corner down to the bottom-right, like the Creation of Adam hands
+  if (reduced) { idx = blocks.length; state = 'HOLD'; timer = -1e9; }
+}
+
 function draw() {
   background(C.navy);
-  // top-left cluster
-  R(0, 0, 396, 238, C.pink);
-  dither(0, 0, 238, 80, C.pink, C.yellow, "L", 6.5);
-  dither(238, 80, 78, 78, C.blue, C.pink, "L", 6.5);
-  dither(316, 80, 78, 78, C.blue, C.pink, "R", 6.5);
-  R(238, 158, 78, 78, C.blue);
-  dither(316, 158, 78, 78, C.pink, C.blue, "L", 6.5);
-  dither(158, 190, 78, 46, C.blue, C.pink, "BL", 6.5);
-  // diagonal trail
-  R(394, 118, 78, 79, C.pink);
-  dither(472, 158, 78, 79, C.yellow, C.pink, "L", 6.5);
-  R(394, 197, 39, 39, C.lavender);
-  R(590, 197, 39, 39, C.pink);
-  R(512, 236, 39, 39, C.blue);
-  R(551, 236, 39, 39, C.pink);
-  R(433, 276, 79, 39, C.blue);
-  R(472, 315, 40, 40, C.blue);
-  R(512, 315, 39, 39, C.lavender);
-  dither(590, 276, 39, 39, C.blue, C.pink, "L", 4);
-  R(629, 276, 80, 39, C.pink);
-  dither(629, 315, 39, 39, C.blue, C.pink, "L", 4);
-  R(551, 355, 39, 78, C.yellow);
-  R(590, 394, 39, 39, C.pink);
-  R(629, 355, 39, 39, C.pink);
-  R(669, 394, 39, 39, C.pink);
-  R(710, 355, 39, 39, C.yellow);
-  // bottom-right cluster
-  dither(710, 394, 154, 79, C.yellow, C.pink, "L", 6.5);
-  R(710, 473, 78, 79, C.yellow);
-  R(788, 473, 76, 79, C.pink);
-  R(710, 552, 78, 82, C.pink);
-  dither(788, 552, 76, 82, C.blue, C.pink, "L", 6.5);
-  // app icons: InDesign (pink) and Figma (blue)
-  R(100, 441, 40, 40, C.pink);
-  label("Id", 109, 470, 21, 700, 0, "#FFFFFF");
-  R(140, 481, 40, 40, C.blue);
-  const f = (x, y, w, h, r, c) => { noStroke(); fill(c); rect(x, y, w, h, r); };
-  f(151, 490, 9, 11, 5, "#F24E1E"); f(160, 490, 9, 11, 5, "#FF7262"); f(151, 501, 9, 11, 5, "#A259FF"); f(160, 501, 9, 11, 5.5, "#1ABCFE"); f(151, 512, 9, 11, 5, "#0ACF83");
-  label("INDESIGN & FIGMA", 206, 509, 15.5, 500, 1.6, "#FFFFFF");
-  // headline
-  const s = fitSize("that matches how", 300, 464);
-  headline([["Use a connector", false]], 98, 612, s, "#FFFFFF");
-  headline([["that matches how", false]], 98, 612 + s * 1.17, s, "#FFFFFF");
-  headline([["you ", false], ["already", true], [" create", false]], 98, 612 + s * 2.34, s, "#FFFFFF");
+  // the same build-up / clear-down rhythm as the dithered hands animation
+  switch (state) {
+    case 'DOWN': idx += 0.8; if (idx >= blocks.length) { idx = blocks.length; state = 'HOLD'; timer = 0; } break;
+    case 'HOLD': timer++; if (timer > 60) state = 'UP'; break;
+    case 'UP': idx -= 1.5; if (idx <= 0) { idx = 0; state = 'REST'; timer = 0; } break;
+    case 'REST': timer++; if (timer > 30) state = 'DOWN'; break;
+  }
+  for (let i = 0; i < Math.floor(idx); i++) blocks[i].f();
+  // app icons, one grid unit each, stepping diagonally
+  cell(3, 11, 1, 1, C.pink);
+  label("Id", X(3) + 9, X(11) + 29, 21, 700, 0, "#FFFFFF");
+  cell(4, 12, 1, 1, C.blue);
+  const f = (x, y, w, h, r, c) => { noStroke(); fill(c); rect(X(4) + x, X(12) + y, w, h, r); };
+  f(9, 8, 10, 12, 5, "#F24E1E"); f(19, 8, 10, 12, 5, "#FF7262"); f(9, 20, 10, 12, 5, "#A259FF"); f(19, 20, 10, 12, 6, "#1ABCFE");
+  f(9, 32, 10, 12, 5, "#0ACF83");
+  // label centred on the Figma tile
+  label("INDESIGN & FIGMA", X(5.5), X(12) + 25, 15.5, 500, 1.6, "#FFFFFF");
+  // headline: left edge on the icon column, baselines on a 1.75-unit rhythm
+  const s = fitSize("that matches how", 300, 464), lx = X(3), b0 = G * 15.5, lh = G * 1.75;
+  headline([["Use a connector", false]], lx, b0, s, "#FFFFFF");
+  headline([["that matches how", false]], lx, b0 + lh, s, "#FFFFFF");
+  headline([["you ", false], ["already", true], [" create", false]], lx, b0 + lh * 2, s, "#FFFFFF");
 }
 </script></body></html>
