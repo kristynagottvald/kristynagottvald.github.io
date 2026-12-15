@@ -2170,12 +2170,12 @@
             "fixedWidth": 800
           },
           {
-            "sketch": "nocode-field-mapping-sketch.html",
+            "sketch": "nocode-field-mapping-sketch.html?v=2",
             "title": "Dynamic Field Mapping social animation",
             "aspect": "1 / 1",
             "bg": "#3F30F2",
             "locked": true,
-            "fixedWidth": 800
+            "fixedWidth": 768
           },
           {
             "sketch": "nocode-post-headstart-sketch.html?v=3",
