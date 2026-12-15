@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No-Code Design Suite: merge fields post</title>
+<style>html,body{margin:0;height:100%;background:#E6EA9C;overflow:hidden}main{height:100%;display:flex;align-items:center;justify-content:center}canvas{display:block;width:min(100vw,100vh)!important;height:min(100vw,100vh)!important}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+</head><body><main></main>
+<script>
+/* Static social post drawn in code: 880 x 880 canvas on a 22 x 22 grid, one unit = 40px. */
+const C = { navy: "#16183A", panel: "#1F2461", coral: "#FF6F5B", pink: "#DF5FF0", yellow: "#E6EA9C", lavender: "#A18BFF", blue: "#3F30F2", ink: "#16183A", white: "#FFFFFF" };
+const bayer = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+const SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
+
+function R(x, y, w, h, c) { noStroke(); fill(c); rect(x, y, w, h); }
+
+// ordered-dither tile: fg dots on bg, thinning out in direction `dir`
+function dither(x, y, w, h, bg, fg, dir, res) {
+  noStroke(); fill(bg); rect(x, y, w, h); fill(fg);
+  const cols = ceil(w / res), rows = ceil(h / res);
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const u = c / cols, v = r / rows;
+    let fade;
+    if (dir === "L") fade = 1.0 - u * 1.05; else if (dir === "R") fade = u * 1.05; else if (dir === "T") fade = 1.0 - v * 1.05; else if (dir === "B") fade = v * 1.05; else if (dir === "BL") fade = (1.0 - u) * 0.55 + v * 0.55; else fade = (u + v) / 2;
+    const th = bayer[r % 4][c % 4] / 16;
+    if (fade > th + 0.04) { const px = x + c * res, py = y + r * res; rect(px, py, min(res, x + w - px), min(res, y + h - py)); }
+  }
+}
+
+// selection box with four corner handles
+function selector(x, y, w, h) {
+  const n = 10;
+  noFill(); stroke("#FFFFFF"); strokeWeight(2); strokeJoin(MITER); rect(x, y, w, h);
+  fill(C.white); stroke(C.ink); strokeWeight(1.5);
+  rect(x - n / 2, y - n / 2, n, n); rect(x + w - n / 2, y - n / 2, n, n); rect(x - n / 2, y + h - n / 2, n, n); rect(x + w - n / 2, y + h - n / 2, n, n);
+}
+
+// a line of text whose size is solved so the line is exactly `targetW` wide (keeps the post's type scale on any machine)
+function fitSize(str, weight, targetW) {
+  const ctx = drawingContext; ctx.save(); ctx.font = weight + " 100px " + SANS; const w = ctx.measureText(str).width; ctx.restore();
+  return 100 * targetW / w;
+}
+function label(str, x, y, size, weight, spacing, color) {
+  const ctx = drawingContext; ctx.save();
+  ctx.font = weight + " " + size + "px " + SANS; ctx.fillStyle = color; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  if ("letterSpacing" in ctx) ctx.letterSpacing = spacing + "px";
+  ctx.fillText(str, x, y); ctx.restore();
+}
+function headline(parts, x, y, size, color) {   // parts: [[text, italic], ...] on one baseline
+  const ctx = drawingContext; ctx.save(); ctx.fillStyle = color; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  let px = x;
+  for (const [t, it] of parts) { ctx.font = (it ? "italic " : "") + "300 " + size + "px " + SANS; ctx.fillText(t, px, y); px += ctx.measureText(t).width; }
+  ctx.restore();
+}
+
+const G = 40;
+const SERIF = "Georgia, 'Times New Roman', serif";
+
+// a letter / bracket tile: solid fill, centred type, clipped to the tile
+function tile(x, y, w, h, bg, fg, text, serif, fs) {
+  noStroke(); fill(bg); rect(x, y, w, h);
+  const ctx = drawingContext, s = Math.min(w, h); ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
+  ctx.font = serif ? "italic normal " + s * fs + "px " + SERIF : "bold " + s * fs + "px Arial, Helvetica, sans-serif";
+  ctx.fillStyle = fg; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+  const brace = text.indexOf("{") >= 0;
+  ctx.fillText(text, x + w / 2, y + h / 2 + s * fs * (brace ? 0.3 : 0.35)); ctx.restore();
+}
+// selection box: ink outline with white corner handles
+function sel(x, y, w, h) {
+  const n = 14;
+  noFill(); stroke(C.ink); strokeWeight(2); strokeJoin(MITER); rect(x, y, w, h);
+  fill(C.white); stroke(C.ink); strokeWeight(2);
+  rect(x - n / 2, y - n / 2, n, n); rect(x + w - n / 2, y - n / 2, n, n); rect(x - n / 2, y + h - n / 2, n, n); rect(x + w - n / 2, y + h - n / 2, n, n);
+}
+// the No-Code Design Suite mark: pink square with a yellow dither
+function mark(x, y, size) {
+  noStroke(); fill(C.pink); rect(x, y, size, size); fill(C.yellow);
+  const res = size / 6;
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) {
+    const fade = (1.0 - c / 6) * 0.55 + (r / 6) * 0.55;
+    if (fade > bayer[r % 4][c % 4] / 16 + 0.04) rect(Math.round(x + c * res), Math.round(y + r * res), Math.round(res), Math.round(res));
+  }
+}
+function footer(color) {
+  const fy = 20 * G, fs = 18, capMid = fy - fs * 0.36, sq = 16;
+  mark(2.5 * G, Math.round(capMid - sq / 2), sq);
+  label("NO-CODE DESIGN SUITE", 2.5 * G + sq + 12, fy, fs, 500, 2.4, color);
+}
+function setup() { const cv = createCanvas(880, 880); cv.parent(document.querySelector('main')); pixelDensity(2); noLoop(); }
+
+function draw() {
+  background(C.yellow);
+  // eyebrow + headline, left edge on 2.5 units
+  label("FIELD MAPPING", 2.5 * G, 5.2 * G, 15, 700, 2.4, C.ink);
+  const s = fitSize("Merge fields,", 300, 400), lx = 2.5 * G;
+  headline([["Merge fields,", false]], lx, 7.3 * G, s, C.ink);
+  headline([["meet design", false]], lx, 7.3 * G + 1.8 * G, s, C.ink);
+  // two offset cells that overlap slightly: Aa, then the bracket cell on top
+  tile(10.5 * G, 10.5 * G, 5.5 * G, 5.5 * G, C.lavender, C.blue, "Aa", true, 0.95);
+  sel(10.5 * G, 10.5 * G, 5.5 * G, 5.5 * G);
+  tile(15 * G, 15 * G, 5.5 * G, 5.5 * G, C.pink, C.blue, "{}", true, 0.95);
+  sel(15 * G, 15 * G, 5.5 * G, 5.5 * G);
+  footer(C.ink);
+}
+</script></body></html>

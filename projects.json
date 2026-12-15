@@ -2154,6 +2154,27 @@
         "hintLabel": "Landing page"
       },
       {
+        "type": "pair",
+        "images": [
+          {
+            "sketch": "nocode-post-merge-sketch.html",
+            "title": "Merge fields, meet design: Field Mapping social post",
+            "aspect": "1 / 1",
+            "bg": "#E6EA9C",
+            "locked": true,
+            "fixedWidth": 880
+          },
+          {
+            "sketch": "nocode-post-print-sketch.html",
+            "title": "Print. Mail. Measure.: Direct Mail social post",
+            "aspect": "1 / 1",
+            "bg": "#3F30F2",
+            "locked": true,
+            "fixedWidth": 880
+          }
+        ]
+      },
+      {
         "type": "image",
         "src": "nocode-postcard.webp",
         "alt": "Lob No-Code Design Suite direct mail postcard, front and back"
