@@ -65,23 +65,16 @@ nav.back.sb-panel .grp{flex-wrap:wrap;justify-content:center}nav.back.sb-panel>d
 .toast.on{opacity:1;transform:translate(-50%,0)}
 body.clip nav.back,body.clip .toast{visibility:hidden}
 body.clip .pad{padding:0}body.clip .frame{width:min(100%,calc((100vh - 72px) * 16 / 9))}
-html.demo,html.demo *{pointer-events:none!important;user-select:none!important}
+body.clip{background:var(--yellow)}body.clip .frame{width:min(100%,calc(100vh * 16 / 9))}
+html.demo,html.demo *{pointer-events:none!important}
 </style>
 </head>
-<body>
-<nav class="back" aria-label="Controls"><b>Thread Badges</b>
-<div>
-  <div class="grp" id="bdShape" role="group" aria-label="Shape"><small>Shape</small><button class="chip" data-v="arch">Arch</button><button class="chip" data-v="circle">Circle</button><button class="chip" data-v="scallop">Seal</button><button class="chip" data-v="hexagon">Hexagon</button><button class="chip" data-v="shield">Shield</button></div>
-  <div class="grp"><small>Name</small><input class="field" type="text" id="bdName" maxlength="22" aria-label="Badge name"></div>
-  <div class="grp" id="bdTheme" role="group" aria-label="Ground"><small>Ground</small><button class="chip" data-v="yellow">Yellow</button><button class="chip" data-v="ink">Ink</button><button class="chip" data-v="cream">Cream</button></div>
-  <button class="chip save" id="bdSave">Download PNG</button>
-</div></nav>
+<body class="clip">
 <div class="pad"><main class="frame" id="frame">
   <div class="stage"><canvas id="bdCv" role="img" aria-label="Five Thread badge shapes"></canvas></div>
 </main></div>
-<div class="toast" id="toast" role="status"></div>
 <script>
-/* Drawing code copied unchanged from the Thread Brand Guidelines page (itself the Conference Post Generator's badge engine). */
+/* Drawing code below is copied unchanged from the Thread Brand Guidelines page (itself the Conference Post Generator's badge engine). */
 /* ===== helpers ===== */
 const TAU = Math.PI * 2, PERIOD = 8, STILL_T = 2.4;
 const DARK = '#141414', YEL = '#fff383';
@@ -172,6 +165,7 @@ const sway = (t, ph) => Math.sin(TAU * t / PERIOD + ph);
 /* ---------- the page ---------- */
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('demo');
 const HP = new URLSearchParams(location.hash.slice(1)), CLIP = HP.has('clip');
 if (CLIP) document.body.classList.add('clip');
 const SHAPES = ['arch', 'circle', 'scallop', 'hexagon', 'shield'], BD = { shape: 'arch', name: 'Early Bird', theme: 'yellow', hover: -1 };
@@ -190,23 +184,7 @@ function draw(t) {
   SHAPES.forEach((sh, i) => { const sel = sh === BD.shape, hv = i === BD.hover, hh = 262 * (sel ? 1.1 : 1) * (hv ? 1.04 : 1); drawBadge(ctx, th, sh, W * (i + 0.5) / 5, H / 2 + 5 * sway(t, i * 1.3), hh, (hv ? 0.05 : 0) * sway(t * 2, i) + 0.015 * sway(t, i), sel ? BD.name : SHAPE_DEFAULTS[sh], 9); });
 }
 function loop(now) { const dt = Math.min(0.1, (now - last) / 1000); last = now; if (!reduce && !frozen) clock += dt; draw(frozen ? clock : reduce ? STILL_T : clock); requestAnimationFrame(loop); }
-const setShape = chipGroup('#bdShape', 'arch', (v) => { if (v !== BD.shape && Object.values(SHAPE_DEFAULTS).includes(BD.name)) { BD.name = SHAPE_DEFAULTS[v]; $('#bdName').value = BD.name; } BD.shape = v; });
-$('#bdName').value = BD.name; $('#bdName').addEventListener('input', (e) => { BD.name = e.target.value; });
-const setTheme = chipGroup('#bdTheme', 'yellow', (v) => { BD.theme = v; $('#frame').className = 'frame ' + v; });
-const bdIdx = (e) => { const r = cv.getBoundingClientRect(); return cl(Math.floor((e.clientX - r.left) / r.width * 5), 0, 4); };
-cv.addEventListener('pointermove', (e) => { BD.hover = bdIdx(e); }); cv.addEventListener('pointerleave', () => { BD.hover = -1; });
-cv.addEventListener('click', (e) => setShape(SHAPES[bdIdx(e)]));
-$('#bdSave').addEventListener('click', () => {
-  const c = document.createElement('canvas'); c.width = c.height = 1300; drawBadge(c.getContext('2d'), THEMES[BD.theme], BD.shape, 650, 650, 1000, 0, BD.name, 24);
-  c.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'thread-badge-' + BD.shape + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Saved badge PNG'); }, 'image/png');
-});
-
-/* plays by itself: steps through the five shapes, then changes the ground */
-document.documentElement.classList.add('demo');
-let vis = true, step = 0; const THS = ['yellow', 'ink', 'cream'];
-addEventListener('message', (e) => { if (e.data && e.data.type === 'demo-visible') vis = !!e.data.visible; });
-setInterval(() => { if (!vis) return; step++; setShape(SHAPES[step % 5]); if (step % 5 === 0) setTheme(THS[(step / 5) % 3]); }, 2200);
-window.__bd = { shape: setShape, setT: (t) => { clock = t; frozen = true; } };
+window.__bd = { setT: (t) => { clock = t; frozen = true; } };
 addEventListener('resize', fit);
 (document.fonts && document.fonts.load ? Promise.all([document.fonts.load("100px 'Pinyon Script'", 'T'), document.fonts.load("20px 'Instrument Serif'", 'Aa')]).catch(() => {}) : Promise.resolve()).then(() => { last = performance.now(); requestAnimationFrame(loop); });
 </script>
