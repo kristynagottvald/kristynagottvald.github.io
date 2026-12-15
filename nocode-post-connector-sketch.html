@@ -167,7 +167,7 @@ function draw() {
 }
 
 function renderStoredBlock(b) {
-  const x = b.col * CELL, y = b.row * CELL, w = CELL * b.size, h = CELL * b.size;
+  const x = b.col * CELL, y = b.row * CELL - 25, w = CELL * b.size, h = CELL * b.size;
   if (b.type === 'solid') { fill(b.col1); noStroke(); rect(x, y, w, h); }
   else { fill(b.col2); noStroke(); rect(x, y, w, h); drawDitherGradient(x, y, w, h, b.col1, b.dir, DOT, b.flipX, false); }
 }
