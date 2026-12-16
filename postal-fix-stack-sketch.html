@@ -45,7 +45,7 @@ const CARDS = [
 const SCENES = [
   { lines: [['The USPS delivers', 's'], ['44% of', 'd'], ['the world’s', 'd'], ['mail', 'd']] },
   { lines: [['Is your', 'd'], ['mail part', 'd'], ['of the stack?', 'd']] },
-  { lines: [['Optimize with Lob’s', 's'], ['Postal Fix', 'd']] },
+  { lines: [['Optimize with Lọb’s', 's'], ['Postal Fix', 'd']] },
 ];
 const SIZE_GROUPS = [[0, 1, 2]];
 
@@ -236,19 +236,19 @@ function loadFonts() {
   ]).catch(() => {}));
 }
 
-/* "Lob" drawn as outlined vector glyphs (Inter, shaped with kerning), not live text, so it never depends on a font loading. */
-const LOB_OUT = { 400: { adv: 1.77734, path: new Path2D("M180 0V1490H370V168H1060V0ZM1771 -24Q1619 -24 1504.5 48Q1390 120 1326 250Q1262 380 1262 552Q1262 727 1326 857.5Q1390 988 1504.5 1060Q1619 1132 1771 1132Q1924 1132 2039 1060Q2154 988 2218 857.5Q2282 727 2282 552Q2282 380 2218 250Q2154 120 2039 48Q1924 -24 1771 -24ZM1771 137Q1884 137 1957 195Q2030 253 2065 347.5Q2100 442 2100 552Q2100 663 2065 758.5Q2030 854 1957 912.5Q1884 971 1771 971Q1659 971 1587 912.5Q1515 854 1480 759Q1445 664 1445 552Q1445 442 1480 347.5Q1515 253 1587 195Q1659 137 1771 137ZM3063 -24Q2957 -24 2892 12.5Q2827 49 2792 95.5Q2757 142 2738 173H2718V0H2544V1490H2724V939H2738Q2757 969 2791 1014.5Q2825 1060 2889 1096Q2953 1132 3062 1132Q3202 1132 3308.5 1062Q3415 992 3475.5 862.5Q3536 733 3536 556Q3536 378 3476 248Q3416 118 3309.5 47Q3203 -24 3063 -24ZM3036 137Q3141 137 3211.5 193.5Q3282 250 3317.5 345.5Q3353 441 3353 558Q3353 674 3318 767.5Q3283 861 3212.5 916Q3142 971 3036 971Q2933 971 2863 919Q2793 867 2757.5 774.5Q2722 682 2722 558Q2722 434 2758 339Q2794 244 2864.5 190.5Q2935 137 3036 137Z") }, 500: { adv: 1.78760, path: new Path2D("M165 0V1490H393V196H1068V0ZM1776 -23Q1619 -23 1501.5 49Q1384 121 1319 251Q1254 381 1254 553Q1254 727 1319 857.5Q1384 988 1501.5 1060Q1619 1132 1776 1132Q1934 1132 2051.5 1060Q2169 988 2234 857.5Q2299 727 2299 553Q2299 381 2234 251Q2169 121 2051.5 49Q1934 -23 1776 -23ZM1776 163Q1878 163 1944.5 216.5Q2011 270 2043.5 358.5Q2076 447 2076 553Q2076 660 2043.5 749.5Q2011 839 1944.5 892.5Q1878 946 1776 946Q1675 946 1609 892.5Q1543 839 1510.5 750Q1478 661 1478 553Q1478 447 1510.5 358.5Q1543 270 1609 216.5Q1675 163 1776 163ZM3098 -22Q2997 -22 2932.5 12.5Q2868 47 2831.5 93Q2795 139 2775 175H2757V0H2543V1490H2763V936H2775Q2795 971 2830.5 1017Q2866 1063 2929.5 1097.5Q2993 1132 3098 1132Q3232 1132 3337.5 1064Q3443 996 3504 867Q3565 738 3565 556Q3565 376 3505 246.5Q3445 117 3339.5 47.5Q3234 -22 3098 -22ZM3049 165Q3145 165 3210 217Q3275 269 3307.5 358Q3340 447 3340 558Q3340 668 3307.5 755.5Q3275 843 3210.5 894Q3146 945 3049 945Q2955 945 2890 896.5Q2825 848 2792 761.5Q2759 675 2759 558Q2759 442 2792.5 353.5Q2826 265 2891 215Q2956 165 3049 165Z") } };   // adv is in em; path is in 1/2048 em units, y up
-const LOB_UPM = 2048;
-const lobAdv = (wt, size) => LOB_OUT[wt].adv * size;
-function fillLobOutline(ctx, wt, size, x, baseY) {
-  ctx.save(); ctx.translate(x, baseY); ctx.scale(size / LOB_UPM, -size / LOB_UPM); ctx.fill(LOB_OUT[wt].path); ctx.restore();
+/* "Lọb" drawn as outlined vector glyphs (Inter, shaped with kerning), not live text, so it never depends on a font loading. */
+const LB_OUT = { 400: { adv: 1.77734, path: new Path2D("M180 0V1490H370V168H1060V0ZM1771 -24Q1619 -24 1504.5 48Q1390 120 1326 250Q1262 380 1262 552Q1262 727 1326 857.5Q1390 988 1504.5 1060Q1619 1132 1771 1132Q1924 1132 2039 1060Q2154 988 2218 857.5Q2282 727 2282 552Q2282 380 2218 250Q2154 120 2039 48Q1924 -24 1771 -24ZM1771 137Q1884 137 1957 195Q2030 253 2065 347.5Q2100 442 2100 552Q2100 663 2065 758.5Q2030 854 1957 912.5Q1884 971 1771 971Q1659 971 1587 912.5Q1515 854 1480 759Q1445 664 1445 552Q1445 442 1480 347.5Q1515 253 1587 195Q1659 137 1771 137ZM3063 -24Q2957 -24 2892 12.5Q2827 49 2792 95.5Q2757 142 2738 173H2718V0H2544V1490H2724V939H2738Q2757 969 2791 1014.5Q2825 1060 2889 1096Q2953 1132 3062 1132Q3202 1132 3308.5 1062Q3415 992 3475.5 862.5Q3536 733 3536 556Q3536 378 3476 248Q3416 118 3309.5 47Q3203 -24 3063 -24ZM3036 137Q3141 137 3211.5 193.5Q3282 250 3317.5 345.5Q3353 441 3353 558Q3353 674 3318 767.5Q3283 861 3212.5 916Q3142 971 3036 971Q2933 971 2863 919Q2793 867 2757.5 774.5Q2722 682 2722 558Q2722 434 2758 339Q2794 244 2864.5 190.5Q2935 137 3036 137Z") }, 500: { adv: 1.78760, path: new Path2D("M165 0V1490H393V196H1068V0ZM1776 -23Q1619 -23 1501.5 49Q1384 121 1319 251Q1254 381 1254 553Q1254 727 1319 857.5Q1384 988 1501.5 1060Q1619 1132 1776 1132Q1934 1132 2051.5 1060Q2169 988 2234 857.5Q2299 727 2299 553Q2299 381 2234 251Q2169 121 2051.5 49Q1934 -23 1776 -23ZM1776 163Q1878 163 1944.5 216.5Q2011 270 2043.5 358.5Q2076 447 2076 553Q2076 660 2043.5 749.5Q2011 839 1944.5 892.5Q1878 946 1776 946Q1675 946 1609 892.5Q1543 839 1510.5 750Q1478 661 1478 553Q1478 447 1510.5 358.5Q1543 270 1609 216.5Q1675 163 1776 163ZM3098 -22Q2997 -22 2932.5 12.5Q2868 47 2831.5 93Q2795 139 2775 175H2757V0H2543V1490H2763V936H2775Q2795 971 2830.5 1017Q2866 1063 2929.5 1097.5Q2993 1132 3098 1132Q3232 1132 3337.5 1064Q3443 996 3504 867Q3565 738 3565 556Q3565 376 3505 246.5Q3445 117 3339.5 47.5Q3234 -22 3098 -22ZM3049 165Q3145 165 3210 217Q3275 269 3307.5 358Q3340 447 3340 558Q3340 668 3307.5 755.5Q3275 843 3210.5 894Q3146 945 3049 945Q2955 945 2890 896.5Q2825 848 2792 761.5Q2759 675 2759 558Q2759 442 2792.5 353.5Q2826 265 2891 215Q2956 165 3049 165Z") } };   // adv is in em; path is in 1/2048 em units, y up
+const LB_UPM = 2048;
+const lbAdv = (wt, size) => LB_OUT[wt].adv * size;
+function fillLbOutline(ctx, wt, size, x, baseY) {
+  ctx.save(); ctx.translate(x, baseY); ctx.scale(size / LB_UPM, -size / LB_UPM); ctx.fill(LB_OUT[wt].path); ctx.restore();
 }
-// a word, with a leading "Lob" outlined and any remainder (e.g. the 's) as live text
-const lob0 = (w) => w.startsWith('Lob');
-function wordParts(w) { return w.startsWith('Lob') ? ['Lob', w.slice(3)] : [null, w]; }
+// a word, with a leading "Lọb" outlined and any remainder (e.g. the 's) as live text
+const lb0 = (w) => w.startsWith('Lọb');
+function wordParts(w) { return w.startsWith('Lọb') ? ['Lọb', w.slice(3)] : [null, w]; }
 function wordWidth(ctx, w, size) {
-  const [lob, rest] = wordParts(w);
-  return (lob ? lobAdv(500, size) : 0) + (rest ? ctx.measureText(rest).width : 0);
+  const [lb, rest] = wordParts(w);
+  return (lb ? lbAdv(500, size) : 0) + (rest ? ctx.measureText(rest).width : 0);
 }
 
 function lineWidth(ctx, text, st, size) {
@@ -269,13 +269,13 @@ function drawLine(ctx, text, st, size, x, y, wordFx) {
     const fx = wordFx ? wordFx(i) : null;
     if (!fx || fx.alpha > 0.001) {
       ctx.globalAlpha = fx ? fx.alpha : 1;
-      const [lob, rest] = wordParts(w);
-      if (lob) {
-        fillLobOutline(ctx, 500, size, x, y + (fx ? fx.dy : 0));
-        if (rest) ctx.fillText(rest, x + lobAdv(500, size) + track * 3, y + (fx ? fx.dy : 0));
+      const [lb, rest] = wordParts(w);
+      if (lb) {
+        fillLbOutline(ctx, 500, size, x, y + (fx ? fx.dy : 0));
+        if (rest) ctx.fillText(rest, x + lbAdv(500, size) + track * 3, y + (fx ? fx.dy : 0));
       } else ctx.fillText(w, x, y + (fx ? fx.dy : 0));
     }
-    x += (lob0(w) ? lobAdv(500, size) + track * 3 + (wordParts(w)[1] ? ctx.measureText(wordParts(w)[1]).width : 0) : ctx.measureText(w).width) + space;
+    x += (lb0(w) ? lbAdv(500, size) + track * 3 + (wordParts(w)[1] ? ctx.measureText(wordParts(w)[1]).width : 0) : ctx.measureText(w).width) + space;
   });
   ctx.globalAlpha = 1;
 }

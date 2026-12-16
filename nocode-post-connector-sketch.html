@@ -56,8 +56,8 @@ const GRID = 16, CELL = 50, DOT = CELL / 10, ICON = CELL;
 let allBlocks = [], animState = 'DOWN', blockIdx = 0, timer = 0;   // 'DOWN', 'PAUSE_BOTTOM', 'UP', 'PAUSE_TOP'
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-let LOBLOGO;
-function preload() { LOBLOGO = loadImage('lob-send/logo.png'); }
+let LBLOGO;
+function preload() { LBLOGO = loadImage('lb-send/logo.png'); }
 
 function setup() {
   const cv = createCanvas(800, 800); cv.parent(document.querySelector('main')); pixelDensity(2); frameRate(30);
@@ -149,8 +149,8 @@ function draw() {
   }
   for (let i = 0; i < Math.floor(blockIdx); i++) renderStoredBlock(allBlocks[i]);
 
-  // Lob logo, top right, right edge on column 15
-  image(LOBLOGO, 15 * CELL - 88, 52, 88, 88 * 85 / 196);
+  // Lọb logo, top right, right edge on column 15
+  image(LBLOGO, 15 * CELL - 88, 52, 88, 88 * 85 / 196);
 
   // app icons, one grid cell each, stepping diagonally
   R(2 * CELL, 8 * CELL, ICON, ICON, C.pink);
