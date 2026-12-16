@@ -202,6 +202,7 @@ canvas{display:block;image-rendering:auto;background:#000}
   </main>
 </div>
 
+<script src="lb-canvas.js"></script>
 <script>
 /* =====================================================================
    HERO BANNER ENGINE
@@ -267,7 +268,7 @@ function wrapText(ctx,text,maxW){
   return out;
 }
 function trackedW(ctx,t,tr){let w=0;for(const ch of t)w+=ctx.measureText(ch).width+tr;return w-tr}
-function drawTracked(ctx,t,x,y,tr){for(const ch of t){ctx.fillText(ch,x,y);x+=ctx.measureText(ch).width+tr}}
+function drawTracked(ctx,t,x,y,tr){for(let i=0;i<t.length;){if(window.lbDrawWord&&/^Lob\b/.test(t.slice(i))&&(i===0||!/\w/.test(t[i-1]))){x+=window.lbDrawWord(ctx,x,y,tr);i+=3}else{const ch=t[i];ctx.fillText(ch,x,y);x+=ctx.measureText(ch).width+tr;i++}}}
 
 /* =====================================================================
    BUILD: state -> model

@@ -605,6 +605,6 @@ function boot(){
 const imgs = [...grid.querySelectorAll('img')];
 Promise.all([document.fonts.ready, ...imgs.map(i => i.decode().catch(() => {}))]).then(() => { drawPost(tcv, 300); drawPost(postCv, 400); boot(); });
 </script>
-<script src="lob-vector.js"></script>
+<script src="lb-vector.js"></script>
 </body>
 </html>
