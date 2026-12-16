@@ -178,7 +178,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-o
     <!-- LIBRARY -->
     <section class="scene" id="lib" aria-label="Asset library">
       <div class="libtop">
-        <div class="crumb">Lob / No-code design suite / <b>Launch posts</b></div>
+        <div class="crumb">Lọb / No-code design suite / <b>Launch posts</b></div>
         <div class="search" id="searchTxt">Search 24 assets</div>
         <div class="avs"><i style="background:#FF6F5B">AK</i><i style="background:#A18BFF">TR</i><i style="background:#E6EA9C">+6</i></div>
       </div>
@@ -193,7 +193,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-o
     <!-- AUDIT -->
     <section class="scene" id="aud" aria-label="Audit engine">
       <div class="eng">
-        <div class="ehead"><span>lob-nocode_1x1_v2.png</span><span id="estatus">Scanning</span></div>
+        <div class="ehead"><span>lb-nocode_1x1_v2.png</span><span id="estatus">Scanning</span></div>
         <div class="imgarea" id="imgarea">
           <div class="imgwrap" id="imgwrap"><canvas id="post"></canvas><canvas id="fx"></canvas></div>
           <svg class="lines" id="lines"></svg>
@@ -344,13 +344,13 @@ const items = [];
     items.push({
       post, asp, file: post ? null : 'nocode-audit-assets/a' + String(k).padStart(2, '0') + '-' + asp + '.webp',
       status: post ? 'needs' : STATUS[i], ver: ver[i], camp: camp[i % 4],
-      name: post ? 'LOB_NoCode_1x1_v2.png' : `LOB_${['Hero','Post','Story','Mail'][i % 4]}_${asp}_v${ver[i]}.png`
+      name: post ? 'LB_NoCode_1x1_v2.png' : `LB_${['Hero','Post','Story','Mail'][i % 4]}_${asp}_v${ver[i]}.png`
     });
   }
 }
 /* the two real campaign posts shared for the library replace two generated tiles */
-Object.assign(items[0], {file: 'nocode-audit-assets/b01-1x1.webp', asp: '1x1', name: 'LOB_Connector_1x1_v3.png'});
-Object.assign(items[3], {file: 'nocode-audit-assets/b02-1x1.webp', asp: '1x1', name: 'LOB_HeadStart_1x1_v3.png'});
+Object.assign(items[0], {file: 'nocode-audit-assets/b01-1x1.webp', asp: '1x1', name: 'LB_Connector_1x1_v3.png'});
+Object.assign(items[3], {file: 'nocode-audit-assets/b02-1x1.webp', asp: '1x1', name: 'LB_HeadStart_1x1_v3.png'});
 const statusAt = (it, t) => it.post && t >= 18000 ? 'changes' : it.status;
 const countsAt = t => { const c = {all:items.length, scan:0, needs:0, changes:0, approved:0}; items.forEach(it => { const s = statusAt(it, t); if(s === 'queued' || s === 'scanning') c.scan++; else c[s]++; }); return c; };
 
@@ -605,6 +605,6 @@ function boot(){
 const imgs = [...grid.querySelectorAll('img')];
 Promise.all([document.fonts.ready, ...imgs.map(i => i.decode().catch(() => {}))]).then(() => { drawPost(tcv, 300); drawPost(postCv, 400); boot(); });
 </script>
-<script src="lob-vector.js"></script>
+<script src="lb-vector.js"></script>
 </body>
 </html>

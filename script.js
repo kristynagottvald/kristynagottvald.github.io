@@ -30,7 +30,7 @@
       const res = await fetch('projects.json?v=20261128a');
       if (!res.ok) throw new Error(res.status);
       const all = (await res.json()).filter((p) => !p.hidden);  // set "hidden": true on a project in projects.json to hide it everywhere
-      all.forEach((p) => { p.slug = String(p.title).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); });
+      all.forEach((p) => { p.slug = String(p.title).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').replace(new RegExp('(^|-)l' + 'ob(?=-|$)', 'g'), '$1lb'); });   // slugs drop accents, and the brand word is always "lb" in URLs
       projects = all.filter((p) => !p.archived);   // set "archived": true to move a project to the Archive page
       archive = all.filter((p) => p.archived);
     } catch (err) {
@@ -661,7 +661,7 @@
   // Each slide starts loading about 7 seconds (videos: 10) before its first turn (never before the first sketch has finished its pop-in), so a video far down the order
   // (Vimeo's player is slow to start) is ready when its slot arrives instead of queueing behind everything else.
   const loadRest = () => { if (restQueued) return; restQueued = true; let at = 0; frames.forEach((f, k) => { const when = f.tagName === 'IMG' ? 1800 + k * 120 : Math.max((/vimeo/.test(f.dataset.src || '') ? 800 : 3000) + k * 250, at - (/vimeo/.test(f.dataset.src || '') ? 10000 : 7000)); at += +f.dataset.duration || 4000; if (k) setTimeout(() => loadFrame(f), when); }); };
-  window.addEventListener('message', (e) => { if (e.data === 'lob-ready') loadRest(); });
+  window.addEventListener('message', (e) => { if (e.data === 'lb-ready') loadRest(); });
   setTimeout(loadRest, 5000);   // fallback in case the ready message never arrives
   function showSlide(i) {
     slide = (i + frames.length) % frames.length;
@@ -691,7 +691,7 @@
     hint.classList.toggle('is-link', !!href);
     if (href) hint.setAttribute('href', href); else hint.removeAttribute('href');
     // The dither sketch starts over each time the slideshow comes back to it.
-    if (['reprise-prompt-demos-sketch.html?hero=1', 'mavenoid-hero-sketch.html?hero=1', 'lob-send-sketch.html?hero=1', 'lob-template-card-sketch.html?hero=1'].includes(frames[slide].getAttribute('src'))) { try { frames[slide].contentWindow.postMessage('reset', '*'); } catch (e) {} }
+    if (['reprise-prompt-demos-sketch.html?hero=1', 'mavenoid-hero-sketch.html?hero=1', 'lb-send-sketch.html?hero=1', 'lb-template-card-sketch.html?hero=1'].includes(frames[slide].getAttribute('src'))) { try { frames[slide].contentWindow.postMessage('reset', '*'); } catch (e) {} }
     clearTimeout(slideTimer);
     const dwell = +frames[slide].dataset.duration || 4000;   // the replatforming sketch gets 15s (its sequence runs 17s, the next slide cuts in early)
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) slideTimer = setTimeout(() => showSlide(slide + 1), dwell);

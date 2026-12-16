@@ -3,7 +3,7 @@
     "caseStudyContent": [
       {
         "alt": "Lọb",
-        "src": "lob.webp",
+        "src": "lb.webp",
         "type": "image"
       },
       {
@@ -15,7 +15,7 @@
         "type": "text"
       },
       {
-        "src": "lob-send-sketch.html",
+        "src": "lb-send-sketch.html",
         "title": "Send direct mail with Lọb",
         "type": "sketch",
         "noHint": true,
@@ -23,11 +23,11 @@
       },
       {
         "alt": "Lọb",
-        "src": "lob-ads.webp",
+        "src": "lb-ads.webp",
         "type": "image"
       },
       {
-        "src": "lob-mailpieces-sketch.html",
+        "src": "lb-mailpieces-sketch.html",
         "title": "Lọb mailpieces",
         "type": "sketch",
         "noHint": true,
@@ -35,7 +35,7 @@
         "bg": "#cf45d9"
       },
       {
-        "src": "lob-template-sketch.html",
+        "src": "lb-template-sketch.html",
         "title": "Lọb template editor",
         "type": "sketch",
         "noHint": true,
@@ -43,7 +43,7 @@
       },
       {
         "alt": "Lọb",
-        "src": "lob-carousel.webp",
+        "src": "lb-carousel.webp",
         "type": "image"
       },
       {
@@ -54,21 +54,21 @@
       },
       {
         "alt": "Lọb",
-        "src": "lob-social.webp",
+        "src": "lb-social.webp",
         "type": "image"
       },
       {
         "alt": "Lọb",
-        "src": "lob-09.webp",
+        "src": "lb-09.webp",
         "type": "image"
       },
       {
         "alt": "Lọb",
-        "src": "lob-blog-grid.webp",
+        "src": "lb-blog-grid.webp",
         "type": "image"
       },
       {
-        "src": "lob-email-sketch.html",
+        "src": "lb-email-sketch.html",
         "title": "Lọb team access email",
         "type": "sketch",
         "noHint": true,
@@ -85,13 +85,13 @@
         "type": "pair",
         "images": [
           {
-            "sketch": "lob-template-gallery-sketch.html",
+            "sketch": "lb-template-gallery-sketch.html",
             "title": "Lọb Template Gallery",
             "aspect": "1 / 1",
             "bg": "#4131F1"
           },
           {
-            "sketch": "lob-template-card-sketch.html",
+            "sketch": "lb-template-card-sketch.html",
             "title": "Lọb template cards",
             "aspect": "1 / 1",
             "bg": "#d045dc"
@@ -117,10 +117,10 @@
     "mediaType": "image",
     "noLine": true,
     "summary": "",
-    "thumbnail": "lob.webp",
+    "thumbnail": "lb.webp",
     "title": "Lọb",
     "year": 2025,
-    "squareThumbnail": "lob-square.webp",
+    "squareThumbnail": "lb-square.webp",
     "clientName": "Lọb",
     "pageTitle": "Lọb Rebrand"
   },
@@ -814,7 +814,7 @@
     "title": "Postal Fix",
     "listTitle": "Postal Fix Campaign",
     "year": 2026,
-    "squareThumbnail": "lob-square.webp",
+    "squareThumbnail": "lb-square.webp",
     "clientName": "Lọb"
   },
   {

@@ -14,6 +14,7 @@
 </head>
 <body>
 <canvas id="c" role="img" aria-label="A two by two grid of four Postmark Awards social posts: a stack of four outlined 2026s with a stamp for the zero, Mail that sticks, a count up to 2,000,000,000 pieces of mail sent, and the black porcupine holding the ebook"></canvas>
+<script src="lb-canvas.js"></script>
 <script>
 const TAU = Math.PI * 2, PERIOD = 6, STILL_T = 0;
 const PURPLE = '#7A4BFF', RED = '#F2442E', BLACK = '#0B0B0B', WHITE = '#FFFFFF';
@@ -206,7 +207,7 @@ function slide3(c, t) {
   const n = Math.round(2e9 * easeOut(seg(t, 0.2, 2.2))), txt = n.toLocaleString('en-US');
   c.textBaseline = 'alphabetic'; c.letterSpacing = '-4px'; c.font = '400 100px ' + BLACKFACE;
   const fs = 100 * 880 / c.measureText('2,000,000,000').width;
-  c.fillStyle = WHITE; c.font = '700 26px ' + SANS; c.letterSpacing = '6px'; c.fillText('SINCE FOUNDING LOB IN 2013', 86, 250);
+  c.fillStyle = WHITE; c.font = '700 26px ' + SANS; c.letterSpacing = '6px'; c.fillText('SINCE FOUNDING LỌB IN 2013', 86, 250);
   c.font = '400 ' + fs + 'px ' + BLACKFACE; c.letterSpacing = '-4px';
   c.fillText(txt, 80, 250 + fs * 1.55); c.fillText('PIECES OF', 80, 250 + fs * 2.75); c.fillText('MAIL SENT.', 80, 250 + fs * 3.85); c.letterSpacing = '0px';
 }
