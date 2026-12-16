@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lób template card sketch</title>
+<title>Lob template card sketch</title>
 <style>
   html, body { margin: 0; padding: 0; height: 100%; background: #d045dc; overflow: hidden; display: flex; align-items: center; justify-content: center; }
   canvas { display: block; }
@@ -630,7 +630,7 @@ function drawCopy(t) {
   const serif = 'italic 400 82px "EB Garamond", Georgia, serif';   // one step up from 74
   textLine('Spend less time building', 600, 250, t, 0.3, 4.6, sans);
   textLineMixed([{ text: 'and more time ', font: sans }, { text: 'sending', font: serif }], 600, 250, t, 4.9, 9.4);
-  textLine('Explore the Lób', 600, 216, t, 9.7, 13.2, sans);
+  textLine('Explore the Lob', 600, 216, t, 9.7, 13.2, sans);
   textLine('Template Gallery', 600, 300, t, 9.85, 13.2, serif);
   ctx.restore();
 }
@@ -648,13 +648,13 @@ function drawCopyWide(t, dw) {
   const sansF = (px) => '400 ' + px + 'px ' + P5_FONT;
   const serifF = (px) => 'italic 400 ' + px + 'px "EB Garamond", Georgia, serif';
   const wid = (f, txt) => { ctx.font = f; return ctx.measureText(txt).width; };
-  const widest = Math.max(wid(sansF(100), 'Spend less time building'), wid(sansF(100), 'and more time ') + wid(serifF(128), 'sending'), wid(sansF(100), 'Explore the Lób'), wid(serifF(128), 'Template Gallery'));
+  const widest = Math.max(wid(sansF(100), 'Spend less time building'), wid(sansF(100), 'and more time ') + wid(serifF(128), 'sending'), wid(sansF(100), 'Explore the Lob'), wid(serifF(128), 'Template Gallery'));
   const k = Math.min(1, avail / widest);
   const sans = sansF(100 * k), serif = serifF(128 * k);
   const gap = 134 * k;
   textLine('Spend less time building', left, 600, t, 0.3, 4.6, sans, 'left');
   textLineMixed([{ text: 'and more time ', font: sans }, { text: 'sending', font: serif }], left, 600, t, 4.9, 9.4, true);
-  textLine('Explore the Lób', left, 600 - gap / 2, t, 9.7, 13.2, sans, 'left');
+  textLine('Explore the Lob', left, 600 - gap / 2, t, 9.7, 13.2, sans, 'left');
   textLine('Template Gallery', left, 600 + gap / 2, t, 9.85, 13.2, serif, 'left');
   ctx.restore();
 }
@@ -675,7 +675,7 @@ function drawLogo(t) {
     ctx.font = '700 120px ' + P5_FONT;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('Lób', 0, 0);
+    ctx.fillText('Lob', 0, 0);
     ctx.restore();
   }
 }

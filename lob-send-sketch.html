@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lób send sketch</title>
+<title>Lob send sketch</title>
 <style>
   html, body { margin: 0; padding: 0; height: 100%; background: #2b2d83; overflow: hidden; display: flex; align-items: center; justify-content: center; }
   canvas { display: block; width: 100% !important; height: 100% !important; object-fit: contain; }
@@ -940,7 +940,7 @@ function sceneFour(t) {
   text('Send', lerp(A.sendX, B.sendX, q), A.y);
   text('with', lerp(A.withX, B.withX, q), A.y);
   drawingContext.drawImage(LOGO.canvas, lerp(A.logoX, B.logoX, q), A.y + 1 - A.logoH, A.logoW, A.logoH);
-  // drawn last, so the mail piece flies over "with Lób" on its way off to the right
+  // drawn last, so the mail piece flies over "with Lob" on its way off to the right
   roundImg(img, px - (pw * sc) / 2, A.pieceY - (ph * sc) / 2, pw * sc, ph * sc, MAIL_R);
 }
 </script>
