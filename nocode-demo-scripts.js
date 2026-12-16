@@ -25,12 +25,12 @@ D['hero-banner-engine'] = async (d) => {
   await d.click(th[2]); await d.wait(1200);   // Lavender
   d.say('Edit the copy');
   await d.type('#heading', 'Build it once.', 80);
-  d.setValue('#eyebrow', "Lób's No-Code Design Suite"); await d.wait(1000);
+  d.setValue('#eyebrow', "Lob's No-Code Design Suite"); await d.wait(1000);
   d.say('Shuffle the visuals');
   await d.click('#shuffle'); await d.wait(1200);
   await d.click('#shuffle'); await d.wait(1600);
-  // the finale: the Lób No-Code banner on Indigo, square, exported as an MP4 with the motion playing in the preview
-  d.say('Back to the Lób No-Code banner on Indigo');
+  // the finale: the Lob No-Code banner on Indigo, square, exported as an MP4 with the motion playing in the preview
+  d.say('Back to the Lob No-Code banner on Indigo');
   d.setValue('#heading', hv); d.setValue('#eyebrow', ev);
   await d.click(th[0]); await d.click('.seg[data-key="aspect"] button[data-v="1x1"]');
   if (layout) await d.click(layout);
