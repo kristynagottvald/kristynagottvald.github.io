@@ -2,33 +2,33 @@
   {
     "caseStudyContent": [
       {
-        "alt": "Lob",
+        "alt": "Lób",
         "src": "lob.webp",
         "type": "image"
       },
       {
         "body": [
-          "Lob is the only direct mail platform with proprietary advanced routing, printing, and delivery infrastructure that delivers predictable postage costs and dramatically faster mail delivery times across the United States.",
-          "Built for high-volume teams that send millions of sophisticated, hyper-personalized mailpieces, Lob’s brand is deliberately bold, modern, and distinctive, just like the forward-thinking companies that power their businesses with us."
+          "Lób is the only direct mail platform with proprietary advanced routing, printing, and delivery infrastructure that delivers predictable postage costs and dramatically faster mail delivery times across the United States.",
+          "Built for high-volume teams that send millions of sophisticated, hyper-personalized mailpieces, Lób’s brand is deliberately bold, modern, and distinctive, just like the forward-thinking companies that power their businesses with us."
         ],
         "heading": "Your direct mail partner from campaign to mailbox",
         "type": "text"
       },
       {
         "src": "lob-send-sketch.html",
-        "title": "Send direct mail with Lob",
+        "title": "Send direct mail with Lób",
         "type": "sketch",
         "noHint": true,
         "aspect": "1200 / 675"
       },
       {
-        "alt": "Lob",
+        "alt": "Lób",
         "src": "lob-ads.webp",
         "type": "image"
       },
       {
         "src": "lob-mailpieces-sketch.html",
-        "title": "Lob mailpieces",
+        "title": "Lób mailpieces",
         "type": "sketch",
         "noHint": true,
         "aspect": "2000 / 1135",
@@ -36,47 +36,47 @@
       },
       {
         "src": "lob-template-sketch.html",
-        "title": "Lob template editor",
+        "title": "Lób template editor",
         "type": "sketch",
         "noHint": true,
         "aspect": "1400 / 890"
       },
       {
-        "alt": "Lob",
+        "alt": "Lób",
         "src": "lob-carousel.webp",
         "type": "image"
       },
       {
         "body": [
-          "The Lob brand is built in the same spirit as the platform: to dominate at enterprise scale and never blend in. My art direction carried that spirit into every application: fresh, contemporary, and loud, designed to stand beside the most ambitious, design-obsessed companies in the world. Teams sending millions of pieces refuse to let their mail look like junk. So why would they accept a junk-looking mail platform?"
+          "The Lób brand is built in the same spirit as the platform: to dominate at enterprise scale and never blend in. My art direction carried that spirit into every application: fresh, contemporary, and loud, designed to stand beside the most ambitious, design-obsessed companies in the world. Teams sending millions of pieces refuse to let their mail look like junk. So why would they accept a junk-looking mail platform?"
         ],
         "type": "text"
       },
       {
-        "alt": "Lob",
+        "alt": "Lób",
         "src": "lob-social.webp",
         "type": "image"
       },
       {
-        "alt": "Lob",
+        "alt": "Lób",
         "src": "lob-09.webp",
         "type": "image"
       },
       {
-        "alt": "Lob",
+        "alt": "Lób",
         "src": "lob-blog-grid.webp",
         "type": "image"
       },
       {
         "src": "lob-email-sketch.html",
-        "title": "Lob team access email",
+        "title": "Lób team access email",
         "type": "sketch",
         "noHint": true,
         "aspect": "2000 / 1271"
       },
       {
         "body": [
-          "Lob’s Template Gallery now has 40+ beautiful, ready-to-use mail pieces (postcards, gift card carriers, snap packs, letters, self-mailers). I scrapped the old, outdated Lob InDesign library for fresh, new templates. They’re clean, modern, and built 100% for the new Figma-to-Lob plugin so customers can customize and send in minutes instead of weeks."
+          "Lób’s Template Gallery now has 40+ beautiful, ready-to-use mail pieces (postcards, gift card carriers, snap packs, letters, self-mailers). I scrapped the old, outdated Lób InDesign library for fresh, new templates. They’re clean, modern, and built 100% for the new Figma-to-Lób plugin so customers can customize and send in minutes instead of weeks."
         ],
         "heading": "Beautiful templates that turn “snail mail” into “sale mail”",
         "type": "text"
@@ -86,13 +86,13 @@
         "images": [
           {
             "sketch": "lob-template-gallery-sketch.html",
-            "title": "Lob Template Gallery",
+            "title": "Lób Template Gallery",
             "aspect": "1 / 1",
             "bg": "#4131F1"
           },
           {
             "sketch": "lob-template-card-sketch.html",
-            "title": "Lob template cards",
+            "title": "Lób template cards",
             "aspect": "1 / 1",
             "bg": "#d045dc"
           }
@@ -100,11 +100,11 @@
       },
       {
         "body": [
-          "Working alongside the Brand Design Manager, I helped evolve the full Lob brand ecosystem: expanding the illustration system, refreshing mail templates, crafting standout event branding, designing physical print collateral, and unifying the promotional visual identity across ads, social media, and the blog. At the heart of the brand is a bright, CMYK-inspired palette that celebrates the essence of print. Indigo always leads. It’s Lob’s bold primary color that refuses to blend in. Together, these colors pop vividly on paper and cut effortlessly through cluttered mailboxes and digital feeds.",
+          "Working alongside the Brand Design Manager, I helped evolve the full Lób brand ecosystem: expanding the illustration system, refreshing mail templates, crafting standout event branding, designing physical print collateral, and unifying the promotional visual identity across ads, social media, and the blog. At the heart of the brand is a bright, CMYK-inspired palette that celebrates the essence of print. Indigo always leads. It’s Lób’s bold primary color that refuses to blend in. Together, these colors pop vividly on paper and cut effortlessly through cluttered mailboxes and digital feeds.",
           "Role: Art direction, creative concepts, print design, campaign creative, illustration, motion design",
           "Creative direction: Mel Lavigne"
         ],
-        "heading": "Junk mail gets tossed. Lob gets opened.",
+        "heading": "Junk mail gets tossed. Lób gets opened.",
         "type": "text"
       }
     ],
@@ -112,17 +112,17 @@
     "client": "",
     "hideTitle": true,
     "id": "819502830422523904",
-    "cardTitle": "Lob",
+    "cardTitle": "Lób",
     "cardSub": "Your direct mail partner from campaign to mailbox",
     "mediaType": "image",
     "noLine": true,
     "summary": "",
     "thumbnail": "lob.webp",
-    "title": "Lob",
+    "title": "Lób",
     "year": 2025,
     "squareThumbnail": "lob-square.webp",
-    "clientName": "Lob",
-    "pageTitle": "Lob Rebrand"
+    "clientName": "Lób",
+    "pageTitle": "Lób Rebrand"
   },
   {
     "caseStudyContent": [
@@ -457,7 +457,7 @@
       },
       {
         "body": [
-          "The Postmark Awards, presented by Lob, celebrate the campaigns, creators and teams making direct mail sharp enough to stick, and worth keeping. The program needed an identity with the same punch as the work it honors: bold enough to stand out in a feed, flexible enough to travel from a landing page to a glass award, and ready on day one across web, social and video.",
+          "The Postmark Awards, presented by Lób, celebrate the campaigns, creators and teams making direct mail sharp enough to stick, and worth keeping. The program needed an identity with the same punch as the work it honors: bold enough to stand out in a feed, flexible enough to travel from a landing page to a glass award, and ready on day one across web, social and video.",
           "I anchored the identity in the one thing that proves mail was sent: the postage stamp. A single ownable symbol and a mascot with real personality give a B2B awards program something people want to talk about."
         ],
         "heading": "Mail that sticks.",
@@ -567,7 +567,7 @@
     "title": "Postmark Awards",
     "year": 2026,
     "squareThumbnail": "postmark-awards-square.webp",
-    "clientName": "Lob"
+    "clientName": "Lób"
   },
   {
     "caseStudyContent": [
@@ -798,7 +798,7 @@
       {
         "body": [
           "The USPS is dense, rigid, and hard to understand. I built Postal Fix’s visual identity, metaphors, and motion to help marketers master it.",
-          "As an offshoot of the main Lob brand, I created the campaign’s visual identity. I picked a heavy, slanted display serif, a new way for Lob to be expressive and playful that wasn’t in the brand before. To make room for it, I set rules for how it pairs with Lob’s existing sans serif and defined where it can appear: campaign, social, and the Postal Fix landing pages. I then designed how the type moves, sliding and flying across the screen like mail travelling through the USPS, with motion principles that bring it to life across every channel.",
+          "As an offshoot of the main Lób brand, I created the campaign’s visual identity. I picked a heavy, slanted display serif, a new way for Lób to be expressive and playful that wasn’t in the brand before. To make room for it, I set rules for how it pairs with Lób’s existing sans serif and defined where it can appear: campaign, social, and the Postal Fix landing pages. I then designed how the type moves, sliding and flying across the screen like mail travelling through the USPS, with motion principles that bring it to life across every channel.",
           "Role: Art direction, visual identity, creative concepts, campaign design, social creative, motion design"
         ],
         "heading": "USPS bureaucracy shouldn’t dictate your mail strategy.",
@@ -815,7 +815,7 @@
     "listTitle": "Postal Fix Campaign",
     "year": 2026,
     "squareThumbnail": "lob-square.webp",
-    "clientName": "Lob"
+    "clientName": "Lób"
   },
   {
     "caseStudyContent": [
@@ -2128,7 +2128,7 @@
     "title": "No-Code Design Suite",
     "year": 2025,
     "squareThumbnail": "nocode-square2.webp",
-    "clientName": "Lob",
+    "clientName": "Lób",
     "pageTitle": "No-Code Design Suite",
     "caseStudyContent": [
       {
@@ -2139,13 +2139,13 @@
       {
         "type": "text",
         "body": [
-          "Lob’s No-Code Design Suite takes dynamic, data-driven mail from idea to design to production with fewer handoffs and zero developer support. The launch work covers the landing page and its animated sections, a “see it in action” close, social posts, and two working tools I built: a banner template studio and a brand audit engine."
+          "Lób’s No-Code Design Suite takes dynamic, data-driven mail from idea to design to production with fewer handoffs and zero developer support. The launch work covers the landing page and its animated sections, a “see it in action” close, social posts, and two working tools I built: a banner template studio and a brand audit engine."
         ]
       },
       {
         "type": "sketch",
         "src": "nocode-landing-sketch.html?v=4",
-        "title": "Lob No-Code Design Suite landing page",
+        "title": "Lób No-Code Design Suite landing page",
         "aspect": "16 / 9",
         "bg": "#141735",
         "noHint": false,
@@ -2156,7 +2156,7 @@
       {
         "type": "image",
         "src": "nocode-postcard.webp",
-        "alt": "Lob No-Code Design Suite direct mail postcard, front and back"
+        "alt": "Lób No-Code Design Suite direct mail postcard, front and back"
       },
       {
         "type": "pair",
